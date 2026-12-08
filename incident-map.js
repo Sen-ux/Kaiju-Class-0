@@ -9,8 +9,9 @@
  const colours={Minor:'#9db1bb',Standard:'#ffc400',Greater:'#eea45f',Disaster:'#eb7839',Catastrophe:'#e36368',Calamity:'#c3a6f5',Unknown:'#a9a9a9'};
  const palette=[[0,[30,60,118]],[.18,[55,119,189]],[.37,[58,176,151]],[.60,[242,213,75]],[.80,[243,130,43]],[1,[234,60,49]]];
  let records=[],bases=[],geo=null,paths='',shown=[],mode='density',view=null,fit=null,heatURL='',heatExtent=null,clusters=new Map(),loaded=false,loading=false,selected=null,raf=0,drag=null,skipClick=false,dimensions={w:760,h:600};
- let spider=null,rev=0,drawn='',lastScale=0;
+ let group=[],spider=null,rev=0,drawn='',lastScale=0;
  const pop=document.createElement('div');pop.className='nk-pop';pop.hidden=true;wrap.append(pop);
+ const bars=document.createElement('details');bars.className='nk-hud';bars.open=window.innerWidth>760;bars.innerHTML='<summary>Map data</summary><div></div>';wrap.append(bars);
  const load=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json();};
  function mapSize(){
   const w=Math.max(120,Math.round(wrap.clientWidth||760)),height=wrap.classList.contains('nk-expanded')?Math.max(380,Math.min(830,window.innerHeight-170)):Math.max(460,Math.min(650,Math.round(w*.83)));
@@ -60,7 +61,7 @@
   ctx.putImageData(img,0,0);heatURL=canvas.toDataURL('image/png');heatExtent=[minX-step/2,minY-step/2,w*step,hg*step];
  }
  function mapPath(){
-  return (geo?.features||[]).map(f=>{const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;const d=polys.flat().map(r=>'M'+r.map(c=>xy(c).map(n=>n.toFixed(2)).join(',')).join('L')+'Z').join('');return '<path d="'+d+'" fill="#33423f" stroke="#80938e" stroke-opacity=".7" stroke-width=".7" vector-effect="non-scaling-stroke" fill-rule="evenodd"><title>'+h(f.properties.shapeName)+'</title></path>';}).join('');
+  return (geo?.features||[]).map(f=>{const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;const d=polys.flat().map(r=>'M'+r.map(c=>xy(c).map(n=>n.toFixed(2)).join(',')).join('L')+'Z').join('');return '<path class="nk-land" d="'+d+'" fill="#24382b" stroke="#7fa892" stroke-opacity=".7" stroke-width=".7" vector-effect="non-scaling-stroke" fill-rule="evenodd"><title>'+h(f.properties.shapeName)+'</title></path>';}).join('');
  }
  const overlap=(a,b)=>a.x<b.x+b.w+5&&a.x+a.w+5>b.x&&a.y<b.y+b.h+5&&a.y+a.h+5>b.y;
  function draw(){
@@ -68,9 +69,10 @@
   const {w,h:height}=dimensions,scale=view.scale,dx=w/2-view.cx*scale,dy=height/2-view.cy*scale,at=c=>xy(c).map(v=>v*scale);
   if(lastScale!==scale){spider=null;pop.hidden=true;lastScale=scale;}
   const size=w+'x'+height;
-  if(map.dataset.size!==size){map.dataset.size=size;drawn='';map.innerHTML='<rect width="'+w+'" height="'+height+'" fill="#101b24"/><g id="nk-geo">'+paths+'<g id="nk-under"></g></g><g id="nk-marks"></g><text x="12" y="'+(height-10)+'" font-size="10" fill="#aabdc7" pointer-events="none">Scroll or pinch to zoom · drag to move</text>';}
+  if(map.dataset.size!==size){map.dataset.size=size;drawn='';map.innerHTML='<rect width="'+w+'" height="'+height+'" fill="#06121f"/><g id="nk-geo">'+paths+'<g id="nk-under"></g></g><g id="nk-marks"></g><text x="12" y="'+(height-10)+'" font-size="10" fill="#aabdc7" pointer-events="none">Scroll or pinch to zoom · drag to move</text>';}
   $('nk-geo').setAttribute('transform','translate('+dx+' '+dy+') scale('+scale+')');
   $('nk-marks').setAttribute('transform','translate('+dx+' '+dy+')');
+  hud();
   const key=[scale,mode,selected,spider,rev,size,$('nk-dots').checked,$('nk-bases').checked,$('nk-coverage').checked].join();
   if(key===drawn)return;drawn=key;
   let under='',out='',top='';
@@ -83,8 +85,8 @@
   const dot=(r,x,y)=>{
     const money=mode==='cost',metric=money?r.direct_destruction_jpy_2038:r.displaced,isMetric=money||mode==='displaced';
     const rr=isMetric?(metric==null?5:Math.min(12,3+Math.log10(metric+1)*(money?.75:2))):mode==='fortitude'?3+(r.fortitude??0)*.65:5.5;
-    const fill=isMetric?(metric==null?'none':money?'#ffc400':'#70b5e4'):mode==='fortitude'?colours[cls(r.fortitude)]:'#e9eeee';
-    return '<g class="nk-map-action" role="button" tabindex="0" data-nkir-id="'+h(r.id)+'" aria-label="'+h(r.id+' '+r.location)+'"><circle cx="'+x+'" cy="'+y+'" r="13" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+fill+'" stroke="'+(selected===r.id?'#fff':isMetric&&metric==null?'#8eb2cf':'#101b24')+'" stroke-width="'+(selected===r.id?3:1.2)+'"/><title>'+h(r.location+' • '+r.id)+'</title></g>';
+    const fill=isMetric?(metric==null?'none':money?'#ffc400':'#4da6ff'):mode==='fortitude'?colours[cls(r.fortitude)]:'#2ff3ff';
+    return '<g class="nk-map-action" role="button" tabindex="0" data-nkir-id="'+h(r.id)+'" aria-label="'+h(r.id+' '+r.location)+'"><circle cx="'+x+'" cy="'+y+'" r="17" fill="transparent"/>'+(r.archive_id?'<circle cx="'+x+'" cy="'+y+'" r="12" fill="none" stroke="#ff5fd2" stroke-width="2.5"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(rr+3)+'" fill="#02070c" fill-opacity=".8"/><circle class="nk-core" cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+fill+'" stroke="'+(isMetric&&metric==null?'#8ecbff':'#fff')+'" stroke-width="'+(selected===r.id?3.5:1.5)+'"/><title>'+h(r.location+' • '+r.id)+'</title></g>';
   };
   clusters.clear();
   if(markers){
@@ -95,7 +97,7 @@
     if(g.length===1){out+=dot(g[0].r,x,y);continue;}
     const id=g[0].r.id;clusters.set(id,g);
     const colour=mode==='fortitude'?colours[cls(Math.max(...g.map(o=>o.r.fortitude??0)))]:'#ffc400';
-    out+='<g class="nk-map-action nk-cluster" role="button" tabindex="0" data-cluster="'+h(id)+'" aria-label="'+g.length+' incidents; open group"><circle cx="'+x+'" cy="'+y+'" r="'+Math.min(19,10+Math.log2(g.length)*2)+'" fill="#172329" stroke="'+colour+'" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" fill="#fff" text-anchor="middle" font-size="12" font-weight="700">'+g.length+'</text></g>';
+    out+='<g class="nk-map-action nk-cluster" role="button" tabindex="0" data-cluster="'+h(id)+'" aria-label="'+g.length+' incidents; open group"><circle cx="'+x+'" cy="'+y+'" r="'+(Math.min(19,10+Math.log2(g.length)*2)+4)+'" fill="'+colour+'" fill-opacity=".28"/><circle cx="'+x+'" cy="'+y+'" r="'+Math.min(19,10+Math.log2(g.length)*2)+'" fill="#02070c" stroke="'+colour+'" stroke-width="3.5"/><text x="'+x+'" y="'+(y+4)+'" fill="#fff" text-anchor="middle" font-size="12" font-weight="700">'+g.length+'</text></g>';
     if(spider===id){
      let ring=34,i=0,left=g.length,legs='',dots='';
      while(left){const n=Math.min(left,Math.floor(2*Math.PI*ring/28));
@@ -118,7 +120,7 @@
     ];
     const placed=candidates.map(([a,c])=>({x:a,y:c,w:bw,h:bh})).find(a=>!occupied.some(o=>overlap(a,o)));
     const action=isGroup?'data-view="kanto"':'data-base="'+b.key+'"';
-    out+='<g class="nk-map-action nk-base-pin" tabindex="0" role="button" '+action+' aria-label="'+h(label+(isGroup?' — zoom to Kantō':' — open installation'))+'"><rect x="'+(x-10)+'" y="'+(y-10)+'" width="20" height="20" rx="2" fill="#12191c" stroke="#ffc400" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffc400">'+(isGroup?'3':b.key)+'</text>';
+    out+='<g class="nk-map-action nk-base-pin" tabindex="0" role="button" '+action+' aria-label="'+h(label+(isGroup?' — zoom to Kantō':' — open installation'))+'"><path d="M'+(x-13)+' '+(y-13)+'h26v16q0 8-13 13q-13-5-13-13z" fill="#ffc400" stroke="#02070c" stroke-width="5" paint-order="stroke"/><path d="M'+(x-10)+' '+(y-10)+'h20v13q0 6-10 10q-10-4-10-10z" fill="none" stroke="#02070c"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#02070c">'+(isGroup?'3':b.key)+'</text>';
     if(placed){occupied.push(placed);const a=placed,tx=a.x+a.w/2,ty=a.y+a.h/2;out+='<path d="M'+x+' '+y+'L'+tx+' '+ty+'" fill="none" stroke="#ffc400" stroke-opacity=".75" stroke-width="1" pointer-events="none"/><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" rx="2" fill="#152027" stroke="#a98d36" stroke-width="1"/>'+b.lines.map((line,i)=>'<text x="'+(a.x+10)+'" y="'+(a.y+font+7+i*(font+6))+'" fill="#fff4ce" font-family="Arial, sans-serif" font-weight="600" font-size="'+font+'" letter-spacing="0.25">'+h(line)+'</text>').join('');}
     out+='<title>'+h(label)+'</title></g>';
    }
@@ -130,7 +132,7 @@
   if(mode==='density')legend.innerHTML='<div class="nk-heat-key"></div><div class="nk-key-labels"><span>Low recorded frequency</span><span>High recorded frequency</span></div><small>Equal-weight density of mapped, filtered incidents. Relative scale, not severity or live risk.</small>';
   else if(mode==='fortitude')legend.innerHTML='<div class="nk-class-legend">'+Object.entries(colours).map(([c,col])=>'<span><i style="--nk-col:'+col+'"></i>'+c+'</span>').join('')+'</div><small>Marker size and colour represent peak fortitude. Cluster colour reflects the highest contained fortitude.</small>';
   else if(mode==='cost'||mode==='displaced')legend.innerHTML='<small><i class="nk-legend-circle" style="--nk-col:'+(mode==='cost'?'#ffc400':'#70b5e4')+'"></i> Larger circles represent higher '+(mode==='cost'?'direct destruction cost (2038 JPY)':'civilian displacement')+'; logarithmic size. Hollow = not recorded. Numbered circles are incident clusters.</small>';
-  else legend.innerHTML='<small><i class="nk-legend-circle" style="--nk-col:#e9eeee"></i> Individual incidents · numbered circles group nearby records; select to expand.</small>';
+  else legend.innerHTML='<small><i class="nk-legend-circle" style="--nk-col:#2ff3ff"></i> Individual incidents · numbered circles group nearby records; select to expand.</small>';
  }
  function requestDraw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});}
  function stats(rows){
@@ -161,7 +163,7 @@
   const r=records.find(r=>r.id===id);if(!r)return;leaveExpanded();selected=id;for(const b of recordList.querySelectorAll('[data-nkir-id]'))b.classList.toggle('selected',b.dataset.nkirId===id);
   const evidence=r.record_type==='historical_evidence';
   const metric=(k,fn=number)=>fn(r[k]),status=evidence?'HISTORICAL EVIDENCE':'INCIDENT CLOSED';
-  let markup='<div class="nk-report-heading"><div><span class="nk-eyebrow">'+h(r.id+' // '+status)+'</span><h3>'+h(r.location)+'</h3><p>'+h(r.date??r.year)+' · '+h(cls(r.fortitude))+(r.fortitude==null?'':' / F'+r.fortitude.toFixed(1))+'</p></div><span class="nk-record-status">'+h(status)+'</span></div><p class="nk-summary">'+h(r.summary)+'</p>';
+  let markup='<div class="nk-report-heading"><div><span class="nk-eyebrow">'+h(r.id+' // '+status)+'</span><h3>'+h(r.location)+'</h3><p>'+h(r.date??r.year)+' · '+h(cls(r.fortitude))+(r.fortitude==null?'':' / F'+r.fortitude.toFixed(1))+'</p></div><span class="nk-record-status">'+h(status)+'</span></div>'+picture(r)+'<p class="nk-summary">'+h(r.summary)+'</p>';
   markup+='<div class="nk-report-grid">';
   markup+=rows('01 / Incident & response',[['Report status',r.report_status],['Date precision',r.date_precision],['Prefecture / maritime region',r.prefecture??(r.domain==='offshore'?'Offshore waters':'Not recorded')],['Spatial precision',r.spatial_precision],['Environment',textArray(r.environment)],['Morphology',r.morphology],['Peak fortitude',r.fortitude==null?'Unmeasured':r.fortitude.toFixed(1)],['Primary specimens',metric('primary_specimens')],['Secondary organisms',metric('secondary_organisms')],['Neutralised specimens',metric('neutralised_count')],['Detection source',r.detection_source],['Historic maximum public alert',r.alert_level],['Responding divisions',textArray(r.responding_divisions.map(d=>{const b=bases.find(b=>b.division_id===d);return b?d+' / '+b.name:d;}))],['Responding organisations',textArray(r.responding_organisations)],['Initial arrival',duration(r.response_seconds)],['Suppression duration',duration(r.suppression_seconds)],['Outcome',r.outcome],['Neutralised before landfall',r.before_landfall==null?'Not recorded / not applicable':r.before_landfall?'Yes':'No'],['Disclosed armament categories',textArray(r.deployed_armaments)],['Numbered Series deployed',textArray(r.numbered_series_deployed)],['Later core-derived series (not deployed by implication)',r.core_derived_series??'None recorded']]);
   markup+=rows('02 / Civilian & economic impact',[['Civilian fatalities',metric('civilian_fatalities')],['Civilian nonfatal injuries',metric('civilian_injuries')],['Responder fatalities',metric('responder_fatalities')],['Responder nonfatal injuries',metric('responder_injuries')],['Evacuated',metric('evacuated')],['Displaced from homes',metric('displaced')],['Remaining displaced',metric('remaining_displaced')],['Displacement reporting date',r.displacement_as_of],['Repairable residential damage',metric('residential_damaged')],['Residential properties destroyed',metric('residential_destroyed')],['Direct destruction cost',metric('direct_destruction_jpy_2038',yen)],['Suppression damage (included above)',metric('suppression_damage_subset_jpy_2038',yen)],['Recovery expenditure',metric('recovery_jpy_2038',yen)],['Indirect losses',metric('indirect_losses_jpy_2038',yen)],['Total economic impact',metric('total_economic_impact_jpy_2038',yen)],['Original nominal damage',metric('nominal_damage_jpy',yen)],['Original price year',r.nominal_price_year],['Price basis',r.price_basis]]);
@@ -181,22 +183,25 @@
  function clickAction(t){
   const d=t.dataset;
   if(d.mode){mode=d.mode;root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));syncFortitudeScale();draw();}
-  else if(d.cluster){const g=clusters.get(d.cluster);if(!g)return;list(g.map(o=>o.r),true);pop.hidden=true;
-   const pts=g.map(o=>xy(o.r.coordinates)),span=Math.max(...pts.map(p=>Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])));
-   if(g.length<=12||span*45<40||view.scale>=44){spider=d.cluster;[view.cx,view.cy]=pts[0];}
-   else{view.cx=pts.reduce((a,p)=>a+p[0],0)/g.length;view.cy=pts.reduce((a,p)=>a+p[1],0)/g.length;view.scale=Math.min(45,view.scale*2.2);}
-   draw();map.focus({preventScroll:true});}
+  else if(d.cluster){const g=clusters.get(d.cluster);if(!g)return;group=g.map(o=>o.r);list(group,true);chooser();}
   else if(d.view){if(d.view==='japan')resetView();else if(d.view==='kanto')kanto();else if(d.view==='in')zoom(1.6);else if(d.view==='out')zoom(1/1.6);else if(d.view==='locate'){const r=records.find(r=>r.id===d.locationId);if(r?.coordinates){locate(r.coordinates,7);wrap.scrollIntoView({block:'nearest',behavior:'instant'});}}else if(d.view==='base-locate'){const b=bases.find(b=>b.division_id===d.baseId);if(b){locate(b.coordinates,10);wrap.scrollIntoView({block:'nearest',behavior:'instant'});}}else if(d.view==='expand'){const panel=$('nk-map-panel'),expanded=panel.classList.toggle('nk-fullscreen');wrap.classList.toggle('nk-expanded',expanded);t.textContent=expanded?'Exit expanded view':'Expand map';t.setAttribute('aria-pressed',String(expanded));document.body.classList.toggle('nk-map-open',expanded);fit=null;mapSize();view={...fit};draw();if(expanded)t.focus();}}
   else if(d.filterBase){$('nk-division').value=d.filterBase;update();}
   else if(d.base){showBase(d.base);}
   else if(d.nkirId){if(map.contains(t))card(d.nkirId);else{pop.hidden=true;showRecord(d.nkirId);}}
  }
- function card(id){const r=records.find(r=>r.id===id);if(!r)return;selected=id;pop.innerHTML='<button type="button" data-close aria-label="Close">×</button><strong>'+h(r.location)+'</strong><span>'+h(r.id+' · '+r.year+' · '+cls(r.fortitude))+'</span><span>Destruction: '+h(H.compactYen(r.direct_destruction_jpy_2038))+' · Displaced: '+h(number(r.displaced))+'</span><button type="button" data-nkir-id="'+h(r.id)+'">Full report</button>';pop.hidden=false;draw();}
+ function chooser(){pop.innerHTML='<button type="button" data-close aria-label="Close">×</button><strong>'+group.length+' incidents here</strong><button type="button" data-zoom>Zoom to this group</button><div class="nk-choose">'+group.map(r=>'<button type="button" data-pick="'+h(r.id)+'"><b>'+h(r.fortitude==null?'F ?':'F'+r.fortitude.toFixed(1))+'</b> '+h(r.location)+' · '+h(r.year)+'</button>').join('')+'</div>';pop.hidden=false;pop.querySelector('[data-pick]').focus({preventScroll:true});}
+ const picture=r=>{const a=r.archive_id&&typeof archive!=='undefined'&&archive?.find(a=>a.id===r.archive_id);return a?'<div class="nk-art">'+art(a,'ARCHIVE / '+a.id)+'</div>':'';};
+ function hud(){const {w,h:ht}=dimensions,seen=shown.filter(r=>{if(!r.coordinates||r.record_type!=='incident')return false;const [x,y]=screen(xy(r.coordinates));return x>=0&&y>=0&&x<=w&&y<=ht;});
+  const bar=(label,n,col)=>'<div class="nk-row"><span>'+label+'</span><i><em style="width:'+(seen.length?100*n/seen.length:0)+'%;background:'+col+'"></em></i><b>'+n+'</b></div>';
+  const out='<p>'+seen.length+' incidents in view</p>'+Object.keys(colours).map(c=>bar(c,seen.filter(r=>cls(r.fortitude)===c).length,colours[c])).join('')+'<p>Setting</p>'+['inland','coastal','offshore'].map(d=>bar(d,seen.filter(r=>r.domain===d).length,'#70b5e4')).join('')+'<p>Impact in view</p>'+bar('Displaced',seen.filter(r=>r.displaced>0).length,'#70b5e4')+bar('Civilian deaths',seen.filter(r=>r.civilian_fatalities>0).length,'#e36368');
+  if(out!==hud.last)bars.lastElementChild.innerHTML=hud.last=out;}
+ function card(id){const r=records.find(r=>r.id===id);if(!r)return;selected=id;pop.innerHTML='<button type="button" data-close aria-label="Close">×</button>'+(group.some(g=>g.id===id)?'<button type="button" data-back>← Back to group</button>':'')+picture(r)+'<strong>'+h(r.location)+'</strong><span>'+h(r.id+' · '+r.year+' · '+cls(r.fortitude))+'</span><span>Destruction: '+h(H.compactYen(r.direct_destruction_jpy_2038))+' · Displaced: '+h(number(r.displaced))+'</span><button type="button" data-nkir-id="'+h(r.id)+'">Full report</button>';pop.hidden=false;draw();}
  function setDates(){const p=$('nk-period').value;if(p==='all'){$('nk-from').value=1908;$('nk-to').value=2038;}else if(p!=='custom'){$('nk-from').value=2038-Number(p);$('nk-to').value=2038;}update();}
  async function start(){
   if(loading||loaded)return;loading=true;$('nk-loading').textContent='Loading public incident records…';
-  try{const [d,b,g]=await Promise.all([load('data/incidents.json?v=20261208-nkir1'),load('data/kdc-bases.json?v=20261208-nkir1'),load('data/japan.geojson?v=20261208-nkir1').catch(()=>null)]);
-   if(!Array.isArray(d.records)||!Array.isArray(b.bases))throw Error('Invalid register data');records=d.records;bases=b.bases;geo=g;paths=mapPath();
+  try{const [d,b,g]=await Promise.all([load('data/incidents.json?v=20261208-nkir4'),load('data/kdc-bases.json?v=20261208-nkir1'),load('data/japan.geojson?v=20261208-nkir1').catch(()=>null)]);
+   if(!Array.isArray(d.records)||!Array.isArray(b.bases))throw Error('Invalid register data');records=d.records;bases=b.bases;geo=g;paths='<image class="nk-terrain" href="data/japan-terrain.webp?v=1" x="0" y="0" width="1059.1" height="999.96" preserveAspectRatio="none" pointer-events="none"/>'+mapPath();
+   load('data/japan-urban.json?v=1').then(u=>{const d=u.rings.map(r=>'M'+r.map(c=>xy(c).map(n=>n.toFixed(2))).join('L')+'Z').join('');paths+='<path class="nk-urban" d="'+d+'" fill="#ffd98a" fill-opacity=".5" stroke="#ffb84d" stroke-opacity=".35" stroke-width="3" vector-effect="non-scaling-stroke" pointer-events="none"/>';map.dataset.size='';requestDraw();}).catch(()=>{});
    const option=(v,label=v)=>'<option value="'+h(v)+'">'+h(label)+'</option>';
    $('nk-prefecture').insertAdjacentHTML('beforeend',[...new Set((geo?.features||[]).map(f=>f.properties.shapeName).concat(records.map(r=>r.prefecture).filter(Boolean)))].sort().map(v=>option(v)).join(''));
    $('nk-division').insertAdjacentHTML('beforeend',bases.map(b=>option(b.division_id,b.division_id+' / '+b.name)).join(''));
@@ -207,6 +212,7 @@
   }catch(e){loading=false;$('nk-loading').textContent='Incident register unavailable. Other world records remain accessible. ';const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.addEventListener('click',start);$('nk-loading').append(retry);console.error('NKIR',e);}
  }
  root.addEventListener('click',e=>{const t=e.target.closest('[data-nkir-id],[data-base],[data-mode],[data-view],[data-cluster],[data-filter-base]');if(!t||!root.contains(t))return;if(skipClick&&map.contains(t)){skipClick=false;return;}clickAction(t);});
+ $('nk-terrain-level').addEventListener('input',e=>root.style.setProperty('--terrain',e.target.value/100));
  $('nk-clear-cluster').addEventListener('click',()=>list());
  $('nk-period').addEventListener('change',setDates);
  // Keep numeric year fields, presets and the two accessible native range sliders in sync.
@@ -229,7 +235,7 @@
  map.addEventListener('pointerdown',e=>{touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){drag=null;gap=0;}});
  map.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size!==2)return;const [a,b]=[...touches.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=map.getBoundingClientRect();if(gap)zoom(d/gap,[(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top]);gap=d;});
  for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>touches.delete(e.pointerId));
- pop.addEventListener('click',e=>{if(e.target.closest('[data-close]'))pop.hidden=true;});
+ pop.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if('close' in t.dataset){pop.hidden=true;map.focus({preventScroll:true});}else if(t.dataset.pick){card(t.dataset.pick);pop.querySelector('button').focus({preventScroll:true});}else if('back' in t.dataset)chooser();else if('zoom' in t.dataset){const p=group.map(r=>xy(r.coordinates));view.cx=p.reduce((a,q)=>a+q[0],0)/p.length;view.cy=p.reduce((a,q)=>a+q[1],0)/p.length;zoom(2.5);}else if(t.dataset.nkirId){pop.hidden=true;showRecord(t.dataset.nkirId);}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(spider||!pop.hidden)){spider=null;pop.hidden=true;draw();}});
  map.addEventListener('keydown',e=>{const t=e.target.closest('[data-nkir-id],[data-base],[data-cluster],[data-view]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();clickAction(t);return;}if(e.target!==map)return;if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.5);}else if(e.key==='-'){e.preventDefault();zoom(1/1.5);}else if(e.key.startsWith('Arrow')){e.preventDefault();view.cx+=(e.key==='ArrowRight'?45:e.key==='ArrowLeft'?-45:0)/view.scale;view.cy+=(e.key==='ArrowDown'?45:e.key==='ArrowUp'?-45:0)/view.scale;draw();}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nk-map-panel').classList.contains('nk-fullscreen')&&!document.getElementById('detail').open){e.preventDefault();clickAction($('nk-expand'));}});

@@ -7,3 +7,10 @@
 - No external map service, telemetry or paid API. The supplied preview's local SVG architecture has been extended with Canvas density, combined filters, statistics, full reports and collision-aware labels. Boundary asset size reduced from 53,521,183 bytes to ~50 KB.
 
 Modern archive-linked incidents with known direct damage now also have explicitly identified supplementary recovery/indirect-loss estimates. Modern positive displacement entries include fictional year-end 2037 rehousing estimates where applicable. Initial reopening dates for new day-dated records are documented separately from full reconstruction. Approximate canonical locators were checked against prefectural polygons. These additions do not modify the R&D source records.
+
+
+156 crowded fictional incident positions were spread out (archive-linked records unchanged; prefecture and land/sea status preserved against japan.geojson).
+
+Urban areas: Natural Earth 1:10m (public domain), clipped to Japan as japan-urban.json.
+
+Terrain: Natural Earth I with Shaded Relief, Water and Drainages (public domain), cropped to 120-154E, 20-46N as japan-terrain.webp.

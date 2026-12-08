@@ -48,3 +48,7 @@ Recruit squads appear first, in order: Squad 01 Vanguard, Squad 02 Bastion, Squa
 ## Personnel files
 
 Each recruit has an explicit numbered squad affiliation beside their name; other personnel retain their department or division. Current and historical Numbered Series assignments are recorded separately from personalised equipment. Opening a personnel file displays its biographical overview, initial RCP where applicable, appearance, career background, personality, duties, equipment, strengths, limitations and team relationships.
+
+## KDC Archive Terminal interface
+
+The 2038 interface uses a shared terminal.css layer: industrial yellow native scrollbars (browser support varies), angular controls, module-coded navigation, registry panels and consistent audio/record styling. Personnel groups are collapsible, with Vanguard open by default. Expand/collapse all affects the visible groups; unfiltered preferences are remembered locally. Searching or choosing an affiliation opens matching groups automatically without changing the saved unfiltered preferences.

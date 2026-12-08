@@ -6,6 +6,19 @@
  const map=$('nk-map'),wrap=$('nk-map-wrap'),report=$('nk-report'),recordList=$('nk-records');
  const cls=H.cls,number=H.integer,yen=H.yen,duration=H.duration;
  const xy=([lon,lat])=>[(lon-120)*31.15,(46-lat)*38.46];
+ // Same geographic projection for imagery and every vector overlay. Longitudes beyond 180
+ // continue east across the dateline. The crop is 65 E to 195 E, 5 S to 75 N.
+ const terrainBounds=[...xy([65,75]),...xy([195,-5])];
+ const terrainImage=(src,west,south,east,north)=>{const [x,y]=xy([west,north]),[right,bottom]=xy([east,south]);return '<image href="'+src+'" x="'+x+'" y="'+y+'" width="'+(right-x)+'" height="'+(bottom-y)+'" preserveAspectRatio="none" pointer-events="none"/>';};
+ function minTerrainScale(){return Math.max(dimensions.w/(terrainBounds[2]-terrainBounds[0]),dimensions.h/(terrainBounds[3]-terrainBounds[1]));}
+ function clampView(){
+  if(!view||!fit)return;
+  view.scale=Math.max(fit.scale,minTerrainScale(),Math.min(45,view.scale));
+  const hw=dimensions.w/(2*view.scale),hh=dimensions.h/(2*view.scale);
+  const bounded=(v,lo,hi,half)=>lo+half>=hi-half?(lo+hi)/2:Math.max(lo+half,Math.min(hi-half,v));
+  view.cx=bounded(view.cx,terrainBounds[0],terrainBounds[2],hw);
+  view.cy=bounded(view.cy,terrainBounds[1],terrainBounds[3],hh);
+ }
  const colours={Minor:'#9db1bb',Standard:'#ffc400',Greater:'#eea45f',Disaster:'#eb7839',Catastrophe:'#e36368',Calamity:'#c3a6f5',Unknown:'#a9a9a9'};
  const palette=[[0,[30,60,118]],[.18,[55,119,189]],[.37,[58,176,151]],[.60,[242,213,75]],[.80,[243,130,43]],[1,[234,60,49]]];
  let records=[],bases=[],geo=null,paths='',shown=[],mode='density',view=null,fit=null,heatURL='',heatExtent=null,clusters=new Map(),loaded=false,loading=false,selected=null,raf=0,drag=null,skipClick=false,dimensions={w:760,h:600};
@@ -16,7 +29,7 @@
  function mapSize(){
   const w=Math.max(120,Math.round(wrap.clientWidth||760)),height=wrap.classList.contains('nk-expanded')?Math.max(380,Math.min(830,window.innerHeight-170)):Math.max(460,Math.min(650,Math.round(w*.83)));
   map.style.height=height+'px';dimensions={w,h:height};map.setAttribute('viewBox','0 0 '+w+' '+height);
-  if(!fit){const bounds=geoBounds();fit={cx:(bounds[0]+bounds[2])/2,cy:(bounds[1]+bounds[3])/2,scale:Math.min((w-44)/(bounds[2]-bounds[0]),(height-44)/(bounds[3]-bounds[1]))};}
+  if(!fit){const bounds=geoBounds();fit={cx:(bounds[0]+bounds[2])/2,cy:(bounds[1]+bounds[3])/2,scale:Math.max(minTerrainScale(),Math.min((w-44)/(bounds[2]-bounds[0]),(height-44)/(bounds[3]-bounds[1])))};}
  }
  function geoBounds(){
   if(geoBounds.c)return geoBounds.c;
@@ -66,6 +79,7 @@
  const overlap=(a,b)=>a.x<b.x+b.w+5&&a.x+a.w+5>b.x&&a.y<b.y+b.h+5&&a.y+a.h+5>b.y;
  function draw(){
   if(!loaded||!view||!wrap.clientWidth)return;
+  clampView();
   const {w,h:height}=dimensions,scale=view.scale,dx=w/2-view.cx*scale,dy=height/2-view.cy*scale,at=c=>xy(c).map(v=>v*scale);
   if(lastScale!==scale){spider=null;pop.hidden=true;lastScale=scale;}
   const size=w+'x'+height;
@@ -177,7 +191,7 @@
   report.innerHTML='<div class="nk-report-heading"><div><span class="nk-eyebrow">KDC // DIVISION '+h(b.division_id)+'</span><h3>'+h(b.name)+'</h3><p>'+h(b.area)+'</p></div></div><p class="nk-summary">'+h(b.role)+'</p>'+rows('Installation record',[['Location status','Approximate fictional locator; not an exact installation address'],['Operational responsibility',b.area],['Recorded responses in current selection',number(rr.length)],['Direct destruction across these incidents',yen(s.get('direct_destruction_jpy_2038').value)],['Civilian displacement across these incidents',number(s.get('displaced').value)],['Average response duration',duration(s.average.value)],['Note','Cross-division responses appear in each responding base view; national totals count each incident only once.']])+'<div class="nk-report-links"><button type="button" data-filter-base="'+h(id)+'">Filter to responding division</button><button type="button" data-view="base-locate" data-base-id="'+h(id)+'">Locate installation</button></div>';
   report.scrollIntoView({block:'nearest',behavior:'instant'});
  }
- function zoom(f,at=null){const next=Math.max(fit.scale,Math.min(45,view.scale*f));if(at){const wx=(at[0]-dimensions.w/2)/view.scale+view.cx,wy=(at[1]-dimensions.h/2)/view.scale+view.cy;view.cx=wx-(at[0]-dimensions.w/2)/next;view.cy=wy-(at[1]-dimensions.h/2)/next;}view.scale=next;requestDraw();}
+ function zoom(f,at=null){const next=Math.max(fit.scale,Math.min(45,view.scale*f));if(at){const wx=(at[0]-dimensions.w/2)/view.scale+view.cx,wy=(at[1]-dimensions.h/2)/view.scale+view.cy;view.cx=wx-(at[0]-dimensions.w/2)/next;view.cy=wy-(at[1]-dimensions.h/2)/next;}view.scale=next;clampView();requestDraw();}
  function locate(p,scale=5){const a=xy(p);view={cx:a[0],cy:a[1],scale:Math.max(fit.scale,scale)};draw();map.focus({preventScroll:true});}
  function kanto(){locate([139.59,35.60],Math.min(20,Math.max(9,dimensions.w/45)));}
  function clickAction(t){
@@ -200,7 +214,7 @@
  async function start(){
   if(loading||loaded)return;loading=true;$('nk-loading').textContent='Loading public incident records…';
   try{const [d,b,g]=await Promise.all([load('data/incidents.json?v=20261208-nkir4'),load('data/kdc-bases.json?v=20261208-nkir1'),load('data/japan.geojson?v=20261208-nkir1').catch(()=>null)]);
-   if(!Array.isArray(d.records)||!Array.isArray(b.bases))throw Error('Invalid register data');records=d.records;bases=b.bases;geo=g;paths='<image class="nk-terrain" href="data/japan-terrain.webp?v=1" x="0" y="0" width="1059.1" height="999.96" preserveAspectRatio="none" pointer-events="none"/>'+mapPath();
+   if(!Array.isArray(d.records)||!Array.isArray(b.bases))throw Error('Invalid register data');records=d.records;bases=b.bases;geo=g;paths='<g class="nk-terrain" pointer-events="none">'+terrainImage('data/japan-terrain-region.webp?v=1',65,-5,195,75)+terrainImage('data/japan-terrain-detail.webp?v=1',116,17,160,50)+'</g>'+mapPath();
    load('data/japan-urban.json?v=1').then(u=>{const d=u.rings.map(r=>'M'+r.map(c=>xy(c).map(n=>n.toFixed(2))).join('L')+'Z').join('');paths+='<path class="nk-urban" d="'+d+'" fill="#ffd98a" fill-opacity=".5" stroke="#ffb84d" stroke-opacity=".35" stroke-width="3" vector-effect="non-scaling-stroke" pointer-events="none"/>';map.dataset.size='';requestDraw();}).catch(()=>{});
    const option=(v,label=v)=>'<option value="'+h(v)+'">'+h(label)+'</option>';
    $('nk-prefecture').insertAdjacentHTML('beforeend',[...new Set((geo?.features||[]).map(f=>f.properties.shapeName).concat(records.map(r=>r.prefecture).filter(Boolean)))].sort().map(v=>option(v)).join(''));
@@ -224,7 +238,7 @@
  ['nk-dots','nk-bases','nk-coverage'].forEach(id=>$(id).addEventListener('change',draw));
  $('nk-reset').addEventListener('click',()=>{$('nk-filter-form').reset();mode='density';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));syncFortitudeScale();update();resetView();});
  map.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:view.cx,cy:view.cy,moved:false};skipClick=false;});
- map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;map.setPointerCapture(e.pointerId);map.classList.add('nk-dragging');}if(drag.moved){view.cx=drag.cx-dx/view.scale;view.cy=drag.cy-dy/view.scale;requestDraw();}});
+ map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;map.setPointerCapture(e.pointerId);map.classList.add('nk-dragging');}if(drag.moved){view.cx=drag.cx-dx/view.scale;view.cy=drag.cy-dy/view.scale;clampView();drag.cx=view.cx;drag.cy=view.cy;drag.x=e.clientX;drag.y=e.clientY;requestDraw();}});
  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;skipClick=drag.moved;drag=null;map.classList.remove('nk-dragging');if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);setTimeout(()=>{skipClick=false;},50);}
  map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',endDrag);
  map.addEventListener('wheel',e=>{if(!view)return;const step=e.deltaY*(e.deltaMode===1?33:1);

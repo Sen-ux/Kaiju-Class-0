@@ -47,3 +47,28 @@
 #site-shell>footer{flex:0 0 auto;margin:0}
 .site-chrome{position:sticky;top:0;z-index:20;flex:0 0 auto}
 .site-chrome>.top{position:relative;top:auto}
+
+/* Home / official statement from National Command. */
+#home .director-message{margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,50px);padding:clamp(20px,3.5vw,40px);border:1px solid var(--line);border-left:6px solid var(--yellow);background:var(--white)}
+.director-message-copy{min-width:0}
+.director-message-copy>.eyebrow{color:#665c3d;font-size:10px;letter-spacing:.1em;line-height:1.6}
+.director-message h2{font-size:clamp(25px,3.2vw,42px);line-height:1.13;letter-spacing:-.025em;margin:12px 0 20px}
+.director-message blockquote{margin:0 0 17px;padding:3px 0 3px 17px;border-left:3px solid var(--yellow)}
+.director-message blockquote p{margin:0;color:#242424;font-size:clamp(21px,2.65vw,33px);font-weight:750;line-height:1.33;letter-spacing:-.015em}
+.director-statement{max-width:68ch;margin:0 0 23px;color:#504d46;font-size:15px;line-height:1.75}
+.director-attribution{padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.director-attribution strong{font-size:19px;color:#171717}.director-attribution>span{color:#59564e;font-size:13px}.director-attribution .director-attribution-meta{font:10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-top:4px}
+.director-record-link{margin-top:14px;padding:9px 12px;background:transparent;border:1px solid #a69f8e;color:#242424;font:700 10px/1.5 var(--mono);letter-spacing:.06em;display:inline-flex;align-items:center;gap:18px}
+.director-record-link:hover{background:var(--yellow);border-color:var(--yellow)}
+.director-portrait{margin:0;min-width:0;width:100%;max-width:320px;justify-self:end;overflow:hidden;border:1px solid #3a3935;background:#202020}
+.director-portrait-frame{aspect-ratio:3/4;position:relative;display:grid;place-items:center;background:#292927;overflow:hidden;isolation:isolate}
+.director-portrait-pending{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:16px;color:#d4cbb1}
+.director-portrait-pending svg{color:#ffc400;opacity:.8}
+.director-portrait-pending strong{font:700 11px/1.5 var(--mono);letter-spacing:.09em;color:#f3f0e9}
+.director-portrait-pending small{font-size:12px;color:#bdb7a8}
+.director-portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0}
+.director-portrait-frame img.is-loaded{opacity:1}
+.director-portrait figcaption{display:flex;flex-direction:column;gap:4px;background:#171717;color:#f3f0e9;border-top:3px solid var(--yellow);padding:13px 15px;overflow-wrap:anywhere}
+.director-portrait figcaption strong{font:700 12px/1.4 var(--mono);letter-spacing:.09em}
+.director-portrait figcaption span{font:9px/1.5 var(--mono);color:#ffc400;letter-spacing:.055em}
+@media(max-width:700px){#home .director-message{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 17px}.director-portrait{justify-self:start;max-width:260px}.director-statement{font-size:14px}}

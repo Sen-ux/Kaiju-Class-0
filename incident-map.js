@@ -13,7 +13,7 @@
  const pop=document.createElement('div');pop.className='nk-pop';pop.hidden=true;wrap.append(pop);
  const load=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json();};
  function mapSize(){
-  const w=Math.max(280,Math.round(wrap.clientWidth||760)),height=wrap.classList.contains('nk-expanded')?Math.max(380,Math.min(830,window.innerHeight-170)):Math.max(460,Math.min(650,Math.round(w*.83)));
+  const w=Math.max(120,Math.round(wrap.clientWidth||760)),height=wrap.classList.contains('nk-expanded')?Math.max(380,Math.min(830,window.innerHeight-170)):Math.max(460,Math.min(650,Math.round(w*.83)));
   map.style.height=height+'px';dimensions={w,h:height};map.setAttribute('viewBox','0 0 '+w+' '+height);
   if(!fit){const bounds=geoBounds();fit={cx:(bounds[0]+bounds[2])/2,cy:(bounds[1]+bounds[3])/2,scale:Math.min((w-44)/(bounds[2]-bounds[0]),(height-44)/(bounds[3]-bounds[1]))};}
  }
@@ -28,6 +28,16 @@
  }
  function screen(p){return [(p[0]-view.cx)*view.scale+dimensions.w/2,(p[1]-view.cy)*view.scale+dimensions.h/2];}
  function visible(p,margin=15){return p[0]>-margin&&p[1]>-margin&&p[0]<dimensions.w+margin&&p[1]<dimensions.h+margin;}
+ function syncFortitudeScale(){
+  const rail=$('nk-fortitude-scale'),hidden=mode!=='fortitude';
+  if(rail.hidden===hidden)return;
+  const atNational=!view||!fit||view.scale<=fit.scale*1.02;
+  rail.hidden=hidden;
+  if(!loaded||!wrap.clientWidth)return;
+  fit=null;mapSize();
+  if(atNational)view={...fit};
+  else view.scale=Math.max(fit.scale,view.scale);
+ }
  function resetView(){fit=null;mapSize();view={...fit};draw();}
  function makeHeat(){
   heatURL='';heatExtent=null;
@@ -170,7 +180,7 @@
  function kanto(){locate([139.59,35.60],Math.min(20,Math.max(9,dimensions.w/45)));}
  function clickAction(t){
   const d=t.dataset;
-  if(d.mode){mode=d.mode;root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));draw();}
+  if(d.mode){mode=d.mode;root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));syncFortitudeScale();draw();}
   else if(d.cluster){const g=clusters.get(d.cluster);if(!g)return;list(g.map(o=>o.r),true);pop.hidden=true;
    const pts=g.map(o=>xy(o.r.coordinates)),span=Math.max(...pts.map(p=>Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])));
    if(g.length<=12||span*45<40||view.scale>=44){spider=d.cluster;[view.cx,view.cy]=pts[0];}
@@ -206,7 +216,7 @@
  $('nk-to-slider').addEventListener('input',()=>sliderInput('to'));
  ['nk-search','nk-from','nk-to','nk-class','nk-environment','nk-prefecture','nk-division','nk-impact','nk-cost','nk-type'].forEach(id=>$(id).addEventListener(id==='nk-search'?'input':'change',()=>{if(id==='nk-search'){clearTimeout(update.t);update.t=setTimeout(update,160);return;}if(id==='nk-from'||id==='nk-to')$('nk-period').value='custom';update();}));
  ['nk-dots','nk-bases','nk-coverage'].forEach(id=>$(id).addEventListener('change',draw));
- $('nk-reset').addEventListener('click',()=>{$('nk-filter-form').reset();mode='density';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));update();resetView();});
+ $('nk-reset').addEventListener('click',()=>{$('nk-filter-form').reset();mode='density';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));syncFortitudeScale();update();resetView();});
  map.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:view.cx,cy:view.cy,moved:false};skipClick=false;});
  map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;map.setPointerCapture(e.pointerId);map.classList.add('nk-dragging');}if(drag.moved){view.cx=drag.cx-dx/view.scale;view.cy=drag.cy-dy/view.scale;requestDraw();}});
  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;skipClick=drag.moved;drag=null;map.classList.remove('nk-dragging');if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);setTimeout(()=>{skipClick=false;},50);}

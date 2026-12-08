@@ -83,3 +83,9 @@ No imagery or new roster entries are fabricated by the website. The emblem and t
 ## National Kaiju Incident Register (NKIR)
 
 The World module now includes a historical register after Detection and response and before the timeline. It lazy-loads 240 published entries (239 incidents + 1908 evidence) and a simplified local 47-prefecture boundary file. Five visualisation modes, filtered equal-weight heat density, clustered selectable markers, base directory, Kantō detail, indicative coverage circles, zoom/pan, expanded view, combined filters, synchronised historical year-range sliders, report details and aggregate known-value statistics are included. Historical uncertainty and comparable fictional 2038 yen are explicit. The 30 archive records remain unchanged and link to their dossiers via the existing detail interface. Source attribution and caveats: [data/NKIR-SOURCES.md](data/NKIR-SOURCES.md). Smooth scrollbars, all audio assets, existing route/entry timings and departmental themes are preserved.
+
+## Fortitude scale and Director-General's statement
+
+The Peak Fortitude map mode includes a narrow vertical F0–F10 ruler on the right, with the six existing classification colours and a separate unknown-fortitude swatch. It occupies its own space rather than covering map markers, and is hidden in other visualisation modes. Switching modes adjusts the map viewport; reset restores the original full-width density view.
+
+The homepage includes a fictional public statement from Director-General Masanori Kurose (personnel file 16), after the headline statistics and before Beyond the sirens. The quotation and statement are new in-universe copy. Upload a separate 3:4 portrait to `assets/characters/masanori-kurose-portrait.webp` (WebP preferred; e.g. 900×1200). The pending image slot automatically disappears on successful image load. The existing personnel portrait path is unchanged.

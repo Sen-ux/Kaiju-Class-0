@@ -11,6 +11,8 @@
   const session=document.getElementById('entry-session');
   const sessionKey='kdc.archive.guest-session.v1';
   const maxLength=256;
+  const blackoutHoldMs=840;
+  const fadeFallbackMs=900;
   let granting=false,composing=false;
   const hasSession=()=>{try{return sessionStorage.getItem(sessionKey)==='open';}catch{return false;}};
   const markSession=()=>{try{sessionStorage.setItem(sessionKey,'open');}catch{}};
@@ -32,11 +34,18 @@
       window.scrollTo(0,0);
     }
   }
-  // Only after the CRT has gone dark, briefly hold the dark screen
-  // and gently reveal the archive. Keep it inert throughout the fade.
-  function fadeInArchive(){
+  // Keep the opaque veil in place for an explicit, independent hold.
+  // Do not begin the fade or its fallback timer until the hold ends.
+  function holdBlackout(){
     terminal.hidden=true;
     terminal.classList.remove('entry-handover');
+    blackout.hidden=false;
+    blackout.classList.remove('entry-blackout-fading');
+    if(typeof performance!=='undefined'&&typeof performance.mark==='function')performance.mark('kdc-crt-complete');
+    window.setTimeout(fadeInArchive,blackoutHoldMs);
+  }
+  function fadeInArchive(){
+    if(typeof performance!=='undefined'&&typeof performance.mark==='function')performance.mark('kdc-archive-fade-start');
     let finished=false,fallback;
     function finish(){
       if(finished)return;
@@ -53,7 +62,7 @@
     blackout.addEventListener('animationcancel',onEnd);
     blackout.classList.add('entry-blackout-fading');
     // Safety fallback for unavailable or interrupted CSS animation.
-    fallback=window.setTimeout(finish,1740);
+    fallback=window.setTimeout(finish,fadeFallbackMs);
   }
   // Render the archive behind an opaque dark layer, so the CRT's
   // luminous line remains isolated and visible until it vanishes.
@@ -69,7 +78,7 @@
       terminal.removeEventListener('animationend',onEnd);
       terminal.removeEventListener('animationcancel',onCancel);
       window.clearTimeout(fallback);
-      fadeInArchive();
+      holdBlackout();
     }
     function onEnd(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}
     function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}

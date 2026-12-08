@@ -24,9 +24,16 @@ const savedVol=Number(read('volume',20));
 a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):20)/100;
 a.muted=read('muted','false')==='true';
 const dock=$('kdc-audio').querySelector('.ka-dock');
-// Non-overlay dock. Animate a normal-flow shell, so the rest of the page moves with it.
+// Animate only the absolute overlay; the sticky header and document retain their height.
 const root=$('kdc-audio'),shell=$('ka-reveal-shell'),motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let panelOpen=false,reveal=null;
+function syncPanelBounds(){const r=dock.getBoundingClientRect();if(r.height)root.style.setProperty('--ka-panel-top',Math.ceil(r.bottom+4)+'px');}
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(syncPanelBounds);observer.observe($('site-chrome'));observer.observe(dock);}
+window.addEventListener('resize',syncPanelBounds);
+window.visualViewport?.addEventListener('resize',syncPanelBounds);
+document.addEventListener('pointerdown',e=>{if(panelOpen&&!root.contains(e.target))showPanel(false)});
+document.addEventListener('keydown',e=>{if(panelOpen&&e.key==='Escape')showPanel(false)});
+window.addEventListener('hashchange',()=>{if(panelOpen)showPanel(false)});
 function settlePanel(){if(reveal){const previous=reveal;reveal=null;previous.cancel();}shell.hidden=!panelOpen;shell.inert=!panelOpen;shell.classList.remove('ka-transitioning');panel.classList.remove('ka-transitioning');}
 function showPanel(open){
  if(open===panelOpen)return;
@@ -34,6 +41,7 @@ function showPanel(open){
  const fromClip=wasHidden?'inset(0 0 0 86%)':getComputedStyle(shell).clipPath;
  if(reveal){const previous=reveal;reveal=null;previous.cancel();}
  panelOpen=open;
+ if(open)syncPanelBounds();
  if(!open&&shell.contains(document.activeElement))toggle.focus({preventScroll:true});
  shell.inert=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Collapse audio archive':'Expand audio archive');toggle.title=open?'Collapse audio archive':'Expand audio archive';$('ka-toggle-indicator').textContent=open?'−':'+';
  if(motion.matches||typeof shell.animate!=='function'){settlePanel();return;}

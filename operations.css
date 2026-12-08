@@ -1,5 +1,5 @@
 /* Shared section typography and fictional operations feed. */
-:is(#world,#personnel,#armaments,#archive) .page-heading h1{font-weight:400;letter-spacing:.045em;word-spacing:.12em;line-height:1.04;font-size:clamp(38px,6.6vw,96px);overflow-wrap:normal;word-break:normal}
+:is(#world,#personnel,#armaments,#archive) .page-heading h1{font-weight:950;letter-spacing:.025em;word-spacing:normal;line-height:1.04;font-size:clamp(38px,6.6vw,96px);overflow-wrap:normal;word-break:normal}
 .ops-feed,.ops-strength{color:#f6f3eb;background:#1b2022;border:1px solid #3d474b;border-left:6px solid #ffc400;min-width:0}
 .ops-feed{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin:26px 0;gap:0}
 .ops-feed-main,.ops-feed-side{padding:clamp(16px,3vw,30px);min-width:0}
@@ -14,7 +14,19 @@
 .ops-increment{font:700 15px var(--mono);color:#ffc400;opacity:0;transform:translateY(6px)}
 .ops-increment.is-ticking{animation:ops-confirm .95s ease-out both}
 @keyframes ops-confirm{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-7px)}}
-.ops-tick{height:4px;background:#414b4e;margin:9px 0 13px;overflow:hidden}.ops-tick i{display:block;height:100%;width:0;background:#ffc400;transition:width 1s linear}
+.ops-monitor{display:flex;align-items:center;gap:8px;margin:10px 0 13px;padding:9px 0;border-top:1px solid #414b4e;border-bottom:1px solid #414b4e;color:#c0c7c9;font:700 10px/1.35 var(--mono);letter-spacing:.06em}
+.ops-monitor-led{width:7px;height:7px;border:1px solid #8e9c9d;border-radius:50%;background:#58676a;flex:none}
+.ops-monitor.is-confirmed{color:#ffc400}.ops-monitor.is-confirmed .ops-monitor-led{background:#ffc400;border-color:#ffc400;box-shadow:0 0 8px #ffc40066}
+#ops-kills{display:inline-flex;align-items:center;line-height:1.12;max-width:100%;letter-spacing:0}
+.ops-digits{display:inline-flex;align-items:center;white-space:nowrap}
+.ops-digit{display:inline-block;width:1ch;height:1.12em;overflow:hidden;vertical-align:top;line-height:1.12}
+.ops-digit-strip{display:flex;flex-direction:column;transform:translateY(0)}
+.ops-digit-strip>span{display:block;height:1.12em;flex:none;line-height:1.12;text-align:center}
+.ops-digit-strip.is-rolling{animation:ops-odometer .66s cubic-bezier(.22,.61,.36,1) var(--ops-delay,0ms) both}
+.ops-digit-separator{width:.62ch;text-align:center}
+.ops-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes ops-odometer{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
 .ops-feed p,.ops-strength p{font-size:12px;line-height:1.55;color:#c0c7c9;margin:0}
 .ops-caption{color:#ffc400;font:700 10px/1.4 var(--mono);letter-spacing:.08em}
 .ops-feed-side>strong{font:700 clamp(31px,4vw,47px)/1.15 var(--mono);letter-spacing:-.045em;margin:12px 0 4px;color:#f6f3eb}
@@ -34,5 +46,5 @@
 .ops-strength-grid .ops-kes{border-top:3px solid #dc5918}.ops-strength-grid .ops-kes span{color:#ff955e}
 .ops-strength p.ops-note{margin-top:12px;font-size:11px}
 @media(max-width:850px){.ops-strength-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-strength-grid .ops-total{grid-column:1/-1}}
-@media(max-width:600px){:is(#world,#personnel,#armaments,#archive) .page-heading h1{font-size:clamp(27px,8.2vw,49px);letter-spacing:.045em;word-spacing:.1em}.ops-feed{grid-template-columns:1fr}.ops-feed-side{border-left:0;border-top:1px solid #3d474b}.ops-feed{margin:20px 0}.ops-strength-grid>div{padding:12px 9px}}
-@media(prefers-reduced-motion:reduce){.ops-tick i,.ops-increment{transition:none;animation:none!important}}
+@media(max-width:600px){:is(#world,#personnel,#armaments,#archive) .page-heading h1{font-size:clamp(27px,8.2vw,49px);letter-spacing:.025em;word-spacing:normal}.ops-feed{grid-template-columns:1fr}.ops-feed-side{border-left:0;border-top:1px solid #3d474b}.ops-feed{margin:20px 0}.ops-strength-grid>div{padding:12px 9px}}
+@media(prefers-reduced-motion:reduce){.ops-increment{transition:none;animation:none!important}.ops-digit-strip.is-rolling{animation:none!important;transform:translateY(-50%)}}

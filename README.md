@@ -26,7 +26,7 @@ The archive summaries are condensed for this first version; the original detaile
 
 ## Audio archive (Vol. 01)
 
-The floating audio player uses native HTML audio, a sequential loop, track selection, seek, play/pause, mute and volume controls. Playback is off until enabled by a visitor. The panel may be collapsed without interrupting playback, and track and volume preferences are stored locally. Default volume is 20%.
+The floating audio player uses native HTML audio, a sequential loop, track selection, seek, play/pause, mute and volume controls. Playback is attempted automatically on entry unless the visitor has previously switched music off. If the browser blocks audible autoplay, the player displays PLAY and retries on the first ordinary user interaction or an explicit play request. The panel may be collapsed without interrupting playback, and track and volume preferences are stored locally. Default volume is 20%.
 
 Place the original eight MP3s under `assets/music/` with their exact filenames (including spaces and capitalisation):
 ```
@@ -39,4 +39,8 @@ Place the original eight MP3s under `assets/music/` with their exact filenames (
 07-Nothing on the Schedule.mp3
 08-Out of Office.mp3
 ```
-The code and playlist are committed, but the actual MP3s must be uploaded separately. Do not rename the tracks unless you also update audio-player.js.
+The eight MP3s have been uploaded under assets/music/. Do not rename the tracks unless you also update audio-player.js.
+
+## Personnel directory order
+
+Recruit squads appear first, in order: Squad 01 Vanguard, Squad 02 Bastion, Squad 03 Reconnaissance, Squad 04 Wildcards, Squad 05 Irregulars. First Division, National Command, Research & Development, Training, Central Command and KES Crew 07 follow in distinct groups. Search and affiliation filtering preserve that grouping and order.

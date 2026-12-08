@@ -19,31 +19,37 @@ const iconMute='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v
 const read=(k,f)=>{try{const v=localStorage.getItem('kdc.audio.'+k);return v===null?f:v}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem('kdc.audio.'+k,String(v))}catch{}};
 const time=s=>{const n=Math.max(0,Math.round(Number(s)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
-let index=Math.max(0,Math.min(tracks.length-1,Math.trunc(Number(read('track',0)))||0)), loaded=-1, request=0, wantsPlay=false;
+let index=Math.max(0,Math.min(tracks.length-1,Math.trunc(Number(read('track',0)))||0)), loaded=-1, request=0, wantsPlay=false, awaitingGesture=false;
 const savedVol=Number(read('volume',20));
 a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):20)/100;
 a.muted=read('muted','false')==='true';
 function showPanel(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));$('ka-toggle-indicator').textContent=open?'−':'+';if(!open&&panel.contains(document.activeElement))toggle.focus()}
 function setStatus(s=''){status.textContent=s}
-function updatePlaying(){const playing=!a.paused&&!a.ended;const on=playing||wantsPlay;play.innerHTML=on?iconPause:iconPlay;play.setAttribute('aria-label',on?'Pause music':'Play music');power.setAttribute('aria-pressed',String(on));power.setAttribute('aria-label',on?'Turn music off':'Turn music on');$('ka-power-label').textContent=on?'ON':'OFF'}
+function updatePlaying(){const playing=!a.paused&&!a.ended;const on=playing||wantsPlay;play.innerHTML=on?iconPause:iconPlay;play.setAttribute('aria-label',on?'Pause music':'Play music');power.setAttribute('aria-pressed',String(on));power.setAttribute('aria-label',on?'Turn music off':awaitingGesture?'Enable soundtrack — browser requires interaction':'Turn music on');power.title=awaitingGesture?'Click to enable music':'Toggle music';$('ka-power-label').textContent=on?'ON':awaitingGesture?'PLAY':'OFF'}
 function updateVolume(){const n=Math.round(a.volume*100);volume.value=String(n);$('ka-volume-label').textContent=a.muted?'MUTED':n+'%';mute.innerHTML=a.muted||n===0?iconMute:iconVolume;mute.setAttribute('aria-label',a.muted?'Unmute music':'Mute music');mute.setAttribute('aria-pressed',String(a.muted))}
 function updateTime(){const duration=loaded===index&&Number.isFinite(a.duration)&&a.duration>0?a.duration:tracks[index].duration;const current=loaded===index&&Number.isFinite(a.currentTime)?a.currentTime:0;seek.max=String(duration);seek.value=String(Math.min(current,duration));seek.disabled=!(loaded===index&&Number.isFinite(a.duration)&&a.duration>0);$('ka-elapsed').textContent=time(current);$('ka-end').textContent=time(duration);$('ka-duration').textContent=time(duration);seek.setAttribute('aria-valuetext',time(current)+' of '+time(duration))}
 const playlist=$('ka-playlist');
 for(const [i,t] of tracks.entries()){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.track=String(i);b.innerHTML='<span class="ka-number">'+t.id+'</span><span><span class="ka-song-title">'+t.title+'</span><span class="ka-song-category">'+t.category+'</span></span><span class="ka-song-time">'+time(t.duration)+'</span>';b.addEventListener('click',()=>select(i,true));li.append(b);playlist.append(li)}
 function render(){const t=tracks[index];$('ka-index').textContent='SELECTED TRACK // '+t.id;$('ka-title').textContent=t.title;$('ka-category').textContent=t.category;playlist.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));updateTime();updatePlaying()}
 function load(){if(loaded===index)return;loaded=index;a.src=tracks[index].file;a.load()}
-async function start(){const token=++request;wantsPlay=true;setStatus();updatePlaying();load();try{await a.play();if(token!==request)return;wantsPlay=false;updatePlaying()}catch(e){if(token!==request)return;wantsPlay=false;updatePlaying();setStatus(e.name==='NotAllowedError'?'Playback was blocked. Press play to enable music.':'Audio unavailable. Check that the original MP3 files are in assets/music/.')}}
-function stop(){request++;wantsPlay=false;a.pause();updatePlaying()}
+async function start(){const token=++request;awaitingGesture=false;wantsPlay=true;save('enabled',true);setStatus();updatePlaying();load();try{await a.play();if(token!==request)return;wantsPlay=false;updatePlaying()}catch(e){if(token!==request)return;wantsPlay=false;awaitingGesture=e.name==='NotAllowedError';updatePlaying();setStatus(awaitingGesture?'Your browser requires interaction before playing audio. Click anywhere on the site or press play to begin.':'Audio unavailable. Check that the original MP3 files are in assets/music/.')}}
+function stop(){request++;wantsPlay=false;awaitingGesture=false;a.pause();updatePlaying()}
 function select(i,autoplay){stop();index=(i+tracks.length)%tracks.length;save('track',index);if(loaded===index){try{a.currentTime=0}catch{}}else{a.removeAttribute('src');a.load();loaded=-1}setStatus();render();if(autoplay)start()}
-function toggleMusic(){if(wantsPlay||!a.paused)stop();else start()}
+function toggleMusic(){if(wantsPlay||!a.paused){save('enabled',false);stop();setStatus()}else start()}
+function retryAutoplay(e){if(!awaitingGesture||read('enabled','true')==='false'||!e.isTrusted)return;if(e.type==='keydown'&&(['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key)||e.repeat))return;const target=e.target;if(target instanceof Element&&target.closest('#kdc-audio')&&!target.closest('#ka-toggle'))return;start();}
+document.addEventListener('click',retryAutoplay);
+document.addEventListener('keydown',retryAutoplay);
 toggle.addEventListener('click',()=>showPanel(panel.hidden));$('ka-close').addEventListener('click',()=>showPanel(false));panel.addEventListener('keydown',e=>{if(e.key==='Escape'){showPanel(false);e.stopPropagation()}});
 play.addEventListener('click',toggleMusic);power.addEventListener('click',toggleMusic);
-$('ka-prev').addEventListener('click',()=>select(index-1,wantsPlay||!a.paused));
-$('ka-next').addEventListener('click',()=>select(index+1,wantsPlay||!a.paused));
+$('ka-prev').addEventListener('click',()=>select(index-1,wantsPlay||!a.paused||awaitingGesture));
+$('ka-next').addEventListener('click',()=>select(index+1,wantsPlay||!a.paused||awaitingGesture));
 seek.addEventListener('input',()=>{if(!seek.disabled&&Number.isFinite(a.duration)){a.currentTime=Math.min(a.duration,Math.max(0,Number(seek.value)));updateTime()}});
 volume.addEventListener('input',()=>{a.volume=Number(volume.value)/100;a.muted=false;save('volume',volume.value);save('muted',false);updateVolume()});
 mute.addEventListener('click',()=>{a.muted=!a.muted;if(!a.muted&&a.volume===0){a.volume=.2;save('volume',20)}save('muted',a.muted);updateVolume()});
 ['loadedmetadata','durationchange','timeupdate','seeked'].forEach(ev=>a.addEventListener(ev,updateTime));
 ['play','playing','pause'].forEach(ev=>a.addEventListener(ev,updatePlaying));a.addEventListener('playing',()=>{setStatus();updatePlaying()});a.addEventListener('ended',()=>select(index+1,true));a.addEventListener('error',()=>{if(loaded===index&&a.getAttribute('src')){wantsPlay=false;updatePlaying();setStatus('Audio unavailable. Check that the original MP3 files are in assets/music/.')}});
 updateVolume();render();
+// Try audible playback on entry. If the browser blocks it, the first
+// ordinary trusted interaction will retry. A saved OFF preference wins.
+if(read('enabled','true')!=='false')start();
 })();

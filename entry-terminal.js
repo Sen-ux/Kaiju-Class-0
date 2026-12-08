@@ -53,7 +53,7 @@
     blackout.addEventListener('animationcancel',onEnd);
     blackout.classList.add('entry-blackout-fading');
     // Safety fallback for unavailable or interrupted CSS animation.
-    fallback=window.setTimeout(finish,1600);
+    fallback=window.setTimeout(finish,1740);
   }
   // Render the archive behind an opaque dark layer, so the CRT's
   // luminous line remains isolated and visible until it vanishes.

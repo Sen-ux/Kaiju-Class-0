@@ -153,7 +153,7 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
 }
 .entry-blackout[hidden] {display:none!important;}
 .entry-blackout.entry-blackout-fading {
-  animation:kdc-archive-fade-in 650ms ease-in-out 700ms both;
+  animation:kdc-archive-fade-in 650ms ease-in-out 840ms both;
 }
 @keyframes kdc-archive-fade-in {
   from {opacity:1;}

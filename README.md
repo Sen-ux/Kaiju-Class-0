@@ -44,3 +44,7 @@ The eight MP3s have been uploaded under assets/music/. Do not rename the tracks 
 ## Personnel directory order
 
 Recruit squads appear first, in order: Squad 01 Vanguard, Squad 02 Bastion, Squad 03 Reconnaissance, Squad 04 Wildcards, Squad 05 Irregulars. First Division, National Command, Research & Development, Training, Central Command and KES Crew 07 follow in distinct groups. Search and affiliation filtering preserve that grouping and order.
+
+## Personnel files
+
+Each recruit has an explicit numbered squad affiliation beside their name; other personnel retain their department or division. Current and historical Numbered Series assignments are recorded separately from personalised equipment. Opening a personnel file displays its biographical overview, initial RCP where applicable, appearance, career background, personality, duties, equipment, strengths, limitations and team relationships.

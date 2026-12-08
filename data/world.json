@@ -14,7 +14,19 @@
       "personality": "Proud, ambitious, outspoken and fiercely competitive. Comes from a military family and refuses preferential treatment. Wants to become the youngest division captain.",
       "notes": "Powerful short bursts; limited high-output endurance. Rival to Shiori and Renji.",
       "category": "Recruits",
-      "image": "assets/characters/akari-kuze.webp"
+      "image": "assets/characters/akari-kuze.webp",
+      "squadNumber": 1,
+      "affiliation": "Squad 01 — Vanguard",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Raised in a military household, Akari entered the recruitment process intending to earn her own standing rather than inherit the reputation of her family. Her long-term ambition is to captain a division, and she approaches even routine exercises as opportunities to demonstrate improvement.",
+        "temperament": "Direct, outspoken and intensely competitive. She responds well to sincere challenges, dislikes condescension and tends to interpret a teammate's improvement as motivation to work harder. Beneath her pride is a genuine desire to be dependable when others need her.",
+        "duties": "Frontline heavy assault, combining decisive axe strikes with short periods of elevated suit output. Her aggressive approach is best supported by teammates who can track movement, maintain spacing and provide covering fire.",
+        "strengths": "High peak release, physical confidence, decisive engagement and willingness to take responsibility.",
+        "limitations": "The difference between maximum and sustained release makes prolonged high-output combat a weakness. Her competitive instincts can encourage unnecessary exertion; training should emphasise disengagement and pacing.",
+        "relationships": "Renji and Shiori are natural rivals. Mio often provides a more measured perspective. Their disagreements are usually about performance rather than personal hostility."
+      }
     },
     {
       "id": "02",
@@ -30,7 +42,19 @@
       "personality": "Boisterous, sociable, competitive and occasionally reckless. Former martial artist. Takes defeat personally but rarely holds grudges.",
       "notes": "Excellent melee technique and endurance. Constantly challenges Akari.",
       "category": "Recruits",
-      "image": "assets/characters/renji-asakura.webp"
+      "image": "assets/characters/renji-asakura.webp",
+      "squadNumber": 1,
+      "affiliation": "Squad 01 — Vanguard",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Before joining the KDC, Renji developed his fighting instincts through martial arts. Recruitment offers him the opportunity to apply that foundation within a disciplined team rather than individual competition.",
+        "temperament": "Loud, sociable and eager to test himself. He enjoys spirited arguments and challenges, takes a loss badly in the moment, but seldom carries resentment into the next day. His bravado does not mean he is indifferent to the people beside him.",
+        "duties": "Close-quarters suppression with twin biological blades. Favours continuous movement, adaptable combinations and creating openings for Vanguard's other combatants.",
+        "strengths": "Strong melee fundamentals, sustained effort, confidence and rapid adjustment at close range.",
+        "limitations": "Can become impatient when ordered to hold position. Needs to distinguish a useful opportunity from an unnecessary risk, especially around civilians or teammates.",
+        "relationships": "Akari is his most immediate competitive foil. Mio's observations can help him recognise threats he overlooks while focused on the fight."
+      }
     },
     {
       "id": "03",
@@ -46,7 +70,19 @@
       "personality": "Reserved, perceptive, pragmatic and dry-witted. Daughter of an evacuation coordinator. Often the voice of reason.",
       "notes": "Precise, efficient output regulation and situational awareness.",
       "category": "Recruits",
-      "image": "assets/characters/mio-tachibana.webp"
+      "image": "assets/characters/mio-tachibana.webp",
+      "squadNumber": 1,
+      "affiliation": "Squad 01 — Vanguard",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "As the daughter of an evacuation coordinator, Mio grew up familiar with the civilian consequences of kaiju incidents. That perspective informs her interest in precision and controlled engagements rather than raw destructive output.",
+        "temperament": "Reserved and observant, with dry humour that tends to emerge when the rest of the squad is being especially loud. She prefers useful, concise communication to dramatic displays and is comfortable leaving a silence unfilled.",
+        "duties": "Precision marksman using a conventional biological rifle. Supports Vanguard by tracking targets, maintaining situational awareness and delivering accurate fire when openings appear.",
+        "strengths": "Consistent output regulation, target prioritisation, awareness and measured decision-making.",
+        "limitations": "Her role depends on sightlines and coordination; confined or chaotic engagements can undermine those advantages. Moderate release does not make her a substitute for heavy suppression.",
+        "relationships": "Often the practical voice between Akari and Renji. Appreciates teammates who communicate clearly and maintain their assigned positions."
+      }
     },
     {
       "id": "04",
@@ -62,7 +98,19 @@
       "personality": "Patient, dependable and gentle. Former disaster-response worker; protects others but struggles to accept help.",
       "notes": "Strong endurance and tolerance.",
       "category": "Recruits",
-      "image": "assets/characters/daichi-morisawa.webp"
+      "image": "assets/characters/daichi-morisawa.webp",
+      "squadNumber": 2,
+      "affiliation": "Squad 02 — Bastion",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Daichi came to the corps from disaster-response work. Experience with evacuation and damaged infrastructure gives him a strong appreciation for the difference between neutralising a kaiju and actually keeping people safe.",
+        "temperament": "Patient, steady and protective. He is approachable outside duty and often notices when others need help, but can be reluctant to admit when he needs support himself.",
+        "duties": "Defensive suppression using a shield and rifle. Helps establish safe working space for Bastion, protects vulnerable personnel and supports withdrawal or evacuation.",
+        "strengths": "Excellent sustained release relative to his maximum, defensive discipline, patience and physical resilience.",
+        "limitations": "His protective instincts can lead to taking too much responsibility. Heavy defensive equipment cannot compensate indefinitely for a mismatch in threat level.",
+        "relationships": "Rikka and Sōta benefit from his steadiness, but he should rely on their contributions rather than trying to handle every danger alone."
+      }
     },
     {
       "id": "05",
@@ -78,7 +126,19 @@
       "personality": "Tomboyish, straightforward, teasing and fascinated by machinery. Former industrial mechanic; dreams of commissioning a custom weapon.",
       "notes": "Explosive output, prone to overexertion.",
       "category": "Recruits",
-      "image": "assets/characters/rikka-tsunemori.webp"
+      "image": "assets/characters/rikka-tsunemori.webp",
+      "squadNumber": 2,
+      "affiliation": "Squad 02 — Bastion",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Rikka previously worked as an industrial mechanic. She is familiar with machinery, maintenance and the frustration of equipment that looks impressive on paper but behaves differently under load. She hopes to commission a personalised armament one day.",
+        "temperament": "Straightforward, tomboyish and teasing. She enjoys working with her hands and dislikes needless formality. Her enthusiasm for equipment is infectious, although she can become stubborn when told to stop experimenting or pushing her limits.",
+        "duties": "Heavy close-to-mid-range suppression with a biological shotgun. Delivers concentrated bursts and uses openings created by Bastion's defensive and support specialists.",
+        "strengths": "Strong burst release, familiarity with equipment, practical problem-solving and confidence under physical pressure.",
+        "limitations": "High-output endurance is substantially below peak release. She needs to manage recoil, fatigue and enthusiasm rather than treat every encounter as a chance to test equipment.",
+        "relationships": "Daichi provides a stable defensive partner. Sōta's curiosity gives her an audience for mechanical explanations and occasional teasing."
+      }
     },
     {
       "id": "06",
@@ -94,7 +154,19 @@
       "personality": "Friendly, enthusiastic and easily embarrassed. Grew up idolising KDC officers, especially Reina.",
       "notes": "Strong teamwork and awareness despite modest output.",
       "category": "Recruits",
-      "image": "assets/characters/sota-ibuki.webp"
+      "image": "assets/characters/sota-ibuki.webp",
+      "squadNumber": 2,
+      "affiliation": "Squad 02 — Bastion",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Sōta grew up admiring KDC officers, particularly Captain Reina Takamine. Entering the corps is a significant personal milestone, but the realities of recruitment are more demanding than watching successful operations from a distance.",
+        "temperament": "Enthusiastic, friendly and easily flustered. He takes instruction seriously, asks questions and wants to prove he belongs without letting the others down. Recognition from officers can leave him visibly embarrassed.",
+        "duties": "Mobile support with a standard service rifle. Contributes through observation, coordinated movement, covering fire and reliable communication rather than high-output individual suppression.",
+        "strengths": "Team awareness, willingness to learn, attentiveness and cooperation.",
+        "limitations": "Modest initial RCP restricts his ability to face higher-fortitude specimens independently. Inexperience and admiration for senior officers can create pressure to overperform.",
+        "relationships": "Bastion gives him experienced practical influences in Daichi and Rikka. His admiration for Reina is professional and does not imply any special relationship."
+      }
     },
     {
       "id": "07",
@@ -110,7 +182,19 @@
       "personality": "Analytical, inquisitive and unnervingly observant. Former kaiju behavioural science student; admires Dr. Mibu.",
       "notes": "Studies biological weaknesses and behaviour.",
       "category": "Recruits",
-      "image": "assets/characters/natsume-kiryu.webp"
+      "image": "assets/characters/natsume-kiryu.webp",
+      "squadNumber": 3,
+      "affiliation": "Squad 03 — Reconnaissance",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Natsume studied kaiju behavioural science before recruitment. Field service allows her to observe living specimens under conditions that laboratory records alone cannot reproduce. She respects Dr. Mibu's scientific standards.",
+        "temperament": "Analytical and inquisitive, sometimes unsettlingly observant. She asks precise questions and notices inconsistencies in explanations. Curiosity is a useful quality provided it remains subordinate to operational safety.",
+        "duties": "Tactical reconnaissance and ranged support with a light marksman rifle. Examines movement, morphology and changing behaviour to help the team interpret unfamiliar threats.",
+        "strengths": "Biological knowledge, pattern recognition, precise communication and efficient moderate output.",
+        "limitations": "An unusual specimen can attract her attention at the wrong moment. Observations remain provisional until corroborated; identifying a feature is not proof of a weakness.",
+        "relationships": "Works naturally with Haruto's mobile observation and Kei's practical anatomy experience. Her respect for R&D does not confer laboratory or clearance authority."
+      }
     },
     {
       "id": "08",
@@ -126,7 +210,19 @@
       "personality": "Laconic, relaxed, free-spirited and quietly competitive. Former competitive runner.",
       "notes": "Exceptional burst mobility; poor sustained high-output tolerance.",
       "category": "Recruits",
-      "image": "assets/characters/haruto-saegusa.webp"
+      "image": "assets/characters/haruto-saegusa.webp",
+      "squadNumber": 3,
+      "affiliation": "Squad 03 — Reconnaissance",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Haruto's background as a competitive runner shaped his understanding of acceleration, momentum and pacing. He brings that physical familiarity to suit-assisted movement, where ordinary athletic intuition must be adapted to amplified forces.",
+        "temperament": "Relaxed, concise and quietly competitive. He is rarely the loudest person in the room and tends to demonstrate an ability rather than describe it. He values freedom of movement but is not indifferent to team obligations.",
+        "duties": "High-mobility interception and reconnaissance with a biological blade and rifle. Favours rapid repositioning, short engagements and relaying information from changing vantage points.",
+        "strengths": "Exceptional burst mobility, athletic coordination and opportunistic movement.",
+        "limitations": "The substantial gap between maximum and sustained release makes repeated bursts costly. Effective deployment requires recovery windows and a clear withdrawal route.",
+        "relationships": "Natsume provides analytical direction; Kei brings practical caution. Haruto's mobility is most valuable when it serves the squad's shared information picture."
+      }
     },
     {
       "id": "09",
@@ -142,7 +238,19 @@
       "personality": "Humble, practical, hardworking and quietly humorous. Former KES worker under Gorō.",
       "notes": "Excellent practical anatomy knowledge; very low initial output.",
       "category": "Recruits",
-      "image": "assets/characters/kei-arakida.webp"
+      "image": "assets/characters/kei-arakida.webp",
+      "squadNumber": 3,
+      "affiliation": "Squad 03 — Reconnaissance",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Kei worked in civilian carcass recovery under Gorō Nakanishi before entering recruitment. He has already seen the labour, hazards and logistics that remain after an operation is declared successful. His unusually low initial output has not discouraged him from applying.",
+        "temperament": "Humble, practical and hardworking, with a quiet sense of humour. He is accustomed to unglamorous jobs and places greater value on finishing a task safely than on receiving credit.",
+        "duties": "General-purpose reconnaissance support using a standard rifle and utility blade. Applies familiarity with kaiju remains, industrial environments and recovery constraints to field observations.",
+        "strengths": "Practical anatomy knowledge, patience, grounded risk assessment and willingness to perform support work.",
+        "limitations": "Very low measured release makes direct high-threat engagements unsuitable without substantial support. Experience with dead specimens must not be confused with mastery of living kaiju behaviour.",
+        "relationships": "Previously worked with KES Crew 07, especially Gorō and Shun. His current teammates Natsume and Haruto offer complementary scientific and mobility strengths."
+      }
     },
     {
       "id": "10",
@@ -158,7 +266,19 @@
       "personality": "Polite, disciplined and stubbornly perfectionistic. Privately trained; struggles with family expectations.",
       "notes": "Precise technique and high compatibility. Akari's rival.",
       "category": "Recruits",
-      "image": "assets/characters/shiori-amamiya.webp"
+      "image": "assets/characters/shiori-amamiya.webp",
+      "squadNumber": 4,
+      "affiliation": "Squad 04 — Wildcards",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Shiori received private preparation before recruitment and carries significant expectations from her family. Her ambition is accompanied by a desire to demonstrate that her discipline and competence are her own.",
+        "temperament": "Polite, composed and exceptionally demanding of herself. She dislikes careless work, can be stubborn about standards and may conceal frustration beneath formal manners. A serious challenge is more persuasive to her than casual praise.",
+        "duties": "Precision assault using a biological combat spear. Emphasises reach, controlled movements and deliberate application of suit output rather than indiscriminate force.",
+        "strengths": "High initial release, precise technique, disciplined practice and strong sustained output.",
+        "limitations": "Perfectionism can make adaptation difficult when events refuse to follow an ideal plan. She must tolerate imperfect execution and trust teammates' judgement.",
+        "relationships": "Akari is an established rival. Tōma's irreverence and Yuna's more approachable manner provide contrasting influences within Wildcards."
+      }
     },
     {
       "id": "11",
@@ -174,7 +294,19 @@
       "personality": "Smug, playful, provocative and hard to intimidate. Working-class coastal upbringing; serious in danger.",
       "notes": "Strong instincts and adaptation; inconsistent discipline.",
       "category": "Recruits",
-      "image": "assets/characters/toma-inukai.webp"
+      "image": "assets/characters/toma-inukai.webp",
+      "squadNumber": 4,
+      "affiliation": "Squad 04 — Wildcards",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Tōma comes from a working-class coastal background. His attitude toward authority is less ceremonial than that of privately trained or military-family recruits; he measures respect through competence and conduct.",
+        "temperament": "Smug, playful and provocative. Enjoys getting reactions and is difficult to intimidate, but the teasing falls away when danger becomes immediate. His casual manner should not be mistaken for a lack of awareness.",
+        "duties": "Mobile assault using paired compact firearms. Favours adaptable positioning, rapid responses and supporting sudden openings in the squad's formation.",
+        "strengths": "Strong combat instincts, improvisation, confidence under pressure and useful burst output.",
+        "limitations": "Inconsistent discipline and a tendency to push boundaries can interfere with coordinated operations. Sustained engagements require better output management.",
+        "relationships": "Shiori's formality makes her an obvious target for teasing, while Yuna can call him out when humour becomes unhelpful."
+      }
     },
     {
       "id": "12",
@@ -190,7 +322,19 @@
       "personality": "Compassionate, sociable, emotionally perceptive and assertive. Former emergency medical trainee.",
       "notes": "Efficient sustained output and composure during rescue.",
       "category": "Recruits",
-      "image": "assets/characters/yuna-mikage.webp"
+      "image": "assets/characters/yuna-mikage.webp",
+      "squadNumber": 4,
+      "affiliation": "Squad 04 — Wildcards",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Yuna trained in emergency medicine before joining the corps. Her interest in rescue reflects an understanding that an operation's outcome includes the people protected, not just the specimen eliminated.",
+        "temperament": "Compassionate, sociable and perceptive, but not passive. She will challenge a decision when it puts others at unnecessary risk. Her supportive nature is accompanied by clear personal boundaries.",
+        "duties": "Rescue and defensive support with compact rifle and shield. Helps maintain safe movement, supports injured personnel and protects vulnerable positions while remaining capable of suppression.",
+        "strengths": "Efficient sustained release, calm communication, empathy and composure in rescue situations.",
+        "limitations": "Medical familiarity does not make her a substitute for a dedicated medical team. Moderate peak output limits prolonged confrontation with stronger specimens.",
+        "relationships": "Provides a balancing influence to Shiori's perfectionism and Tōma's provocation. Her role is an integral part of Wildcards rather than an afterthought."
+      }
     },
     {
       "id": "27",
@@ -206,7 +350,19 @@
       "personality": "Japanese; unflappable, pragmatic and possessed of distinctly dry British-style humour. Former emergency communications operator. Loves strong tea and crosswords.",
       "notes": "Exceptional neurological stability and precision under stress. Standard equipment at recruitment.",
       "category": "Recruits",
-      "image": "assets/characters/nao-fuyutsuki.webp"
+      "image": "assets/characters/nao-fuyutsuki.webp",
+      "squadNumber": 5,
+      "affiliation": "Squad 05 — Irregulars",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Nao previously worked in emergency communications, developing a familiarity with incomplete information, changing priorities and maintaining a steady voice when situations deteriorate. She enters the corps as an ordinary recruit with a conventional heavy marksman rifle.",
+        "temperament": "Japanese, exceptionally composed and pragmatic, with understated British-style dry humour. She enjoys strong tea and crosswords, and often reacts to absurdity with a deadpan remark rather than visible alarm. Composure should not be confused with emotional detachment.",
+        "duties": "Heavy marksman support. Favours patience, precise shots, awareness of communications and maintaining a stable firing position under pressure.",
+        "strengths": "Neurological stability, consistency, measured judgement and a narrow gap between maximum and sustained output.",
+        "limitations": "Her conventional rifle and current recruitment-level output remain subject to ordinary equipment and physical limits. No special armament is assigned at recruitment.",
+        "relationships": "Kohaku's expressive energy contrasts with Nao's calmness, while Fumika often draws the squad into social activities. No future events or assignments are assumed."
+      }
     },
     {
       "id": "28",
@@ -222,7 +378,19 @@
       "personality": "Energetic, expressive, stubborn and competitive for fun. Former gymnast; loves arcades and physical challenges.",
       "notes": "Explosive mobility and balance; short high-output endurance.",
       "category": "Recruits",
-      "image": "assets/characters/kohaku-mizuhara.webp"
+      "image": "assets/characters/kohaku-mizuhara.webp",
+      "squadNumber": 5,
+      "affiliation": "Squad 05 — Irregulars",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Kohaku's background in gymnastics gives her a strong foundation in balance, coordination and rapid changes of movement. Recruitment tests her ability to translate those skills into safe team combat rather than athletic performance alone.",
+        "temperament": "Energetic, expressive and stubbornly enthusiastic. She enjoys arcades, friendly contests and spontaneous challenges, and tends to wear her reactions openly. Competitive excitement can make her forget how much effort she has already expended.",
+        "duties": "Close-quarters interception using paired biological tonfas. Uses coordinated movement, changes of direction and brief surges of suit output.",
+        "strengths": "Excellent balance, explosive mobility, body control and positive energy within the squad.",
+        "limitations": "Her sustained release is half her measured maximum; high-output movement requires careful pacing. Enthusiasm can lead to premature engagement or unnecessary fatigue.",
+        "relationships": "Nao's understated humour and Fumika's social confidence make for a varied squad dynamic. Kohaku benefits from clear timing and support during interceptions."
+      }
     },
     {
       "id": "29",
@@ -238,7 +406,19 @@
       "personality": "Sociable, perceptive, confident and subtly mischievous. Former relief logistics worker. Organises outings and teases friends.",
       "notes": "Coordinates suppression and battlefield control.",
       "category": "Recruits",
-      "image": "assets/characters/fumika-arai.webp"
+      "image": "assets/characters/fumika-arai.webp",
+      "squadNumber": 5,
+      "affiliation": "Squad 05 — Irregulars",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Fumika worked in relief logistics before recruitment, gaining experience with the practical coordination required to keep people and resources moving during disruptions. She brings that organisational perspective to field support.",
+        "temperament": "Sociable, confident and perceptive, with a mischievous streak. She enjoys arranging outings and teasing friends, and often notices when someone has become isolated or uncomfortable. She can be firm when coordination matters.",
+        "duties": "Tactical support using a restraint launcher and rifle. Helps control movement and create opportunities for other combatants while keeping track of the squad's needs.",
+        "strengths": "Efficient sustained release, organisation, communication and awareness of team dynamics.",
+        "limitations": "Restraint equipment is not a universal answer to every morphology or fortitude. She needs reliable cooperation and must avoid taking on more coordination than she can safely manage.",
+        "relationships": "Acts as a social and tactical connector between Nao and Kohaku. Her planning habits are useful both on duty and during ordinary downtime."
+      }
     },
     {
       "id": "13",
@@ -254,7 +434,19 @@
       "personality": "Calm, authoritative and caring beneath reserve. Subtle humour; loves archery and tea, terrible cook.",
       "notes": "Exceptional colossal-kaiju suppression; less suited to agile swarms. No compatible Numbered Series.",
       "category": "First Division",
-      "image": "assets/characters/reina-takamine.webp"
+      "image": "assets/characters/reina-takamine.webp",
+      "squadNumber": null,
+      "affiliation": "First Division",
+      "numberedSeries": null,
+      "personalArmament": "PA-01 Longinus",
+      "dossier": {
+        "background": "As captain of First Division, Reina carries responsibility for elite response to major threats and national deployments. Her exceptional RCP reflects years of development, but her command role also demands judgement about civilians, personnel and collateral consequences.",
+        "temperament": "Calm, authoritative and quietly caring. She rarely needs to raise her voice to establish expectations. Outside duty she enjoys archery and tea, and her cooking is considerably less reliable than her combat performance.",
+        "duties": "Colossal-kaiju suppression with PA-01 Longinus, a personalised precision suppression cannon. Her role combines high-output force with command responsibility and deployment assessment.",
+        "strengths": "Exceptional maximum release, strong sustained performance, concentration and decisive leadership.",
+        "limitations": "Heavy precision equipment is less suited to agile swarms or situations with restricted firing opportunities. Destructive capacity remains constrained by collateral risk and authorisation. She has no compatible Numbered Series.",
+        "relationships": "Works closely with Kaito and Nozomi, whose respective mobility and information capabilities complement her heavy suppression role."
+      }
     },
     {
       "id": "14",
@@ -270,7 +462,19 @@
       "personality": "Relaxed, witty, teasing and perceptive; instantly serious in emergencies. Traditional kaiju-hunting family.",
       "notes": "Elite melee technique and endurance; less effective against inaccessible colossal targets.",
       "category": "First Division",
-      "image": "assets/characters/kaito-shishido.webp"
+      "image": "assets/characters/kaito-shishido.webp",
+      "squadNumber": null,
+      "affiliation": "First Division",
+      "numberedSeries": null,
+      "personalArmament": "PA-02 Crosswind",
+      "dossier": {
+        "background": "Kaito comes from a traditional kaiju-hunting family and serves as First Division's vice-captain. His experience and exceptional sustained performance make him an important operational counterpart to Reina.",
+        "temperament": "Relaxed, witty and teasing in ordinary conversation, but capable of immediate professional focus when circumstances change. He reads people well and uses humour without losing sight of responsibility.",
+        "duties": "Elite close-quarters suppression with PA-02 Crosswind, paired personalised biological blades. Combines precision, mobility and sustained pressure during engagements.",
+        "strengths": "Exceptional melee technique, endurance, adaptability and awareness of other combatants.",
+        "limitations": "Even outstanding melee performance is limited when a colossal target is inaccessible or the environment makes close approach impractical. He is not a universal substitute for ranged support.",
+        "relationships": "Supports Reina's command and coordinates with Nozomi's operational intelligence. No current Numbered Series assignment is documented."
+      }
     },
     {
       "id": "15",
@@ -286,7 +490,23 @@
       "personality": "Methodical, intelligent, assertive and sarcastic. Former intelligence officer; loves strategy games and pastries.",
       "notes": "Vibration-sensing Echo system; neurological overload and sensory disruption remain risks.",
       "category": "First Division",
-      "image": "assets/characters/nozomi-hasekura.webp"
+      "image": "assets/characters/nozomi-hasekura.webp",
+      "squadNumber": null,
+      "affiliation": "First Division",
+      "numberedSeries": {
+        "id": "NS-01",
+        "name": "Echo",
+        "status": "Current operator"
+      },
+      "personalArmament": "Meridian",
+      "dossier": {
+        "background": "Nozomi previously served in intelligence and now acts as First Division's operations commander. Her work connects reconnaissance, interpretation and elite response, with a particular emphasis on extracting useful information from changing conditions.",
+        "temperament": "Methodical, intelligent, assertive and sarcastic. Prefers well-founded conclusions to dramatic guesses. Strategy games and pastries are among her ordinary interests outside duty.",
+        "duties": "Operates NS-01 Echo alongside her personalised Meridian marksman rifle. Echo interprets environmental vibrations, supporting detection and battlefield awareness without making her omniscient.",
+        "strengths": "Exceptional release, information processing, tactical coordination and precise ranged support.",
+        "limitations": "Echo can cause sensory overload, migraines and disruption. Environmental interference and biological strain can compromise interpretation; medical monitoring and appropriate authorisation remain necessary.",
+        "relationships": "Provides the information counterpart to Reina's heavy suppression and Kaito's close-range performance. Current certified operator of NS-01 Echo."
+      }
     },
     {
       "id": "16",
@@ -302,7 +522,23 @@
       "personality": "Stern, pragmatic and difficult to impress. Values judgement over prestige. Former captain; enjoys fishing, gardening and sentimental dramas.",
       "notes": "Historical RCP 96%; current maximum 81%. Retired from Recoil after neurological injury.",
       "category": "National Command",
-      "image": "assets/characters/masanori-kurose.webp"
+      "image": "assets/characters/masanori-kurose.webp",
+      "squadNumber": null,
+      "affiliation": "National Command",
+      "numberedSeries": {
+        "id": "NS-04",
+        "name": "Recoil",
+        "status": "Former operator"
+      },
+      "personalArmament": null,
+      "dossier": {
+        "background": "Kurose is a former captain and former operator of NS-04 Recoil. His historical maximum release reached 96%; neurological injury ended his use of Recoil, and his current recorded maximum is 81%. He now serves as Director-General.",
+        "temperament": "Stern, pragmatic and difficult to impress. Values sound judgement more than prestige or impressive statistics. Off duty, fishing, gardening and sentimental dramas reveal a less imposing side.",
+        "duties": "National leadership, strategic decisions and oversight of the corps. His former combat career informs policy, but he is not listed as Recoil's current operator.",
+        "strengths": "Extensive operational experience, institutional authority and understanding of the consequences of biological backlash.",
+        "limitations": "Past neurological injury remains relevant. Historical performance must not be represented as a current sustainable rating or authorisation to operate a Numbered Series.",
+        "relationships": "Oversees KDC leadership and strategic priorities. Works with command, research and medical authorities rather than bypassing their distinct responsibilities."
+      }
     },
     {
       "id": "17",
@@ -318,7 +554,19 @@
       "personality": "Exacting, composed and scientifically uncompromising. Dislikes bureaucracy and collects novelty mugs.",
       "notes": "Scientific authority on biological and neurological compatibility.",
       "category": "Research & Development",
-      "image": "assets/characters/chisato-mibu.webp"
+      "image": "assets/characters/chisato-mibu.webp",
+      "squadNumber": null,
+      "affiliation": "Research & Development",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Dr. Mibu directs biological research and compatibility assessment. Her work concerns whether preserved kaiju material can be integrated safely and whether an individual possesses a specific biological and neurological match.",
+        "temperament": "Exacting, composed and uncompromising about evidence. She dislikes avoidable bureaucracy and enjoys collecting novelty mugs, a small contrast to her professional precision.",
+        "duties": "Scientific oversight of compatibility testing, tissue evaluation and research standards. Coordinates with Numbered Series specialists and medical biotechnology researchers.",
+        "strengths": "Scientific judgement, rigorous interpretation and willingness to reject inadequately supported conclusions.",
+        "limitations": "Neither promising readings nor officer rank can establish compatibility on their own. Research findings do not grant deployment or activation clearance.",
+        "relationships": "Works with Dr. Jin Takasugi and Dr. Eri Shidara. Natsume admires her work; that interest does not confer privileged access."
+      }
     },
     {
       "id": "18",
@@ -334,7 +582,19 @@
       "personality": "Eccentric, enthusiastic and restless; serious when equipment endangers its operator. Talks to specimens.",
       "notes": "Studies preserved cores, resonance, neural activity and experimental stability.",
       "category": "Research & Development",
-      "image": "assets/characters/jin-takasugi.webp"
+      "image": "assets/characters/jin-takasugi.webp",
+      "squadNumber": null,
+      "affiliation": "Research & Development",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Dr. Takasugi leads Numbered Series research involving preserved cores, biological signatures, resonance and experimental stability. His work helps determine whether exceptional material can be developed into controllable equipment.",
+        "temperament": "Eccentric, enthusiastic and frequently restless. He sometimes talks to specimens and becomes animated by an unusual reading, but treats danger to an operator seriously.",
+        "duties": "Core and armament research, stability review and evaluation of experimental biological systems in cooperation with medical and compatibility specialists.",
+        "strengths": "Technical curiosity, specialised knowledge and persistence in interpreting unusual behaviour.",
+        "limitations": "A functional prototype does not establish safe human use. Unstable systems require restrictions and further evaluation; research authority cannot override deployment clearance.",
+        "relationships": "Works within Dr. Mibu's research structure and alongside Dr. Shidara, whose medical assessments address risks to the operator."
+      }
     },
     {
       "id": "19",
@@ -350,7 +610,19 @@
       "personality": "Compassionate, patient and assertive. Reprimands captains who ignore medical restrictions. Keeps sweets for patients.",
       "notes": "Treats rejection, neurological injury and biological backlash.",
       "category": "Research & Development",
-      "image": "assets/characters/eri-shidara.webp"
+      "image": "assets/characters/eri-shidara.webp",
+      "squadNumber": null,
+      "affiliation": "Research & Development",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Dr. Shidara leads medical biotechnology research concerned with suit strain, rejection, neurological injury and the physiological consequences of using biological armaments.",
+        "temperament": "Compassionate and patient with people in her care, but firm when an officer ignores medical restrictions. Keeps sweets for patients and does not regard reckless overexertion as admirable.",
+        "duties": "Medical evaluation, treatment and recovery oversight for KDC personnel exposed to biological equipment. Assesses operator welfare in relation to experimental and high-output systems.",
+        "strengths": "Clinical judgement, communication, attention to recovery and willingness to enforce safety boundaries.",
+        "limitations": "Medical treatment cannot guarantee complete recovery from severe resonance injury. A favourable assessment does not independently grant strategic armament permission.",
+        "relationships": "Works closely with Dr. Mibu and Dr. Takasugi. Her medical responsibilities complement, rather than replace, Central Command clearance."
+      }
     },
     {
       "id": "20",
@@ -366,7 +638,19 @@
       "personality": "Strict, fair and observant. Former platoon commander. Enjoys terrible comedy.",
       "notes": "Values learning, survival and judgement over impressive readings.",
       "category": "Training",
-      "image": "assets/characters/reiji-hamada.webp"
+      "image": "assets/characters/reiji-hamada.webp",
+      "squadNumber": null,
+      "affiliation": "Training",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Hamada previously commanded a platoon and now serves as chief recruitment examiner. His experience informs the way he assesses candidates: useful judgement and a willingness to learn matter as much as impressive first readings.",
+        "temperament": "Strict, fair and observant. He expects candidates to listen and adapt rather than attempt to impress him through unnecessary risks. Has an appreciation for terrible comedy outside formal duties.",
+        "duties": "Recruitment assessment and practical training, with a service rifle and established suit proficiency. Evaluates judgement, physical performance and readiness for supervised exercises.",
+        "strengths": "Strong sustained release, practical experience and ability to identify developing weaknesses.",
+        "limitations": "An examination result is only a snapshot of capability. His own combat proficiency is not a standard every recruit must immediately meet.",
+        "relationships": "Coordinates with Maki Senda and Tatsuo Kanda. His role is assessment and development, not arbitrary elimination of promising low-output recruits."
+      }
     },
     {
       "id": "21",
@@ -382,7 +666,19 @@
       "personality": "Tomboyish, boisterous and competitive. Loves arm-wrestling and enormous meals.",
       "notes": "Teaches conditioning, release regulation and close combat.",
       "category": "Training",
-      "image": "assets/characters/maki-senda.webp"
+      "image": "assets/characters/maki-senda.webp",
+      "squadNumber": null,
+      "affiliation": "Training",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Maki is a senior combat instructor specialising in physical conditioning, release regulation and close combat. Her established performance provides a practical example of the difference between raw output and its disciplined use.",
+        "temperament": "Boisterous, tomboyish and competitive, with a love of arm-wrestling and enormous meals. Encourages effort but can distinguish productive exertion from a recruit simply hurting themselves.",
+        "duties": "Close-quarters instruction with reinforced biological gauntlets. Trains movement, conditioning, technique and controlled suit release.",
+        "strengths": "High output, practical teaching experience, physical confidence and close-combat proficiency.",
+        "limitations": "Her preferred style is not appropriate for every candidate or battlefield. Training must account for individual physiology, equipment and output tolerance.",
+        "relationships": "Works with Hamada on candidate development and Kanda on controlled field exercises. Competitive recruits naturally respond to her energetic teaching style."
+      }
     },
     {
       "id": "22",
@@ -398,7 +694,19 @@
       "personality": "Practical, patient and approachable. Veteran containment officer; enjoys woodworking.",
       "notes": "Oversees supervised live-kaiju training and emergency intervention.",
       "category": "Training",
-      "image": "assets/characters/tatsuo-kanda.webp"
+      "image": "assets/characters/tatsuo-kanda.webp",
+      "squadNumber": null,
+      "affiliation": "Training",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Kanda is a veteran containment officer and supervisor of the Restricted Combat Sector. His prosthetic left forearm is part of his established appearance; the cause is not specified in the public record.",
+        "temperament": "Patient, practical and approachable. He is comfortable explaining a procedure repeatedly if it improves safety and enjoys woodworking outside duty.",
+        "duties": "Supervision of controlled live-kaiju training, monitoring of exercise conditions and emergency intervention. Uses a personalised shield and rifle.",
+        "strengths": "Strong sustained performance, containment experience, patience and awareness of developing hazards.",
+        "limitations": "An RCS is controlled but not risk-free. Unexpected specimen behaviour requires appropriate intervention, and supervision must never be mistaken for guaranteed safety.",
+        "relationships": "Coordinates with Hamada and Senda to ensure training remains purposeful and appropriately supervised."
+      }
     },
     {
       "id": "23",
@@ -414,7 +722,19 @@
       "personality": "Gruff, paternal and hardworking. More than twenty years in recovery; Kei's former foreman.",
       "notes": "Civilian carcass assessment and crew supervision.",
       "category": "KES Crew 07",
-      "image": "assets/characters/goro-nakanishi.webp"
+      "image": "assets/characters/goro-nakanishi.webp",
+      "squadNumber": null,
+      "affiliation": "KES Crew 07",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Gorō has worked in kaiju recovery for more than twenty years and leads civilian KES Crew 07. His experience covers the difficult work that follows a completed suppression operation.",
+        "temperament": "Gruff, hardworking and paternal in an understated way. Expects practical competence and takes crew welfare seriously, even when expressing concern sounds like a complaint.",
+        "duties": "Carcass assessment, industrial recovery planning and direct supervision of extraction personnel after a site is declared safe.",
+        "strengths": "Experience, practical organisation and recognition of industrial and biological hazards.",
+        "limitations": "KES is a civilian organisation, not a frontline suppression force. Work depends on KDC confirmation of neutralisation and appropriate site clearance.",
+        "relationships": "Former foreman to Kei Arakida. Oversees Hana, Shun and Tomoe, whose specialised roles complement his experience."
+      }
     },
     {
       "id": "24",
@@ -430,7 +750,19 @@
       "personality": "Cheerful, tomboyish and sarcastic. Wants to establish her own recovery crew.",
       "notes": "Practical anatomy expert; civilian organ recovery.",
       "category": "KES Crew 07",
-      "image": "assets/characters/hana-umezawa.webp"
+      "image": "assets/characters/hana-umezawa.webp",
+      "squadNumber": null,
+      "affiliation": "KES Crew 07",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Hana specialises in biological extraction for KES Crew 07. She has developed extensive practical familiarity with kaiju tissue and organs and hopes eventually to establish her own recovery crew.",
+        "temperament": "Cheerful, tomboyish and sarcastic. Comfortable with physically demanding work, quick to joke and genuinely interested in the unusual material her profession encounters.",
+        "duties": "Civilian removal and handling of authorised biological material, coordinating extraction with industrial transport and safety assessment.",
+        "strengths": "Practical anatomy knowledge, manual experience, adaptability and crew morale.",
+        "limitations": "Extraction depends on safe access and approved handling procedures. Potentially viable exceptional cores remain subject to R&D and KDC oversight rather than private recovery.",
+        "relationships": "Works alongside Gorō, Shun and Tomoe. Her ambition does not grant independent authority over restricted biological specimens."
+      }
     },
     {
       "id": "25",
@@ -446,7 +778,19 @@
       "personality": "Optimistic, diligent and awkward. Former colleague of Kei; failed KDC recruitment and may reapply.",
       "notes": "Civilian machinery operation and transportation.",
       "category": "KES Crew 07",
-      "image": "assets/characters/shun-naruse.webp"
+      "image": "assets/characters/shun-naruse.webp",
+      "squadNumber": null,
+      "affiliation": "KES Crew 07",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Shun works as a recovery technician and previously worked with Kei. An unsuccessful KDC recruitment attempt has not ended his interest in the corps; he may choose to apply again in future.",
+        "temperament": "Optimistic, diligent and somewhat awkward. He wants to be useful and can be self-conscious about mistakes, but is willing to put in the work required to improve.",
+        "duties": "Operation and support of civilian recovery machinery, loading and transportation of authorised remains, and general assistance during site clearance.",
+        "strengths": "Practical diligence, willingness to learn and familiarity with recovery logistics.",
+        "limitations": "He is not a certified KDC combatant. Industrial equipment and familiarity with remains do not qualify him to engage living specimens.",
+        "relationships": "Works within Gorō's crew alongside Hana and Tomoe. His previous connection to Kei provides a natural link between civilian recovery and recruit life."
+      }
     },
     {
       "id": "26",
@@ -462,7 +806,19 @@
       "personality": "Meticulous, professional and dryly sarcastic. Refuses unsafe military clearance reports.",
       "notes": "Certifies safe recovery sites and transport.",
       "category": "KES Crew 07",
-      "image": "assets/characters/tomoe-fushimi.webp"
+      "image": "assets/characters/tomoe-fushimi.webp",
+      "squadNumber": null,
+      "affiliation": "KES Crew 07",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Tomoe serves as biological safety inspector for KES Crew 07, assessing the conditions under which civilian recovery personnel can work and transport material.",
+        "temperament": "Meticulous, professional and dryly sarcastic. She is willing to challenge inadequate documentation and refuses to treat urgency as an excuse for unsafe work.",
+        "duties": "Site hazard assessment, verification of safe handling and transport conditions, and inspection of recovery procedures following KDC suppression clearance.",
+        "strengths": "Attention to detail, independence of judgement and ability to identify unresolved risks.",
+        "limitations": "Inspection cannot guarantee a site will remain safe if new activity occurs. She cannot authorise military suppression or release restricted cores.",
+        "relationships": "Coordinates with Gorō's planning, Hana's extraction and Shun's transport work. Her insistence on documentation is a safeguard for the entire crew."
+      }
     },
     {
       "id": "30",
@@ -478,7 +834,19 @@
       "personality": "Witty, charismatic, playful. Former emergency broadcaster; jokes to maintain morale, becomes reassuring and professional in crisis.",
       "notes": "Maintains communications, reports fortitude and relays orders.",
       "category": "Central Command",
-      "image": "assets/characters/ryohei-kanzaki.webp"
+      "image": "assets/characters/ryohei-kanzaki.webp",
+      "squadNumber": null,
+      "affiliation": "Central Command",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Ryōhei previously worked as an emergency broadcaster and now serves as Central Command's chief communications officer under the callsign Relay. His background informs his ability to communicate clearly during fast-changing events.",
+        "temperament": "Witty, charismatic and playful during ordinary operations. Uses humour to maintain morale, then becomes focused, reassuring and concise when personnel need clear information.",
+        "duties": "Maintains communications, relays confirmed readings and orders, and helps keep deployed personnel informed of changing operational conditions.",
+        "strengths": "Clear communication, composure, awareness of morale and the ability to prioritise urgent information.",
+        "limitations": "Communications depend on available telemetry and functioning links. He cannot treat a tentative reading as certain or independently authorise a strategic weapon.",
+        "relationships": "Works alongside Atlas and Safeguard; his banter with Ayame contrasts with their shared professional focus during emergencies."
+      }
     },
     {
       "id": "31",
@@ -494,7 +862,19 @@
       "personality": "Serious, disciplined and meticulous; deadpan foil to Ryōhei. Former disaster-management analyst.",
       "notes": "Coordinates transport, mapping, sortie strength, evacuation and reinforcements.",
       "category": "Central Command",
-      "image": "assets/characters/ayame-kisaragi.webp"
+      "image": "assets/characters/ayame-kisaragi.webp",
+      "squadNumber": null,
+      "affiliation": "Central Command",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Ayame came to Central Command from disaster-management analysis and now serves as chief logistics and mapping officer under the callsign Atlas. Her work connects incident geography, resources and civilian movement.",
+        "temperament": "Serious, disciplined and meticulous. Her deadpan responses make her a natural foil to Ryōhei, although both understand the importance of clear communication during a crisis.",
+        "duties": "Coordinates operational maps, transport, evacuation, available sortie strength and reinforcements. Updates the shared operational picture as reports arrive.",
+        "strengths": "Organisation, spatial awareness, prioritisation and disciplined information management.",
+        "limitations": "Maps and availability estimates can become outdated quickly. She depends on accurate field reports and cannot replace local judgement or guarantee an evacuation route remains safe.",
+        "relationships": "Works with Relay for communications and Safeguard for clearance-related operational constraints. Coordinates with field leadership rather than commanding every individual action."
+      }
     },
     {
       "id": "32",
@@ -510,7 +890,19 @@
       "personality": "Assertive, pragmatic, subtly sarcastic. Former armaments researcher; refuses preferential treatment.",
       "notes": "Evaluates collateral risk, weapons permissions and biological safety; can deny captain requests.",
       "category": "Central Command",
-      "image": "assets/characters/kaede-saionji.webp"
+      "image": "assets/characters/kaede-saionji.webp",
+      "squadNumber": null,
+      "affiliation": "Central Command",
+      "numberedSeries": null,
+      "personalArmament": null,
+      "dossier": {
+        "background": "Dr. Saionji previously researched armaments and now serves as chief armament clearance officer under the callsign Safeguard. Her technical background supports assessment of both the biological and environmental consequences of high-impact equipment.",
+        "temperament": "Assertive, pragmatic and subtly sarcastic. Refuses preferential treatment and is prepared to deny a request even from a senior officer when the risk is unacceptable.",
+        "duties": "Evaluates authorisation requests using collateral risk, civilian and friendly personnel presence, biological safety and armament restrictions. Issues or denies activation clearance within established procedures.",
+        "strengths": "Technical judgement, independence, attention to consequences and clarity under pressure.",
+        "limitations": "Clearance requires current information and does not eliminate risk. She cannot replace compatibility certification, medical approval or the other required deployment authorities.",
+        "relationships": "Works closely with Relay and Atlas, R&D specialists and senior command. Her authority over clearance remains distinct from rank or personal combat capability."
+      }
     }
   ],
   "arsenal": [

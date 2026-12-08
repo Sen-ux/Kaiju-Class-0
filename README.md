@@ -51,7 +51,7 @@ Each recruit has an explicit numbered squad affiliation beside their name; other
 
 ## KDC Archive Terminal interface
 
-The 2038 interface uses a shared terminal.css layer: industrial yellow native scrollbars (browser support varies), angular controls, module-coded navigation, registry panels and consistent audio/record styling. Personnel groups are collapsible, with Vanguard open by default. Expand/collapse all affects the visible groups; unfiltered preferences are remembered locally. Searching or choosing an affiliation opens matching groups automatically without changing the saved unfiltered preferences.
+The 2038 interface uses a shared terminal.css layer: smooth solid-yellow native scrollbars with plain dark tracks, including the audio playlist (browser support varies), angular controls, module-coded navigation, registry panels and consistent audio/record styling. Personnel groups are collapsible, with Vanguard open by default. Expand/collapse all affects the visible groups; unfiltered preferences are remembered locally. Searching or choosing an affiliation opens matching groups automatically without changing the saved unfiltered preferences.
 
 ## Fictional terminal entry
 

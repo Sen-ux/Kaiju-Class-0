@@ -66,3 +66,16 @@ All hash-based module links (header navigation, home call-to-action buttons, lin
 ## Audio dock and page footer
 
 The audio controls sit at the upper-right beneath the sticky navigation and terminal status bar. The playlist opens downwards and is bounded by the available viewport height. Large displays use the side gutter; smaller screens reserve a compact control strip. The old bottom audio clearance padding has been removed, and the full-height flex layout places the footer flush at the end of both short and long pages.
+
+## Civilian recovery services / KES
+
+The Carcass removal navigation module (#recovery) presents independent Kaidō Environmental Services in a civilian industrial orange-and-white layout. It uses ordinary page transitions without a military clearance terminal. Existing Crew 07 records remain the source of all four interactive staff links and share an orange affiliation treatment. The three editorial features alternate image left/right/left on desktop and stack on mobile.
+
+Upload the following WebP images to `assets/recovery/` (placeholders remain until files are available):
+
+- `emblem.webp` — official KES emblem, square with transparent or white background.
+- `crew-07.webp` — Crew 07 group photo with named and unnamed recovery personnel and a neutralised kaiju in the background, landscape 16:10 or 16:9.
+- `hazardous-materials.webp` — protective/hazmat work and specialist recovery equipment, landscape 16:10 or 16:9.
+- `hana-umezawa-at-work.webp` — Hana Umezawa environmental work portrait, landscape 16:10 or 16:9.
+
+No imagery or new roster entries are fabricated by the website. The emblem and three photographs are intentionally pending.

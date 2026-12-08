@@ -1,0 +1,110 @@
+/* Kaido Environmental Services: civilian industrial identity, separate
+   from the KDC military registry. Scoped to the recovery module and KES. */
+:root{
+  --kes-orange:#dc5918;
+  --kes-dark:#a63c08;
+  --kes-soft:#fff2e8;
+  --kes-line:#e7d4c6;
+  --kes-text:#302c29;
+}
+body[data-module="05"]:not(.entry-locked){background:#faf9f6;background-image:none}
+body[data-module="05"] .audio-rail{background:#faf9f6;background-image:none}
+body[data-module="05"] .terminal-status{background:#a63c08;border-bottom-color:#dc5918;color:#fff}
+body[data-module="05"] .terminal-module{color:#fff}
+body[data-module="05"] .terminal-network i{background:#fff}
+body[data-module="05"] .terminal-edition b{background:#fff;color:#a63c08}
+body[data-module="05"] .top,body[data-module="05"] #site-shell>footer{border-bottom-color:var(--kes-orange)}
+body[data-module="05"] #site-shell>footer{border-top-color:var(--kes-orange)}
+.top nav a[href="#recovery"]{color:#ffb88d}
+.top nav a[href="#recovery"][aria-current="page"]{background:var(--kes-orange);border-color:var(--kes-orange);color:#171717}
+.top nav a[href="#recovery"][aria-current="page"]::before{color:#41200f}
+.kes-home-link{grid-column:1/-1;border-left-color:var(--kes-orange)!important}
+.kes-home-link:hover{background:var(--kes-soft)!important;border-left-color:var(--kes-dark)!important}
+.kes-home-link>span,.kes-home-link>b,.kes-inline-link{color:var(--kes-dark)}
+.kes-inline-link{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#recovery{color:var(--kes-text);padding-top:30px}
+.kes-hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center;background:#fff;border:1px solid var(--kes-line);border-top:6px solid var(--kes-orange);padding:clamp(24px,4.5vw,60px)}
+.kes-kicker{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--kes-dark);line-height:1.5;text-transform:uppercase}
+.kes-dot{display:inline-block;width:8px;height:8px;background:var(--kes-orange);border-radius:50%;margin-right:5px}
+.kes-divider{color:#b9a99e;margin:0 4px}
+.kes-hero h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(36px,5vw,72px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:18px 0 20px;overflow-wrap:anywhere}
+.kes-hero h1 span{color:var(--kes-dark)}
+.kes-hero p,.kes-copy p,.kes-intro p,.kes-handover p{color:#514a44;line-height:1.75;font-size:16px}
+.kes-hero .kes-lead{color:var(--kes-dark);font-size:clamp(18px,2vw,25px);font-weight:700;line-height:1.35;margin:0 0 16px}
+.kes-hero-note{display:flex;flex-direction:column;gap:4px;background:var(--kes-soft);border-left:4px solid var(--kes-orange);padding:13px 16px;margin-top:24px;font-size:14px}
+.kes-hero-note strong{color:var(--kes-dark)}
+.kes-page figure{margin:0;min-width:0}
+.kes-page figcaption{font-size:12px;line-height:1.5;color:#6b5d53;padding:10px 0 0}
+.kes-brand-figure{max-width:330px;width:100%;justify-self:center}
+.kes-image{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:16/10;overflow:hidden;background:#f7eee7;border:1px solid var(--kes-line);border-bottom:4px solid var(--kes-orange);border-radius:5px;isolation:isolate}
+.kes-emblem{aspect-ratio:1;border:2px dashed #d8bda8;background:#fffaf6;border-radius:10px}
+.kes-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.kes-image img.is-loaded{opacity:1}
+.kes-emblem img{object-fit:contain;padding:16px}
+.kes-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:clamp(16px,3vw,32px);font-size:13px;color:#76675d}
+.kes-image-mark{display:grid;place-items:center;color:var(--kes-orange);width:50px;height:50px}
+.kes-image-mark svg{width:100%;height:100%}
+.kes-image-label{font-size:clamp(14px,1.6vw,19px);font-weight:800;color:var(--kes-dark)}
+.kes-placeholder small{font-size:11px;font-weight:700;letter-spacing:.05em;color:#78685b}
+.kes-intro{max-width:790px;margin:48px 0 28px}
+.kes-page h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(25px,3.2vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.14;margin:10px 0 15px;color:var(--kes-text)}
+.kes-features{display:grid;gap:24px}
+.kes-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"image copy";align-items:center;gap:clamp(22px,4vw,50px);padding:clamp(18px,3.5vw,38px);background:#fff;border:1px solid var(--kes-line);border-radius:6px}
+.kes-feature-reverse{grid-template-areas:"copy image"}
+.kes-feature>figure{grid-area:image}
+.kes-feature>.kes-copy{grid-area:copy;min-width:0}
+.kes-copy h2{margin-top:8px}
+.kes-copy p:last-child,.kes-intro p:last-child,.kes-handover p:last-child{margin-bottom:0}
+.kes-copy .kes-role{font-weight:700;color:var(--kes-dark);margin-top:-4px;font-size:14px}
+.kes-crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.kes-person-link{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-width:0;background:#fffaf6;color:var(--kes-dark);border:1px solid var(--kes-line);border-left:3px solid var(--kes-orange);border-radius:3px;padding:10px;font-size:13px;line-height:1.3}
+.kes-person-link strong,.kes-person-link small{display:block;overflow-wrap:anywhere}
+.kes-person-link small{color:#6c5b4d;font-size:11px;margin-top:4px}
+.kes-person-link:hover{background:var(--kes-soft);border-color:var(--kes-orange)}
+.kes-person-link:focus-visible,.kes-button:focus-visible,.kes-inline-link:focus-visible{outline-color:var(--kes-dark)}
+.kes-handover{margin-top:32px;padding:clamp(22px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--kes-soft);border-left:5px solid var(--kes-orange)}
+.kes-handover h2{font-size:clamp(23px,2.7vw,34px)}
+.kes-handover>div{max-width:760px}
+.kes-button{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;background:var(--kes-dark);color:#fff;padding:14px 18px;white-space:nowrap;font-size:13px;font-weight:700;border-radius:3px;flex-shrink:0}
+.kes-button:hover{background:#78300d}
+/* Existing personnel directory and dossiers reflect civilian affiliation. */
+.kes-personnel-group .personnel-toggle{background:#fff6ef;color:#302c29;border-left-color:var(--kes-orange);border-bottom-color:#d4a78d}
+.kes-personnel-group .personnel-toggle:hover{background:#ffe9da}
+.kes-personnel-group .group-code{background:var(--kes-orange);color:#171717}
+.kes-personnel-group .group-label .eyebrow,.kes-personnel-group .group-count small{color:#786052}
+.kes-personnel-group .group-count,.kes-personnel-group .group-toggle-indicator{color:var(--kes-dark)}
+.kes-personnel-group .group-toggle-symbol{border-color:#d4a78d;background:#fff;color:var(--kes-dark)}
+.kes-personnel-group .personnel-toggle[aria-expanded=true] .group-toggle-symbol{background:var(--kes-orange);border-color:var(--kes-orange);color:#171717}
+.kes-personnel-group .personnel-group-content{background:var(--kes-soft);border-top-color:var(--kes-orange)}
+.kes-personnel-group .record{border-bottom-color:var(--kes-dark)}
+.kes-personnel-group .record .art{border-bottom-color:var(--kes-orange)}
+.kes-personnel-group .affiliation-tag,.kes-detail .affiliation-tag{background:var(--kes-soft);color:var(--kes-dark);border-left-color:var(--kes-orange)}
+.kes-personnel-group .record .open-record:hover{background:#ffd9be}
+#detail.kes-detail{border-bottom-color:var(--kes-orange)}
+#detail.kes-detail .detail-top{background:#a63c08;color:#fff;border-bottom-color:var(--kes-orange)}
+#detail.kes-detail .detail-top button{color:#fff;border-color:#fff}
+#detail.kes-detail .detail-top button:hover{background:#fff;color:var(--kes-dark)}
+.kes-detail .dossier-meta .eyebrow,.kes-detail .dossier-section h3>span{background:var(--kes-orange);color:#171717}
+.kes-detail .dossier-rcp{background:#fff2e8;color:var(--kes-text);border-left-color:var(--kes-orange)}
+.kes-detail .detail-body .dossier-rcp>p{color:var(--kes-text)}
+/* Six modules need more room than the old five-module desktop nav. */
+@media(max-width:1180px){
+  #menu{display:block}
+  .top{flex-wrap:wrap;gap:12px}
+  .top nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;max-height:min(50vh,360px);overflow-y:auto}
+  .top nav.open{display:flex}
+  .top nav a{font-size:12px;padding:10px 8px}
+}
+@media(max-width:800px){
+  #recovery{padding-top:18px}
+  .kes-hero,.kes-feature{grid-template-columns:minmax(0,1fr)}
+  .kes-feature,.kes-feature-reverse{grid-template-areas:"image" "copy"}
+  .kes-brand-figure{max-width:240px;justify-self:start}
+  .kes-intro{margin-top:32px}
+  .kes-handover{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+  .kes-crew{grid-template-columns:minmax(0,1fr)}
+  .kes-button{white-space:normal}
+  .kes-hero,.kes-feature{padding:18px}
+}

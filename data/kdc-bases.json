@@ -1,0 +1,72 @@
+{
+  "note": "Established division names, general regions and roles. Map points are approximate fictional representative positions, not exact installations.",
+  "coordinate_order": "longitude, latitude",
+  "bases": [
+    {
+      "division_id": "01",
+      "name": "Shinonome Base",
+      "area": "Tokyo / nationwide",
+      "role": "Elite rapid response and high-threat suppression",
+      "coordinates": [
+        139.77,
+        35.67
+      ],
+      "coordinate_status": "proposed_approximate"
+    },
+    {
+      "division_id": "02",
+      "name": "Kurogane Base",
+      "area": "Osaka / Kansai",
+      "role": "Heavy assault and large-scale suppression",
+      "coordinates": [
+        135.5,
+        34.69
+      ],
+      "coordinate_status": "proposed_approximate"
+    },
+    {
+      "division_id": "03",
+      "name": "Kisaragi Base",
+      "area": "Western Tokyo",
+      "role": "Urban suppression and civilian rescue",
+      "coordinates": [
+        139.39,
+        35.7
+      ],
+      "coordinate_status": "proposed_approximate"
+    },
+    {
+      "division_id": "04",
+      "name": "Hayate Base",
+      "area": "Nagoya / central Japan",
+      "role": "Reconnaissance and precision interception",
+      "coordinates": [
+        136.91,
+        35.18
+      ],
+      "coordinate_status": "proposed_approximate"
+    },
+    {
+      "division_id": "05",
+      "name": "Minato Base",
+      "area": "Yokohama / Pacific coast",
+      "role": "Maritime and coastal operations",
+      "coordinates": [
+        139.63,
+        35.45
+      ],
+      "coordinate_status": "proposed_approximate"
+    },
+    {
+      "division_id": "06",
+      "name": "Hakurei Base",
+      "area": "Northern Japan",
+      "role": "Special operations and biological anomalies",
+      "coordinates": [
+        141,
+        41.1
+      ],
+      "coordinate_status": "proposed_regional_locator"
+    }
+  ]
+}

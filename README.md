@@ -79,3 +79,7 @@ Upload the following WebP images to `assets/recovery/` (placeholders remain unti
 - `hana-umezawa-at-work.webp` — Hana Umezawa environmental work portrait, landscape 16:10 or 16:9.
 
 No imagery or new roster entries are fabricated by the website. The emblem and three photographs are intentionally pending.
+
+## National Kaiju Incident Register (NKIR)
+
+The World module now includes a historical register after Detection and response and before the timeline. It lazy-loads 240 published entries (239 incidents + 1908 evidence) and a simplified local 47-prefecture boundary file. Five visualisation modes, filtered equal-weight heat density, clustered selectable markers, base directory, Kantō detail, indicative coverage circles, zoom/pan, expanded view, combined filters, synchronised historical year-range sliders, report details and aggregate known-value statistics are included. Historical uncertainty and comparable fictional 2038 yen are explicit. The 30 archive records remain unchanged and link to their dossiers via the existing detail interface. Source attribution and caveats: [data/NKIR-SOURCES.md](data/NKIR-SOURCES.md). Smooth scrollbars, all audio assets, existing route/entry timings and departmental themes are preserved.

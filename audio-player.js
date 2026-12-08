@@ -36,7 +36,7 @@ async function start(){const token=++request;awaitingGesture=false;wantsPlay=tru
 function stop(){request++;wantsPlay=false;awaitingGesture=false;a.pause();updatePlaying()}
 function select(i,autoplay){stop();index=(i+tracks.length)%tracks.length;save('track',index);if(loaded===index){try{a.currentTime=0}catch{}}else{a.removeAttribute('src');a.load();loaded=-1}setStatus();render();if(autoplay)start()}
 function toggleMusic(){if(wantsPlay||!a.paused){save('enabled',false);stop();setStatus()}else start()}
-function retryAutoplay(e){if(!awaitingGesture||read('enabled','true')==='false'||!e.isTrusted)return;if(e.type==='keydown'&&(['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key)||e.repeat))return;const target=e.target;if(target instanceof Element&&target.closest('#kdc-audio')&&!target.closest('#ka-toggle'))return;start();}
+function retryAutoplay(e){if(document.body.classList.contains('entry-locked'))return;if(!awaitingGesture||read('enabled','true')==='false'||!e.isTrusted)return;if(e.type==='keydown'&&(['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key)||e.repeat))return;const target=e.target;if(target instanceof Element&&target.closest('#kdc-audio')&&!target.closest('#ka-toggle'))return;start();}
 document.addEventListener('click',retryAutoplay);
 document.addEventListener('keydown',retryAutoplay);
 toggle.addEventListener('click',()=>showPanel(panel.hidden));$('ka-close').addEventListener('click',()=>showPanel(false));panel.addEventListener('keydown',e=>{if(e.key==='Escape'){showPanel(false);e.stopPropagation()}});
@@ -49,7 +49,9 @@ mute.addEventListener('click',()=>{a.muted=!a.muted;if(!a.muted&&a.volume===0){a
 ['loadedmetadata','durationchange','timeupdate','seeked'].forEach(ev=>a.addEventListener(ev,updateTime));
 ['play','playing','pause'].forEach(ev=>a.addEventListener(ev,updatePlaying));a.addEventListener('playing',()=>{setStatus();updatePlaying()});a.addEventListener('ended',()=>select(index+1,true));a.addEventListener('error',()=>{if(loaded===index&&a.getAttribute('src')){wantsPlay=false;updatePlaying();setStatus('Audio unavailable. Check that the original MP3 files are in assets/music/.')}});
 updateVolume();render();
-// Try audible playback on entry. If the browser blocks it, the first
-// ordinary trusted interaction will retry. A saved OFF preference wins.
-if(read('enabled','true')!=='false')start();
+// Start within the fictional terminal's submit gesture, or immediately
+// on a refresh of an already-open session. A saved OFF preference wins.
+function startEntryAudio(){if(read('enabled','true')!=='false'&&a.paused&&!wantsPlay)start();}
+document.addEventListener('kdc:entry-granted',startEntryAudio);
+if(!document.body.classList.contains('entry-locked'))startEntryAudio();
 })();

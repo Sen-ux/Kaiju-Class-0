@@ -52,3 +52,7 @@ Each recruit has an explicit numbered squad affiliation beside their name; other
 ## KDC Archive Terminal interface
 
 The 2038 interface uses a shared terminal.css layer: industrial yellow native scrollbars (browser support varies), angular controls, module-coded navigation, registry panels and consistent audio/record styling. Personnel groups are collapsible, with Vanguard open by default. Expand/collapse all affects the visible groups; unfiltered preferences are remembered locally. Searching or choosing an affiliation opens matching groups automatically without changing the saved unfiltered preferences.
+
+## Fictional terminal entry
+
+New tab sessions begin with a KDC-GUEST terminal entry screen. The preset username is read-only and any non-empty fictional password is accepted. No credential value is inspected, compared, sent, logged or stored; only a session-open flag is held in sessionStorage. The site is revealed after an access-granted transition, and soundtrack playback is attempted synchronously from the submit gesture (respecting the saved audio OFF preference). Refreshes within the same tab session bypass the entry sequence. This is a visual story device, not authentication or access control; the static archive remains public.

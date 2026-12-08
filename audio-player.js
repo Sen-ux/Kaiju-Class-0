@@ -23,7 +23,11 @@ let index=Math.max(0,Math.min(tracks.length-1,Math.trunc(Number(read('track',0))
 const savedVol=Number(read('volume',20));
 a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):20)/100;
 a.muted=read('muted','false')==='true';
-function showPanel(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));$('ka-toggle-indicator').textContent=open?'−':'+';if(!open&&panel.contains(document.activeElement))toggle.focus()}
+const dock=$('kdc-audio').querySelector('.ka-dock');
+function syncPanelBounds(){const r=dock.getBoundingClientRect();if(r.height)$('kdc-audio').style.setProperty('--ka-panel-top',Math.ceil(r.bottom+8)+'px');}
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(syncPanelBounds);observer.observe($('site-chrome'));observer.observe(dock);}
+window.addEventListener('resize',syncPanelBounds);
+function showPanel(open){if(open)syncPanelBounds();panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));$('ka-toggle-indicator').textContent=open?'−':'+';if(!open&&panel.contains(document.activeElement))toggle.focus()}
 function setStatus(s=''){status.textContent=s}
 function updatePlaying(){const playing=!a.paused&&!a.ended;const on=playing||wantsPlay;play.innerHTML=on?iconPause:iconPlay;play.setAttribute('aria-label',on?'Pause music':'Play music');power.setAttribute('aria-pressed',String(on));power.setAttribute('aria-label',on?'Turn music off':awaitingGesture?'Enable soundtrack — browser requires interaction':'Turn music on');power.title=awaitingGesture?'Click to enable music':'Toggle music';$('ka-power-label').textContent=on?'ON':awaitingGesture?'PLAY':'OFF'}
 function updateVolume(){const n=Math.round(a.volume*100);volume.value=String(n);$('ka-volume-label').textContent=a.muted?'MUTED':n+'%';mute.innerHTML=a.muted||n===0?iconMute:iconVolume;mute.setAttribute('aria-label',a.muted?'Unmute music':'Mute music');mute.setAttribute('aria-pressed',String(a.muted))}

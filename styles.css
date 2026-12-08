@@ -40,3 +40,10 @@
 .dossier-series p{color:#f3f0e9;margin:8px 0 0;font-size:14px}
 .dossier-footer{border-top:2px solid #171717;padding-top:14px;color:#625e56;font-size:11px;letter-spacing:.08em}
 @media(max-width:650px){#detail.personnel-detail{width:calc(100vw - 20px)}.personnel-dossier{padding:16px}.dossier-overview{grid-template-columns:1fr;gap:17px}.dossier-portrait .art{aspect-ratio:16/10;min-height:0}.dossier-rcp{padding:12px}.dossier-rcp-grid{gap:8px}.dossier-stat{padding:10px}.dossier-stat strong{font-size:25px}.dossier-identity h2{font-size:29px}.personnel-identity{gap:6px}.personnel-identity h3{flex-basis:100%}}
+
+/* Full-height archive shell: keep the footer at the end of the page. */
+#site-shell{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#site-shell>#main{flex:1 0 auto;min-width:0}
+#site-shell>footer{flex:0 0 auto;margin:0}
+.site-chrome{position:sticky;top:0;z-index:20;flex:0 0 auto}
+.site-chrome>.top{position:relative;top:auto}

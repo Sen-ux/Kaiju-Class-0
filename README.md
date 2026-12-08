@@ -26,7 +26,7 @@ The archive summaries are condensed for this first version; the original detaile
 
 ## Audio archive (Vol. 01)
 
-The floating audio player uses native HTML audio, a sequential loop, track selection, seek, play/pause, mute and volume controls. Playback is attempted automatically on entry unless the visitor has previously switched music off. If the browser blocks audible autoplay, the player displays PLAY and retries on the first ordinary user interaction or an explicit play request. The panel may be collapsed without interrupting playback, and track and volume preferences are stored locally. Default volume is 20%.
+The in-flow audio console uses native HTML audio, sequential or shuffle playback, repeat-all or repeat-one, track selection, seek, play/pause, mute and volume controls. Playback is attempted automatically on entry unless the visitor has previously switched music off. If the browser blocks audible autoplay, the player displays PLAY and retries on the first ordinary user interaction or an explicit play request. The panel may be collapsed without interrupting playback, and track and volume preferences are stored locally. Default volume is 20%.
 
 Place the original eight MP3s under `assets/music/` with their exact filenames (including spaces and capitalisation):
 ```
@@ -65,7 +65,7 @@ All hash-based module links (header navigation, home call-to-action buttons, lin
 
 ## Audio dock and page footer
 
-The audio controls sit at the upper-right beneath the sticky navigation and terminal status bar. The playlist opens downwards and is bounded by the available viewport height. Large displays use the side gutter; smaller screens reserve a compact control strip. The old bottom audio clearance padding has been removed, and the full-height flex layout places the footer flush at the end of both short and long pages.
+The audio controls sit in a compact normal-flow rail beneath (but outside) the sticky navigation and terminal status bar at all viewport widths. A yellow square play/pause button and adjacent expansion button control the audio console; the track label shows the selected song. The player expands within the document, pushing content down rather than overlaying it. Opening uses a 440 ms signal-strip/height reveal, closing 314 ms, and reduced-motion preferences bypass the animation. Closing does not interrupt playback. The old bottom audio clearance padding has been removed, and the full-height flex layout places the footer flush at the end of both short and long pages.
 
 ## Civilian recovery services / KES
 
@@ -93,3 +93,7 @@ The homepage includes a fictional public statement from Director-General Masanor
 ## Personnel character voices
 
 Every one of the 32 personnel records includes a short, original in-universe `quote` field in `data/world.json`. Quotes reflect existing personality, duties and initial-story circumstances without revealing future story developments. The personnel card displays the quote beneath the role and above the RCP or non-combat indicator, with right-aligned text and department-specific accent; the expanded dossier repeats the same quote. No original character fields or stats have changed.
+
+## Fictional national readiness and operations ticker
+
+The homepage has a simulated neutralisation tally starting at 502 explicitly counted specimens/associated organisms in 194 of 239 neutralised incident records (45 counts are unrecorded; the 1908 deceased evidence is excluded). This is a published-record subtotal, not the true nationwide historical total. Newly authored in-universe strength figures: 28,800 KDC (9,600 frontline suppression + 19,200 command/support including training, R&D and logistics) and 7,200 independent civilian KES, 36,000 combined. The 32 featured profiles are a selected registry. The simulation models one neutralisation per 1,200 suppression personnel per simulated day; a simulated day is 600 real seconds, so the tally gains one about every 75 seconds at the established strength. It starts on entry, remains consistent across refreshes within the same tab session, and does not change the historical incident dataset. The four main section headings retain their italic display style but use lighter Impact weight, positive tracking and word spacing for readability.

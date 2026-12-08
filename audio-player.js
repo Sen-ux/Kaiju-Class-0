@@ -24,17 +24,33 @@ const savedVol=Number(read('volume',20));
 a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):20)/100;
 a.muted=read('muted','false')==='true';
 const dock=$('kdc-audio').querySelector('.ka-dock');
-function syncPanelBounds(){const r=dock.getBoundingClientRect();if(r.height)$('kdc-audio').style.setProperty('--ka-panel-top',Math.ceil(r.bottom+8)+'px');}
-if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(syncPanelBounds);observer.observe($('site-chrome'));observer.observe(dock);}
-window.addEventListener('resize',syncPanelBounds);
-function showPanel(open){if(open)syncPanelBounds();panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));$('ka-toggle-indicator').textContent=open?'−':'+';if(!open&&panel.contains(document.activeElement))toggle.focus()}
+// Non-overlay dock. Animate a normal-flow shell, so the rest of the page moves with it.
+const root=$('kdc-audio'),shell=$('ka-reveal-shell'),motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let panelOpen=false,reveal=null;
+function settlePanel(){if(reveal){const previous=reveal;reveal=null;previous.cancel();}shell.hidden=!panelOpen;shell.inert=!panelOpen;shell.classList.remove('ka-transitioning');panel.classList.remove('ka-transitioning');}
+function showPanel(open){
+ if(open===panelOpen)return;
+ const wasHidden=shell.hidden,from=wasHidden?0:shell.getBoundingClientRect().height;
+ const fromClip=wasHidden?'inset(0 0 0 86%)':getComputedStyle(shell).clipPath;
+ if(reveal){const previous=reveal;reveal=null;previous.cancel();}
+ panelOpen=open;
+ if(!open&&shell.contains(document.activeElement))toggle.focus({preventScroll:true});
+ shell.inert=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Collapse audio archive':'Expand audio archive');toggle.title=open?'Collapse audio archive':'Expand audio archive';$('ka-toggle-indicator').textContent=open?'−':'+';
+ if(motion.matches||typeof shell.animate!=='function'){settlePanel();return;}
+ shell.hidden=false;shell.classList.add('ka-transitioning');panel.classList.add('ka-transitioning');
+ const full=shell.getBoundingClientRect().height,clip=fromClip==='none'?'inset(0 0 0 0)':fromClip,strip=Math.min(5,full);
+ const frames=open?(wasHidden?[{height:'0px',clipPath:'inset(0 0 0 86%)',opacity:.5},{height:strip+'px',clipPath:'inset(0 0 0 0)',opacity:1,offset:.23},{height:full+'px',clipPath:'inset(0 0 0 0)',opacity:1}]:[{height:from+'px',clipPath:clip},{height:full+'px',clipPath:'inset(0 0 0 0)'}]):[{height:from+'px',clipPath:clip,opacity:1},{height:Math.min(strip,from)+'px',clipPath:'inset(0 0 0 0)',opacity:1,offset:.78},{height:'0px',clipPath:'inset(0 0 0 86%)',opacity:.5}];
+ const animation=shell.animate(frames,{duration:open?440:314,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});reveal=animation;
+ animation.onfinish=()=>{if(reveal===animation)settlePanel();};
+}
+motion.addEventListener('change',()=>{if(motion.matches)settlePanel();});
 function setStatus(s=''){status.textContent=s}
-function updatePlaying(){const playing=!a.paused&&!a.ended;const on=playing||wantsPlay;play.innerHTML=on?iconPause:iconPlay;play.setAttribute('aria-label',on?'Pause music':'Play music');power.setAttribute('aria-pressed',String(on));power.setAttribute('aria-label',on?'Turn music off':awaitingGesture?'Enable soundtrack — browser requires interaction':'Turn music on');power.title=awaitingGesture?'Click to enable music':'Toggle music';$('ka-power-label').textContent=on?'ON':awaitingGesture?'PLAY':'OFF'}
-function updateVolume(){const n=Math.round(a.volume*100);volume.value=String(n);$('ka-volume-label').textContent=a.muted?'MUTED':n+'%';mute.innerHTML=a.muted||n===0?iconMute:iconVolume;mute.setAttribute('aria-label',a.muted?'Unmute music':'Mute music');mute.setAttribute('aria-pressed',String(a.muted))}
-function updateTime(){const duration=loaded===index&&Number.isFinite(a.duration)&&a.duration>0?a.duration:tracks[index].duration;const current=loaded===index&&Number.isFinite(a.currentTime)?a.currentTime:0;seek.max=String(duration);seek.value=String(Math.min(current,duration));seek.disabled=!(loaded===index&&Number.isFinite(a.duration)&&a.duration>0);$('ka-elapsed').textContent=time(current);$('ka-end').textContent=time(duration);$('ka-duration').textContent=time(duration);seek.setAttribute('aria-valuetext',time(current)+' of '+time(duration))}
+function updatePlaying(){const playing=!a.paused&&!a.ended;const on=playing||wantsPlay;play.innerHTML=on?iconPause:iconPlay;play.setAttribute('aria-label',on?'Pause music':'Play music');power.setAttribute('aria-pressed',String(on));power.setAttribute('aria-label',on?'Turn music off':awaitingGesture?'Enable soundtrack — browser requires interaction':'Turn music on');power.title=awaitingGesture?'Click to enable music':'Toggle music';$('ka-power-label').textContent=on?'ON':awaitingGesture?'PLAY':'OFF';$('ka-dock-play-icon').innerHTML=on?iconPause:iconPlay;root.dataset.playing=String(playing);$('ka-signal').textContent=playing?'PLAYING':wantsPlay?'CONNECTING':awaitingGesture?'READY':'STANDBY'}
+function updateVolume(){const n=Math.round(a.volume*100);volume.value=String(n);$('ka-volume-label').textContent=a.muted?'MUTED':n+'%';mute.innerHTML=a.muted||n===0?iconMute:iconVolume;mute.setAttribute('aria-label',a.muted?'Unmute music':'Mute music');mute.setAttribute('aria-pressed',String(a.muted));volume.style.setProperty('--ka-fill',(a.muted?0:n)+'%')}
+function updateTime(){const duration=loaded===index&&Number.isFinite(a.duration)&&a.duration>0?a.duration:tracks[index].duration;const current=loaded===index&&Number.isFinite(a.currentTime)?a.currentTime:0;seek.max=String(duration);seek.value=String(Math.min(current,duration));seek.disabled=!(loaded===index&&Number.isFinite(a.duration)&&a.duration>0);$('ka-elapsed').textContent=time(current);$('ka-end').textContent=time(duration);$('ka-duration').textContent=time(duration);seek.setAttribute('aria-valuetext',time(current)+' of '+time(duration));seek.style.setProperty('--ka-fill',(Math.min(1,current/duration)*100)+'%')}
 const playlist=$('ka-playlist');
-for(const [i,t] of tracks.entries()){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.track=String(i);b.innerHTML='<span class="ka-number">'+t.id+'</span><span><span class="ka-song-title">'+t.title+'</span><span class="ka-song-category">'+t.category+'</span></span><span class="ka-song-time">'+time(t.duration)+'</span>';b.addEventListener('click',()=>select(i,true));li.append(b);playlist.append(li)}
-function render(){const t=tracks[index];$('ka-index').textContent='SELECTED TRACK // '+t.id;$('ka-title').textContent=t.title;$('ka-category').textContent=t.category;playlist.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));updateTime();updatePlaying()}
+for(const [i,t] of tracks.entries()){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.track=String(i);b.innerHTML='<span class="ka-number">'+t.id+'</span><span><span class="ka-song-title">'+t.title+'</span><span class="ka-song-category">'+t.category+'</span></span><span class="ka-song-time">'+time(t.duration)+'</span>';b.addEventListener('click',()=>{bag=[];history=[];select(i,true)});li.append(b);playlist.append(li)}
+function render(){const t=tracks[index];$('ka-index').textContent='TRACK '+t.id+' / 08';$('ka-cover-index').textContent=t.id;$('ka-dock-track').textContent=t.id+' / '+t.title;$('ka-title').textContent=t.title;$('ka-category').textContent=t.category;playlist.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));updateTime();updatePlaying()}
 function load(){if(loaded===index)return;loaded=index;a.src=tracks[index].file;a.load()}
 async function start(){const token=++request;awaitingGesture=false;wantsPlay=true;save('enabled',true);setStatus();updatePlaying();load();try{await a.play();if(token!==request)return;wantsPlay=false;updatePlaying()}catch(e){if(token!==request)return;wantsPlay=false;awaitingGesture=e.name==='NotAllowedError';updatePlaying();setStatus(awaitingGesture?'Your browser requires interaction before playing audio. Click anywhere on the site or press play to begin.':'Audio unavailable. Check that the original MP3 files are in assets/music/.')}}
 function stop(){request++;wantsPlay=false;awaitingGesture=false;a.pause();updatePlaying()}
@@ -43,15 +59,21 @@ function toggleMusic(){if(wantsPlay||!a.paused){save('enabled',false);stop();set
 function retryAutoplay(e){if(document.body.classList.contains('entry-locked'))return;if(!awaitingGesture||read('enabled','true')==='false'||!e.isTrusted)return;if(e.type==='keydown'&&(['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key)||e.repeat))return;const target=e.target;if(target instanceof Element&&target.closest('#kdc-audio')&&!target.closest('#ka-toggle'))return;start();}
 document.addEventListener('click',retryAutoplay);
 document.addEventListener('keydown',retryAutoplay);
-toggle.addEventListener('click',()=>showPanel(panel.hidden));$('ka-close').addEventListener('click',()=>showPanel(false));panel.addEventListener('keydown',e=>{if(e.key==='Escape'){showPanel(false);e.stopPropagation()}});
+toggle.addEventListener('click',()=>showPanel(!panelOpen));$('ka-close').addEventListener('click',()=>showPanel(false));panel.addEventListener('keydown',e=>{if(e.key==='Escape'){showPanel(false);e.stopPropagation()}});
 play.addEventListener('click',toggleMusic);power.addEventListener('click',toggleMusic);
-$('ka-prev').addEventListener('click',()=>select(index-1,wantsPlay||!a.paused||awaitingGesture));
-$('ka-next').addEventListener('click',()=>select(index+1,wantsPlay||!a.paused||awaitingGesture));
+let shuffled=read('shuffle','false')==='true',repeatOne=read('repeatOne','false')==='true',bag=[],history=[];
+function updateModes(){const shuffle=$('ka-shuffle'),repeat=$('ka-repeat');shuffle.setAttribute('aria-pressed',String(shuffled));shuffle.setAttribute('aria-label',shuffled?'Shuffle on':'Shuffle off');repeat.setAttribute('aria-pressed',String(repeatOne));repeat.setAttribute('aria-label',repeatOne?'Repeat one on':'Repeat one off; repeat all');repeat.title=repeatOne?'Repeat one':'Repeat all';$('ka-order').textContent=(shuffled?'SHUFFLE':'SEQUENTIAL')+' / '+(repeatOne?'LOOP ONE':'LOOP ALL');}
+function nextIndex(){if(!shuffled)return index+1;bag=bag.filter(i=>i!==index);if(!bag.length){bag=tracks.map((_,i)=>i).filter(i=>i!==index);for(let i=bag.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[bag[i],bag[k]]=[bag[k],bag[i]];}}history.push(index);if(history.length>64)history.shift();return bag.pop();}
+$('ka-shuffle').addEventListener('click',()=>{shuffled=!shuffled;bag=[];history=[];save('shuffle',shuffled);updateModes()});
+$('ka-repeat').addEventListener('click',()=>{repeatOne=!repeatOne;save('repeatOne',repeatOne);updateModes()});
+$('ka-prev').addEventListener('click',()=>select(shuffled&&history.length?history.pop():index-1,wantsPlay||!a.paused||awaitingGesture));
+$('ka-next').addEventListener('click',()=>select(nextIndex(),wantsPlay||!a.paused||awaitingGesture));
+updateModes();
 seek.addEventListener('input',()=>{if(!seek.disabled&&Number.isFinite(a.duration)){a.currentTime=Math.min(a.duration,Math.max(0,Number(seek.value)));updateTime()}});
 volume.addEventListener('input',()=>{a.volume=Number(volume.value)/100;a.muted=false;save('volume',volume.value);save('muted',false);updateVolume()});
 mute.addEventListener('click',()=>{a.muted=!a.muted;if(!a.muted&&a.volume===0){a.volume=.2;save('volume',20)}save('muted',a.muted);updateVolume()});
 ['loadedmetadata','durationchange','timeupdate','seeked'].forEach(ev=>a.addEventListener(ev,updateTime));
-['play','playing','pause'].forEach(ev=>a.addEventListener(ev,updatePlaying));a.addEventListener('playing',()=>{setStatus();updatePlaying()});a.addEventListener('ended',()=>select(index+1,true));a.addEventListener('error',()=>{if(loaded===index&&a.getAttribute('src')){wantsPlay=false;updatePlaying();setStatus('Audio unavailable. Check that the original MP3 files are in assets/music/.')}});
+['play','playing','pause'].forEach(ev=>a.addEventListener(ev,updatePlaying));a.addEventListener('playing',()=>{setStatus();updatePlaying()});a.addEventListener('ended',()=>select(repeatOne?index:nextIndex(),true));a.addEventListener('error',()=>{if(loaded===index&&a.getAttribute('src')){wantsPlay=false;updatePlaying();setStatus('Audio unavailable. Check that the original MP3 files are in assets/music/.')}});
 updateVolume();render();
 // Start within the fictional terminal's submit gesture, or immediately
 // on a refresh of an already-open session. A saved OFF preference wins.

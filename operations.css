@@ -1,0 +1,38 @@
+/* Shared section typography and fictional operations feed. */
+:is(#world,#personnel,#armaments,#archive) .page-heading h1{font-weight:400;letter-spacing:.045em;word-spacing:.12em;line-height:1.04;font-size:clamp(38px,6.6vw,96px);overflow-wrap:normal;word-break:normal}
+.ops-feed,.ops-strength{color:#f6f3eb;background:#1b2022;border:1px solid #3d474b;border-left:6px solid #ffc400;min-width:0}
+.ops-feed{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin:26px 0;gap:0}
+.ops-feed-main,.ops-feed-side{padding:clamp(16px,3vw,30px);min-width:0}
+.ops-feed-side{background:#111719;border-left:1px solid #3d474b;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.ops-kicker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:700 10px/1.4 var(--mono);letter-spacing:.07em;color:#ffc400}
+.ops-live{color:#d5d7cb;display:inline-flex;align-items:center;gap:7px}
+.ops-live i{width:7px;height:7px;background:#ffc400;border-radius:50%;box-shadow:0 0 9px #ffc40055}
+.ops-feed h2,.ops-strength h2{font:800 clamp(20px,2.5vw,30px)/1.15 Arial,sans-serif;letter-spacing:-.03em;margin:12px 0;color:#f6f3eb}
+.ops-feed h2 span,.ops-strength h2 span{color:#ffc400}
+.ops-count{display:flex;gap:12px;align-items:center;min-width:0}
+#ops-kills{font:700 clamp(42px,7vw,86px)/1.12 var(--mono);color:#ffc400;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ops-increment{font:700 15px var(--mono);color:#ffc400;opacity:0;transform:translateY(6px)}
+.ops-increment.is-ticking{animation:ops-confirm .95s ease-out both}
+@keyframes ops-confirm{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-7px)}}
+.ops-tick{height:4px;background:#414b4e;margin:9px 0 13px;overflow:hidden}.ops-tick i{display:block;height:100%;width:0;background:#ffc400;transition:width 1s linear}
+.ops-feed p,.ops-strength p{font-size:12px;line-height:1.55;color:#c0c7c9;margin:0}
+.ops-caption{color:#ffc400;font:700 10px/1.4 var(--mono);letter-spacing:.08em}
+.ops-feed-side>strong{font:700 clamp(31px,4vw,47px)/1.15 var(--mono);letter-spacing:-.045em;margin:12px 0 4px;color:#f6f3eb}
+.ops-feed-side>small{font-size:12px;color:#c0c7c9}
+.ops-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;border-top:1px solid #414b4e;margin-top:15px;padding-top:12px}
+.ops-mini div{display:grid;gap:3px;min-width:0}.ops-mini b{font:700 17px var(--mono)}.ops-mini span{font-size:11px;color:#c0c7c9}
+.ops-feed-side a{margin-top:18px;color:#ffc400;font:700 10px/1.4 var(--mono);letter-spacing:.045em}
+.ops-strength{margin:0 0 24px;padding:clamp(14px,2vw,24px)}
+.ops-strength-head{margin-bottom:16px}.ops-strength-head h2{margin:7px 0}
+.ops-strength-grid{display:grid;grid-template-columns:1.2fr repeat(4,minmax(0,1fr));gap:1px;background:#3d474b;border:1px solid #3d474b}
+.ops-strength-grid>div{min-width:0;background:#202729;display:flex;flex-direction:column;padding:14px 12px;gap:6px}
+.ops-strength-grid .ops-total{background:#101719}
+.ops-strength-grid span{font:700 9px/1.35 var(--mono);letter-spacing:.06em;color:#ffc400}
+.ops-strength-grid strong{font:700 clamp(23px,3vw,36px)/1.12 var(--mono);letter-spacing:-.05em;color:#f6f3eb}
+.ops-strength-grid small{font-size:11px;line-height:1.35;color:#c0c7c9}
+.ops-strength-grid .ops-total strong{color:#ffc400}
+.ops-strength-grid .ops-kes{border-top:3px solid #dc5918}.ops-strength-grid .ops-kes span{color:#ff955e}
+.ops-strength p.ops-note{margin-top:12px;font-size:11px}
+@media(max-width:850px){.ops-strength-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-strength-grid .ops-total{grid-column:1/-1}}
+@media(max-width:600px){:is(#world,#personnel,#armaments,#archive) .page-heading h1{font-size:clamp(27px,8.2vw,49px);letter-spacing:.045em;word-spacing:.1em}.ops-feed{grid-template-columns:1fr}.ops-feed-side{border-left:0;border-top:1px solid #3d474b}.ops-feed{margin:20px 0}.ops-strength-grid>div{padding:12px 9px}}
+@media(prefers-reduced-motion:reduce){.ops-tick i,.ops-increment{transition:none;animation:none!important}}

@@ -4,3 +4,86 @@
 body[data-module="04"] .audio-rail{background-color:#eef2f3;background-image:linear-gradient(#235e8e0a 1px,transparent 1px),linear-gradient(90deg,#235e8e0a 1px,transparent 1px)}
 @media(min-width:1920px){.audio-rail{height:0;padding:0;background:none!important}.audio-rail .kdc-audio{position:absolute;top:12px;right:calc(16px + env(safe-area-inset-right,0px));width:440px}}
 @media(max-width:480px){.audio-rail{padding:8px calc(8px + env(safe-area-inset-right,0px)) 8px 8px}}
+
+/* KDC media console / revision 04 */
+.kdc-audio{--ka-bg:#141719;--ka-card:#202529;--ka-accent:#ffc400;--ka-text:#f5f3ee;--ka-dim:#aeb6b9;width:min(410px,100%)}
+.kdc-audio .ka-dock{align-items:stretch;filter:none}
+.kdc-audio .ka-dock button{min-height:52px;padding:8px 13px;background:#171b1e;border-color:#43474a;transition:background .18s,color .18s;letter-spacing:.05em}
+.kdc-audio .ka-dock button:first-child{min-width:0;max-width:calc(100% - 68px);border-left:3px solid var(--ka-accent);text-align:left}
+.ka-dock-copy{display:grid;gap:4px;min-width:0}
+.ka-dock-copy b{font-size:11px}.ka-dock-copy small{font:11px/1.3 Arial,sans-serif;color:var(--ka-dim);max-width:225px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ka-toggle-indicator{margin-left:5px;font-size:17px;color:var(--ka-accent)}
+.kdc-audio #ka-power{min-width:68px;font-size:10px;justify-content:center}
+.kdc-audio .ka-panel{padding:0 16px 13px;max-height:min(720px,max(0px,calc(100dvh - var(--ka-panel-top,190px) - 12px - env(safe-area-inset-bottom,0px))));background:linear-gradient(135deg,#20272a 0,#15191c 42%,#131619 100%);border:1px solid #50585a;border-top:2px solid var(--ka-accent);box-shadow:0 16px 50px #0009;scrollbar-gutter:stable;transform-origin:top right}
+.kdc-audio .ka-panel.ka-transitioning{will-change:clip-path,transform,opacity}
+.kdc-audio .ka-stripe{height:3px;margin:0 -16px 14px;background:#31393b;overflow:hidden}
+.ka-stripe span{display:block;width:29%;height:100%;background:var(--ka-accent)}
+.ka-transitioning .ka-stripe span{animation:ka-sweep .44s ease-out both}
+@keyframes ka-sweep{from{transform:translateX(0)}to{transform:translateX(245%)}}
+.kdc-audio .ka-header{align-items:center;gap:10px}
+.kdc-audio .ka-header p{font-size:9px;letter-spacing:1.2px;margin:0 0 5px}
+.kdc-audio .ka-header h2{font:800 27px/1.05 Arial,sans-serif;font-style:normal;letter-spacing:-1px}
+.ka-header h2 span{color:var(--ka-accent)}
+.kdc-audio .ka-close{width:34px;height:34px;border:1px solid #41484b;border-radius:4px;font-size:24px;font-weight:400}
+.ka-edition{font-size:9px;letter-spacing:.35px;align-items:center;margin:12px 0 13px;gap:5px}
+#ka-signal{flex:none;color:var(--ka-dim);font-size:9px;border:1px solid #40494a;padding:4px 6px}
+.kdc-audio[data-playing=true] #ka-signal{border-color:#84732d;color:var(--ka-accent);background:#ffc4000c}
+.kdc-audio .ka-selected{padding:13px;background:#1e2427;border:1px solid #3b4447}
+.ka-now{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:13px}
+.ka-sleeve{aspect-ratio:1;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:9px;color:var(--ka-accent);border:1px solid #777038;background:repeating-linear-gradient(135deg,transparent 0 14px,#ffc4000a 14px 15px),#101518}
+.ka-sleeve::after{content:'';position:absolute;width:74px;height:74px;right:-30px;top:-25px;border:1px solid #ffc40044;border-radius:50%;box-shadow:0 0 0 8px #ffc4000d,0 0 0 15px #ffc40008;pointer-events:none}
+.ka-sleeve-mark{font:7px var(--mono,monospace);letter-spacing:.3px;z-index:1}
+.ka-sleeve strong{font:italic 800 36px/.95 Arial,sans-serif;letter-spacing:-2px;z-index:1}
+.ka-signal-bars{display:flex;align-items:flex-end;height:15px;gap:3px;z-index:1}
+.ka-signal-bars i{width:5px;height:var(--bar,45%);background:var(--ka-accent);opacity:.55;transform-origin:bottom}
+.ka-signal-bars i:nth-child(2n){--bar:90%}.ka-signal-bars i:nth-child(3n){--bar:65%}.ka-signal-bars i:nth-child(4n){--bar:30%}
+.kdc-audio[data-playing=true] .ka-signal-bars i{animation:ka-signal 1s ease-in-out infinite alternate;opacity:1}
+.ka-signal-bars i:nth-child(2n){animation-delay:-.3s!important}.ka-signal-bars i:nth-child(3n){animation-delay:-.65s!important}
+@keyframes ka-signal{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.ka-label{font-size:9px;letter-spacing:1px}.ka-selected h3{font-size:21px;line-height:1.15;margin:7px 0 9px;overflow-wrap:anywhere;letter-spacing:-.45px}
+.ka-track-meta{font:10px/1.3 var(--mono,monospace);gap:6px}
+.ka-transport{gap:clamp(8px,4vw,17px);margin:17px 0 12px;justify-content:space-between}
+.ka-transport button{width:36px;height:36px;flex:none;border:1px solid transparent;border-radius:4px;transition:background .18s,color .18s,transform .18s}
+.ka-transport button:active{transform:scale(.93)}
+.ka-transport .ka-play{width:53px;height:53px;background:var(--ka-accent);color:#171717;border:0;border-radius:50%;box-shadow:0 0 0 4px #ffc40016}
+.ka-transport .ka-play:hover{background:#ffe05b!important}.ka-play svg{width:25px;height:25px}
+.ka-transport .ka-mode{position:relative;color:var(--ka-dim)}.ka-transport .ka-mode[aria-pressed=true]{color:var(--ka-accent);background:#ffc40013;border-color:#ffc40045}
+.ka-repeat-one{display:none;position:absolute;right:3px;top:2px;background:#1e2427;color:var(--ka-accent);font:bold 9px Arial;padding:1px 2px}#ka-repeat[aria-pressed=true] .ka-repeat-one{display:block}
+.ka-range{gap:10px;margin-top:10px;font-variant-numeric:tabular-nums}
+.kdc-audio .ka-range input{appearance:none;-webkit-appearance:none;height:5px;border-radius:3px;border:0;background:linear-gradient(to right,var(--ka-accent) 0 var(--ka-fill,0%),#424b4e var(--ka-fill,0%) 100%);margin:9px 0;touch-action:pan-y}
+.kdc-audio .ka-range input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:1px solid #151719;border-radius:50%;background:var(--ka-accent);cursor:pointer}
+.kdc-audio .ka-range input::-moz-range-thumb{width:12px;height:12px;border:1px solid #151719;border-radius:50%;background:var(--ka-accent)}
+.ka-volume{padding-top:8px;border-top:1px solid #3b4447}.ka-volume span{width:42px}.ka-volume button{width:25px;height:28px}
+.ka-queue-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:17px 0 8px;color:var(--ka-accent);font:700 10px var(--mono,monospace);letter-spacing:.8px}
+.ka-queue-head span:last-child{color:var(--ka-dim);font-weight:400;letter-spacing:.3px}
+.ka-playlist{margin:0;gap:3px}
+.kdc-audio .ka-playlist button{grid-template-columns:25px minmax(0,1fr) auto;min-height:44px;padding:8px 10px;background:#191e21;border:1px solid #30383b;border-left:3px solid transparent;transition:background .15s,border-color .15s}
+.kdc-audio .ka-playlist button:hover{background:#293237}.kdc-audio .ka-playlist button[aria-current=true]{background:#302b1d;border-color:#695a30;border-left-color:var(--ka-accent)}
+.ka-song-title{font-size:12px}.ka-song-category{font-size:9px}.ka-song-time{font-size:10px}.ka-number{font-size:11px}
+.ka-foot{border-top:1px solid #353d40;padding-top:12px;font-size:9px;letter-spacing:.35px;margin-top:14px}
+@media(min-width:1920px){.audio-rail .kdc-audio{width:410px}}
+@media(max-width:480px){.kdc-audio .ka-panel{padding:0 11px 11px}.kdc-audio .ka-stripe{margin-left:-11px;margin-right:-11px}.ka-now{grid-template-columns:72px minmax(0,1fr);gap:10px}.ka-sleeve{padding:7px}.ka-sleeve strong{font-size:29px}.ka-selected h3{font-size:18px}.kdc-audio .ka-selected{padding:10px}.ka-transport{gap:4px}.ka-transport button{width:32px;height:34px}.ka-transport .ka-play{width:46px;height:46px}.ka-edition{font-size:8px}.ka-dock-copy small{max-width:175px}}
+@media(prefers-reduced-motion:reduce){.kdc-audio *{animation:none!important;transition:none!important}}
+
+/* Revision 05: compact non-sticky dock and in-flow reveal. No overlay on content. */
+#site-shell>.audio-rail{position:relative;display:flex;justify-content:flex-end;width:100%;max-width:1440px;height:auto;min-height:0;margin:0 auto;padding:9px clamp(12px,5vw,76px) 5px;background:none!important;flex:0 0 auto;z-index:auto}
+#site-shell>.audio-rail .kdc-audio{position:relative;top:auto;right:auto;width:min(410px,100%);z-index:auto;pointer-events:auto}
+.kdc-audio .ka-dock{align-items:center;justify-content:flex-end;gap:0;padding-bottom:4px;pointer-events:auto}
+.ka-dock-track-copy{min-width:0;max-width:210px;text-align:right;margin-right:12px;display:grid;gap:3px;color:#171717}
+.ka-dock-track-copy b{font:700 9px/1.3 var(--mono,monospace);letter-spacing:.075em}
+.ka-dock-track-copy small{font:11px/1.3 Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#67645e}
+.kdc-audio .ka-dock #ka-power{position:relative;display:grid;place-items:center;width:46px;min-width:46px;height:46px;min-height:46px;max-width:none;padding:0;border:1px solid #302c20;border-radius:4px 0 0 4px;background:#ffc400;color:#171717}
+.kdc-audio .ka-dock #ka-power:hover{background:#ffe05b}
+#ka-dock-play-icon{display:grid;place-items:center}
+#ka-dock-play-icon svg{width:23px;height:23px}
+.kdc-audio .ka-dock #ka-power .ka-led{position:absolute;right:4px;top:4px;width:5px;height:5px;background:#17171766}
+.kdc-audio .ka-dock #ka-power[aria-pressed=true] .ka-led{background:#171717;box-shadow:none}
+.kdc-audio .ka-dock #ka-toggle{display:grid;place-items:center;width:44px;min-width:44px;height:46px;min-height:46px;padding:0;border:1px solid #43474a;border-left:0;border-radius:0 4px 4px 0;background:#171b1e;color:#ffc400}
+.kdc-audio .ka-dock #ka-toggle:hover{background:#2c2c21}
+#ka-toggle-indicator{margin:0;font-size:21px;line-height:1}
+.ka-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ka-reveal-shell{display:flow-root;width:100%;min-width:0}
+.ka-reveal-shell.ka-transitioning{overflow:hidden;will-change:height,clip-path,opacity}
+.kdc-audio .ka-panel{position:relative;top:auto;right:auto;width:100%;margin:0;max-height:min(660px,max(300px,calc(100vh - 160px)));max-height:min(660px,max(300px,calc(100dvh - 160px)));box-shadow:0 6px 20px #0002;transform-origin:top right}
+@media(max-width:480px){#site-shell>.audio-rail{padding:7px 12px 4px}.ka-dock-track-copy{max-width:175px;margin-right:9px}}
+@media(max-width:350px){.ka-dock-track-copy{max-width:135px}}

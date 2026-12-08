@@ -158,18 +158,21 @@ window.addEventListener('hashchange',()=>route(false));
 $('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))});
 route(true);
 const personnelGroups=[
-['Vanguard','SQUAD 01','Vanguard'],
-['Bastion','SQUAD 02','Bastion'],
-['Reconnaissance','SQUAD 03','Reconnaissance'],
-['Wildcards','SQUAD 04','Wildcards'],
-['Irregulars','SQUAD 05','Irregulars'],
-['First Division','ELITE OFFICERS','First Division'],
-['National Command','KDC LEADERSHIP','National Command'],
-['Training','TRAINING OFFICERS','Training'],
-['Central Command','OPERATIONS SUPPORT','Central Command'],
-['Research & Development','SCIENTIFIC PERSONNEL','Research & Development'],
-['KES Crew 07','CIVILIAN RECOVERY','KES Crew 07']
+['National Command','KDC LEADERSHIP','National Command','CMD','Command'],
+['First Division','ELITE OFFICERS','First Division','1DIV','First Division officers'],
+['Central Command','OPERATIONS SUPPORT','Central Command','OPS','Command support and specialist departments'],
+['Training','TRAINING OFFICERS','Training','TRG','Command support and specialist departments'],
+['Research & Development','SCIENTIFIC PERSONNEL','Research & Development','R&D','Command support and specialist departments'],
+['Vanguard','SQUAD 01','Vanguard','01','Recruit squads'],
+['Bastion','SQUAD 02','Bastion','02','Recruit squads'],
+['Reconnaissance','SQUAD 03','Reconnaissance','03','Recruit squads'],
+['Wildcards','SQUAD 04','Wildcards','04','Recruit squads'],
+['Irregulars','SQUAD 05','Irregulars','05','Recruit squads'],
+['KES Crew 07','CIVILIAN RECOVERY','KES Crew 07','KES','Independent civilian recovery']
 ];
+function unitIndex(list){let nav=$('#unit-index');if(!nav){$('#person-list').insertAdjacentHTML('beforebegin','<nav id="unit-index" aria-label="Jump to unit"></nav>');nav=$('#unit-index');
+nav.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;const t=[...$('#person-list').querySelectorAll('.personnel-toggle')].find(b=>b.dataset.group===j.dataset.jump);if(!t)return;applyGroupExpansion(t,true);updateGroupControls();t.scrollIntoView({block:'start'});});}
+nav.innerHTML=orderedPersonnelGroups().map(([group,,title,short])=>{const n=list.filter(r=>r.group===group).length;return n?'<button type="button" data-jump="'+esc(group)+'"><strong>'+esc(short||'--')+'</strong><span>'+esc(title)+' · '+n+'</span></button>':'';}).join('');}
 function orderedPersonnelGroups(){const known=new Set(personnelGroups.map(([g])=>g));return [...personnelGroups,...[...new Set(data.characters.map(r=>r.group))].filter(g=>!known.has(g)).map(g=>[g,'PERSONNEL',g])];}
 function personnelTags(r){
 const series=r.numberedSeries;
@@ -191,20 +194,38 @@ const groupState=readGroupState();
 let filterGroupState={},lastFilterKey='';
 function saveGroupState(){try{localStorage.setItem(groupStorageKey,JSON.stringify(groupState));}catch{}}
 function isFiltering(){return Boolean($('#person-search').value.trim()||$('#person-group').value);}
-function isGroupExpanded(group){const states=isFiltering()?filterGroupState:groupState;return Object.prototype.hasOwnProperty.call(states,group)?states[group]:isFiltering()||group==='Vanguard';}
+function isGroupExpanded(group){const states=isFiltering()?filterGroupState:groupState;return Object.prototype.hasOwnProperty.call(states,group)?states[group]:isFiltering()||group==='National Command';}
 function setGroupExpanded(group,open){if(isFiltering())filterGroupState[group]=open;else{groupState[group]=open;saveGroupState();}}
 function updateGroupControls(){const toggles=[...$('#person-list').querySelectorAll('.personnel-toggle')];$('#person-expand').disabled=!toggles.some(b=>b.getAttribute('aria-expanded')==='false');$('#person-collapse').disabled=!toggles.some(b=>b.getAttribute('aria-expanded')==='true');}
-function applyGroupExpansion(button,open){const group=button.dataset.group;const target=document.getElementById(button.getAttribute('aria-controls'));if(!target)return;setGroupExpanded(group,open);button.setAttribute('aria-expanded',String(open));target.hidden=!open;button.closest('.personnel-group').classList.toggle('is-expanded',open);button.querySelector('.group-toggle-symbol').textContent=open?'−':'+';button.querySelector('.group-toggle-state').textContent=open?'COLLAPSE':'EXPAND';}
+// Animate the outer panel, keeping card padding, borders and natural height intact.
+const groupAnimations=new WeakMap();
+function applyGroupExpansion(button,open){
+const group=button.dataset.group,target=document.getElementById(button.getAttribute('aria-controls'));if(!target||button.getAttribute('aria-expanded')===String(open))return;
+const start=target.hidden?0:target.getBoundingClientRect().height,opacity=target.hidden?.78:Number(getComputedStyle(target).opacity);
+const previous=groupAnimations.get(target);if(previous){groupAnimations.delete(target);previous.cancel();}
+setGroupExpanded(group,open);button.setAttribute('aria-expanded',String(open));button.closest('.personnel-group').classList.toggle('is-expanded',open);button.querySelector('.group-toggle-symbol').textContent=open?'−':'+';button.querySelector('.group-toggle-state').textContent=open?'COLLAPSE':'EXPAND';
+if(!open&&target.contains(document.activeElement))button.focus({preventScroll:true});
+target.inert=!open;
+const finish=()=>{target.hidden=!open;target.classList.remove('is-sliding');};
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof target.animate!=='function'){finish();return;}
+target.hidden=false;target.classList.add('is-sliding');const end=open?target.getBoundingClientRect().height:0;
+if(Math.abs(start-end)<1){finish();return;}
+const animation=target.animate([{height:start+'px',opacity},{height:end+'px',opacity:open?1:.78}],{duration:open?280:220,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+groupAnimations.set(target,animation);
+animation.onfinish=()=>{if(groupAnimations.get(target)!==animation)return;groupAnimations.delete(target);finish();animation.cancel();};
+}
 function persons(){
 const q=norm($('#person-search').value.trim()),g=$('#person-group').value;
 const key=q+'|'+g;if(key!==lastFilterKey){filterGroupState={};lastFilterKey=key;}
 const list=data.characters.filter(r=>(!g||r.group===g||r.category===g)&&norm([r.name,r.role,r.group,r.affiliation,r.equipment,r.personalArmament,r.numberedSeries?.id,r.numberedSeries?.name,r.numberedSeries?.status].join(' ')).includes(q));
 $('#person-count').textContent=String(list.length).padStart(2,'0')+' / '+data.characters.length+' PERSONNEL FILES';
-$('#person-list').innerHTML=orderedPersonnelGroups().map(([group,label,title],i)=>{
+let tierShown='';unitIndex(list);
+$('#person-list').innerHTML=orderedPersonnelGroups().map(([group,label,title,short,tier='Other personnel'],i)=>{
 const members=list.filter(r=>r.group===group).sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
 if(!members.length)return '';
-const open=isGroupExpanded(group),id='person-group-content-'+i,code=label.startsWith('SQUAD')?label.slice(-2):'D'+String(i-4).padStart(2,'0');
-return '<section class="personnel-group'+(group==='Research & Development'?' rd-personnel-group':group==='KES Crew 07'?' kes-personnel-group':'')+(open?' is-expanded':'')+'" aria-labelledby="person-group-heading-'+i+'"><h2 class="personnel-group-title" id="person-group-heading-'+i+'"><button class="personnel-toggle" type="button" data-group="'+esc(group)+'" aria-expanded="'+open+'" aria-controls="'+id+'"><span class="group-code" aria-hidden="true">'+esc(code)+'</span><span class="group-label"><span class="eyebrow">'+esc(label)+'</span><span class="group-name">'+esc(title)+'</span></span><span class="group-count"><span>'+String(members.length).padStart(2,'0')+'</span><small>'+(members.length===1?'FILE':'FILES')+'</small></span><span class="group-toggle-indicator"><span class="group-toggle-state">'+(open?'COLLAPSE':'EXPAND')+'</span><span class="group-toggle-symbol" aria-hidden="true">'+(open?'−':'+')+'</span></span></button></h2><div class="personnel-group-content" id="'+id+'"'+(open?'':' hidden')+'><div class="cards">'+members.map(personCard).join('')+'</div></div></section>';
+const open=isGroupExpanded(group),id='person-group-content-'+i,code=short||'--';
+const head=tier===tierShown?'':'<div class="tier-head" role="heading" aria-level="2">'+esc(tierShown=tier)+'</div>';
+return head+'<section class="personnel-group'+(group==='National Command'||group==='First Division'?' command-unit':'')+(group==='Research & Development'?' rd-personnel-group':group==='KES Crew 07'?' kes-personnel-group':'')+(open?' is-expanded':'')+'" aria-labelledby="person-group-heading-'+i+'"><h2 class="personnel-group-title" id="person-group-heading-'+i+'"><button class="personnel-toggle" type="button" data-group="'+esc(group)+'" aria-expanded="'+open+'" aria-controls="'+id+'"><span class="group-code" aria-hidden="true">'+esc(code)+'</span><span class="group-label"><span class="eyebrow">'+esc(label)+'</span><span class="group-name">'+esc(title)+'</span></span><span class="group-count"><span>'+String(members.length).padStart(2,'0')+'</span><small>'+(members.length===1?'FILE':'FILES')+'</small></span><span class="group-toggle-indicator"><span class="group-toggle-state">'+(open?'COLLAPSE':'EXPAND')+'</span><span class="group-toggle-symbol" aria-hidden="true">'+(open?'−':'+')+'</span></span></button></h2><div class="personnel-group-panel" id="'+id+'"'+(open?'':' hidden inert')+'><div class="personnel-group-content"><div class="cards">'+members.map(personCard).join('')+'</div></div></div></section>';
 }).join('')||empty;
 updateGroupControls();
 }

@@ -43,7 +43,7 @@ The eight MP3s have been uploaded under assets/music/. Do not rename the tracks 
 
 ## Personnel directory order
 
-Recruit squads appear first, in order: Squad 01 Vanguard, Squad 02 Bastion, Squad 03 Reconnaissance, Squad 04 Wildcards, Squad 05 Irregulars. First Division (D01), National Command (D02), Training (D03), Central Command (D04), Research & Development (D05) and KES Crew 07 (D06) follow in distinct groups, keeping the black-and-yellow KDC departments together, followed by blue R&D and orange KES. Search and affiliation filtering preserve that grouping and order.
+The personnel directory follows a command-first hierarchy: National Command (CMD), First Division (1DIV), command support and specialist departments (OPS, TRG and blue R&D), recruit squads 01–05 (Vanguard, Bastion, Reconnaissance, Wildcards and Irregulars), then independent civilian recovery (orange KES Crew 07). The unit index opens and jumps to matching groups. Horizontal personnel cards stack their image and content on small screens. Lettered badges use centred italic type with restrained extra stroke weight; numbered squad badges retain their original styling. Search and affiliation filtering preserve grouping and order.
 
 ## Personnel files
 
@@ -51,7 +51,7 @@ Each recruit has an explicit numbered squad affiliation beside their name; other
 
 ## KDC Archive Terminal interface
 
-The 2038 interface uses a shared terminal.css layer: smooth solid-yellow native scrollbars with plain dark tracks, including the audio playlist (browser support varies), angular controls, module-coded navigation, registry panels and consistent audio/record styling. Personnel groups are collapsible, with Vanguard open by default. Expand/collapse all affects the visible groups; unfiltered preferences are remembered locally. Searching or choosing an affiliation opens matching groups automatically without changing the saved unfiltered preferences.
+The 2038 interface uses a shared terminal.css layer: smooth solid-yellow native scrollbars with plain dark tracks, including the audio playlist (browser support varies), angular controls, module-coded navigation, registry panels and consistent audio/record styling. Personnel groups are collapsible, with National Command open by default for new visitors. Expansion uses a 280 ms height/fade animation and collapse uses 220 ms, supports reversal on rapid toggles, and respects reduced-motion preferences. Expand/collapse all affects the visible groups; unfiltered preferences are remembered locally. Searching or choosing an affiliation opens matching groups automatically without changing the saved unfiltered preferences.
 
 ## Fictional terminal entry
 

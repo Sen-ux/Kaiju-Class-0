@@ -4,16 +4,19 @@
   const shell=document.getElementById('site-shell');
   const controls=document.getElementById('entry-controls');
   const code=document.getElementById('entry-code');
+  const message=document.getElementById('entry-code-message');
   const submit=document.getElementById('entry-submit');
   const result=document.getElementById('entry-result');
   const session=document.getElementById('entry-session');
   const sessionKey='kdc.archive.guest-session.v1';
+  const maxLength=256;
   let granting=false,composing=false;
   const hasSession=()=>{try{return sessionStorage.getItem(sessionKey)==='open';}catch{return false;}};
   const markSession=()=>{try{sessionStorage.setItem(sessionKey,'open');}catch{}};
   function notifyAudio(){document.dispatchEvent(new Event('kdc:entry-granted'));}
+  function clearCode(){code.textContent='';code.dataset.empty='true';code.setAttribute('aria-invalid','false');message.textContent='';}
   function reveal(focus){
-    code.value='';
+    clearCode();
     shell.hidden=false;
     shell.removeAttribute('inert');
     terminal.hidden=true;
@@ -25,31 +28,94 @@
       window.scrollTo(0,0);
     }
   }
-  // This is not a real login. The guest ID is static text and there is
-  // no password field, credential form, or network submission. Replace
-  // entered characters with bullets immediately, preserving selection.
-  function maskCode(){
-    const masked='•'.repeat(code.value.length);
-    if(code.value===masked)return;
-    const start=code.selectionStart,end=code.selectionEnd,direction=code.selectionDirection;
-    code.value=masked;
-    if(start!==null&&end!==null)code.setSelectionRange(start,end,direction||'none');
+  // This fictional console has no native input, password field, or form.
+  // Only the count of characters matters; actual characters are discarded.
+  function selectionOffsets(){
+    const selection=window.getSelection();
+    const length=code.textContent.length;
+    if(!selection||selection.rangeCount===0||!code.contains(selection.anchorNode)||!code.contains(selection.focusNode))return [length,length];
+    const offset=(node,n)=>{
+      const range=document.createRange();
+      range.selectNodeContents(code);
+      range.setEnd(node,n);
+      return range.toString().length;
+    };
+    return [offset(selection.anchorNode,selection.anchorOffset),offset(selection.focusNode,selection.focusOffset)];
   }
-  code.addEventListener('compositionstart',()=>{composing=true;});
+  function restoreSelection(anchor,focus){
+    const selection=window.getSelection();
+    if(!selection)return;
+    const node=code.firstChild||code;
+    const length=node===code?0:node.textContent.length;
+    anchor=Math.max(0,Math.min(length,anchor));
+    focus=Math.max(0,Math.min(length,focus));
+    if(typeof selection.setBaseAndExtent==='function')selection.setBaseAndExtent(node,anchor,node,focus);
+    else{
+      const range=document.createRange();
+      range.setStart(node,Math.min(anchor,focus));
+      range.setEnd(node,Math.max(anchor,focus));
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  }
+  function showMask(length,anchor,focus=anchor){
+    length=Math.max(0,Math.min(maxLength,length));
+    const masked='•'.repeat(length);
+    if(code.textContent!==masked||code.childNodes.length>1||(code.firstChild&&code.firstChild.nodeType!==3)){
+      code.textContent=masked;
+      restoreSelection(anchor,focus);
+    }else if(anchor!==undefined)restoreSelection(anchor,focus);
+    code.dataset.empty=length?'false':'true';
+    code.setAttribute('aria-invalid','false');
+    message.textContent='';
+  }
+  function insertCount(count){
+    const [a,b]=selectionOffsets();
+    const length=code.textContent.length;
+    const start=Math.min(a,b),end=Math.max(a,b);
+    const inserted=Math.min(count,Math.max(0,maxLength-(length-(end-start))));
+    showMask(length-(end-start)+inserted,start+inserted);
+  }
+  function maskCode(){
+    const [a,b]=selectionOffsets();
+    showMask(code.textContent.length,a,b);
+  }
+  code.addEventListener('compositionstart',()=>{composing=true;code.dataset.empty='false';});
   code.addEventListener('compositionend',()=>{composing=false;maskCode();});
+  code.addEventListener('beforeinput',e=>{
+    if(granting){if(e.cancelable)e.preventDefault();return;}
+    if(composing||e.isComposing)return;
+    if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak'){if(e.cancelable)e.preventDefault();grant();return;}
+    if(e.cancelable&&typeof e.data==='string'&&e.inputType.startsWith('insert')){
+      e.preventDefault();
+      insertCount(e.data.length);
+    }
+  });
+  code.addEventListener('paste',e=>{
+    if(!e.clipboardData)return;
+    e.preventDefault();
+    insertCount(e.clipboardData.getData('text/plain').length);
+  });
+  code.addEventListener('drop',e=>e.preventDefault());
   code.addEventListener('input',e=>{if(!composing&&!e.isComposing)maskCode();});
   function grant(){
     if(granting||composing)return;
-    if(!code.validity.valid){code.reportValidity();code.focus();return;}
+    if(!code.textContent.length){
+      code.setAttribute('aria-invalid','true');
+      message.textContent='INPUT REQUIRED // ENTER ANY MADE-UP CODE';
+      code.focus();
+      return;
+    }
     granting=true;
-    code.value='';
+    clearCode();
+    code.setAttribute('contenteditable','false');
     submit.disabled=true;
     controls.hidden=true;
     session.textContent='AUTHORISED';
     result.hidden=false;
     terminal.classList.add('entry-authorised');
     markSession();
-    notifyAudio(); // Keep this synchronous with the visitor's gesture.
+    notifyAudio(); // Synchronous with the visitor's trusted gesture.
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.setTimeout(()=>reveal(true),reduced?120:1100);
   }

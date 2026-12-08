@@ -11,8 +11,9 @@
       <div id="entry-controls" class="entry-form">
         <div class="entry-field-label" id="entry-id-label">01 // USER IDENTIFICATION</div>
         <div class="entry-input-wrap" aria-labelledby="entry-id-label"><span aria-hidden="true">&gt;</span><span class="entry-preset-id">KDC-GUEST</span><span class="entry-fixed" aria-hidden="true">PRESET</span></div>
-        <label for="entry-code"><span>02 // ACCESS CODE</span></label>
-        <div class="entry-input-wrap"><span aria-hidden="true">&gt;</span><input id="entry-code" type="text" required maxlength="256" placeholder="Enter any fictional access code" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="entry-disclaimer" data-1p-ignore data-lpignore="true" data-bwignore="true"></div>
+        <div class="entry-field-label" id="entry-code-label">02 // ACCESS CODE</div>
+        <div class="entry-input-wrap"><span aria-hidden="true">&gt;</span><div id="entry-code" class="entry-console" role="textbox" tabindex="0" contenteditable="plaintext-only" inputmode="text" enterkeyhint="go" aria-labelledby="entry-code-label" aria-describedby="entry-disclaimer entry-code-message" aria-multiline="false" aria-required="true" aria-autocomplete="none" aria-invalid="false" autocapitalize="off" spellcheck="false" data-empty="true" data-placeholder="Enter any fictional access code" data-1p-ignore data-lpignore="true" data-bwignore="true"></div></div>
+        <p id="entry-code-message" class="entry-code-message" role="status" aria-live="polite"></p>
         <p class="entry-disclaimer" id="entry-disclaimer">Fictional terminal simulation. Enter any made-up code, not a real credential. Nothing is submitted or stored.</p>
         <button type="button" id="entry-submit" disabled><span>INITIALISE SESSION</span><span class="entry-enter-key">ENTER ↵</span></button>
       </div>

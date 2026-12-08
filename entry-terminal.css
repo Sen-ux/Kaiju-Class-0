@@ -92,6 +92,12 @@ body.entry-locked { overflow:hidden; padding:0; background:#141414; }
 /* The simulated identity is display text, not an autofill field. */
 .entry-field-label{color:var(--entry-muted);font-size:10px;font-weight:700;letter-spacing:.09em;margin-top:5px;}
 .entry-preset-id{flex:1;min-width:0;color:var(--entry-yellow);font:700 15px/1.4 var(--mono,monospace);padding:13px 0;}
-/* Extra visual masking while a supported browser handles text composition.
-   The JS input handler independently replaces typed content with bullets. */
-#entry-code:not(:placeholder-shown){-webkit-text-security:disc;}
+/* Editable console text, not an HTML input or password control.
+   Masking uses literal bullets, not browser password-related CSS. */
+.entry-console{flex:1;min-width:0;width:0;min-height:48px;padding:13px 0;box-sizing:border-box;color:var(--entry-white);font:15px/1.4 var(--mono,monospace);caret-color:var(--entry-yellow);white-space:pre;overflow-x:auto;overflow-y:hidden;outline:0;scrollbar-width:none;}
+.entry-console::-webkit-scrollbar{display:none;}
+.entry-console[data-empty="true"]::before{content:attr(data-placeholder);color:#a39f94;font-size:12px;pointer-events:none;}
+.entry-console[aria-invalid="true"]{color:var(--entry-yellow);}
+.entry-code-message{color:var(--entry-yellow);font:11px/1.4 var(--mono,monospace);margin:0;}
+.entry-code-message:empty{display:none;}
+

@@ -8,14 +8,14 @@
       <div class="entry-panel-id"><span><i aria-hidden="true"></i>KDC // CENTRAL ARCHIVE</span><span>TERM.00 / JP</span></div>
       <div class="entry-heading"><p class="entry-kicker">PUBLIC REFERENCE NETWORK</p><h1 id="entry-heading">TERMINAL<br><em>ACCESS.</em></h1><p class="entry-desc">Identify yourself to initialise an archive session.</p></div>
       <div class="entry-readout" aria-label="Fictional terminal information"><div><span>DESIGNATION</span><b>KDC-ARCHIVE / 2038</b></div><div><span>ACCESS LEVEL</span><b>PUBLIC REFERENCE</b></div><div><span>SESSION</span><b id="entry-session">AWAITING INPUT</b></div></div>
-      <form id="entry-form" class="entry-form" autocomplete="off">
-        <label for="entry-user"><span>01 // USER IDENTIFICATION</span></label>
-        <div class="entry-input-wrap"><span aria-hidden="true">&gt;</span><input id="entry-user" type="text" value="KDC-GUEST" readonly autocomplete="off" spellcheck="false" aria-label="Prefilled fictional username"><span class="entry-fixed" aria-hidden="true">PRESET</span></div>
-        <label for="entry-password"><span>02 // PASSWORD</span></label>
-        <div class="entry-input-wrap"><span aria-hidden="true">&gt;</span><input id="entry-password" type="password" required maxlength="256" placeholder="Enter any fictional password" autocomplete="new-password" aria-describedby="entry-disclaimer" autocapitalize="off" spellcheck="false"></div>
-        <p class="entry-disclaimer" id="entry-disclaimer">Fictional login simulation. Use any made-up password, not a real credential. Nothing is submitted or stored.</p>
-        <button type="submit" id="entry-submit" disabled><span>INITIALISE SESSION</span><span class="entry-enter-key">ENTER ↵</span></button>
-      </form>
+      <div id="entry-controls" class="entry-form">
+        <div class="entry-field-label" id="entry-id-label">01 // USER IDENTIFICATION</div>
+        <div class="entry-input-wrap" aria-labelledby="entry-id-label"><span aria-hidden="true">&gt;</span><span class="entry-preset-id">KDC-GUEST</span><span class="entry-fixed" aria-hidden="true">PRESET</span></div>
+        <label for="entry-code"><span>02 // ACCESS CODE</span></label>
+        <div class="entry-input-wrap"><span aria-hidden="true">&gt;</span><input id="entry-code" type="text" required maxlength="256" placeholder="Enter any fictional access code" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="entry-disclaimer" data-1p-ignore data-lpignore="true" data-bwignore="true"></div>
+        <p class="entry-disclaimer" id="entry-disclaimer">Fictional terminal simulation. Enter any made-up code, not a real credential. Nothing is submitted or stored.</p>
+        <button type="button" id="entry-submit" disabled><span>INITIALISE SESSION</span><span class="entry-enter-key">ENTER ↵</span></button>
+      </div>
       <div id="entry-result" class="entry-result" hidden role="status" aria-live="polite" aria-atomic="true"><div class="entry-result-code">SESSION // AUTHORISED</div><h2>ACCESS GRANTED<span>.</span></h2><p>Public-reference clearance confirmed.<br>Initialising KDC archive modules.</p><div class="entry-progress" aria-hidden="true"><span></span></div></div>
       <div class="entry-panel-foot"><span>GUEST ACCESS / READ ONLY</span><span>2038 // KDC</span></div>
       <noscript><p class="entry-disclaimer">JavaScript is required to open the interactive fictional archive.</p></noscript>

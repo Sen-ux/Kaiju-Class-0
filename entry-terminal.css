@@ -88,3 +88,10 @@ body.entry-locked { overflow:hidden; padding:0; background:#141414; }
 @media(max-width:480px){.entry-terminal{grid-template-rows:auto auto auto;}.entry-frame{padding:16px 12px;align-items:flex-start;}.entry-panel{padding:15px 14px;}.entry-heading{padding:17px 0;}.entry-mast{gap:9px;padding:14px 12px;}.entry-mast-mark{width:33px;height:37px;font-size:28px;}.entry-mast>span:nth-child(2)>small{font-size:7px;letter-spacing:0;white-space:normal;}.entry-mast-year{font-size:9px;}.entry-panel-id,.entry-panel-foot{font-size:8px;letter-spacing:.03em;}.entry-footer{flex-direction:column;gap:5px;padding:11px 12px;}.entry-readout>div{font-size:9px;}}
 @media(prefers-reduced-motion:reduce){.entry-progress span{animation:none;}}
 @media(forced-colors:active){.entry-input-wrap,#entry-submit,.entry-panel{border:1px solid ButtonText;}.entry-input-wrap:focus-within{outline:2px solid Highlight;}}
+
+/* The simulated identity is display text, not an autofill field. */
+.entry-field-label{color:var(--entry-muted);font-size:10px;font-weight:700;letter-spacing:.09em;margin-top:5px;}
+.entry-preset-id{flex:1;min-width:0;color:var(--entry-yellow);font:700 15px/1.4 var(--mono,monospace);padding:13px 0;}
+/* Extra visual masking while a supported browser handles text composition.
+   The JS input handler independently replaces typed content with bullets. */
+#entry-code:not(:placeholder-shown){-webkit-text-security:disc;}

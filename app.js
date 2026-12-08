@@ -9,8 +9,136 @@ const spec=rows=>'<dl class="spec">'+rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt>
 const btn=(kind,id)=>'<button class="open-record" data-kind="'+kind+'" data-id="'+esc(id)+'">OPEN FILE <span>↗</span></button>';
 const empty='<div class="empty">No matching records. Try a different search or filter.</div>';
 const terminalModules={home:['00','WORLD OVERVIEW'],world:['01','WORLD FILE'],personnel:['02','PERSONNEL REGISTRY'],armaments:['03','ARMAMENTS REGISTRY'],archive:['04','HISTORICAL KAIJU ARCHIVE']};
-function route(){const key=location.hash.slice(1)||'home';const target=Object.prototype.hasOwnProperty.call(terminalModules,key)?key:'home';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==target);document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const [code,label]=terminalModules[target];$('#terminal-context').textContent='MOD.'+code+' / '+label;document.title='Kaiju Class-0 | '+label.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());document.body.dataset.module=code;$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
-window.addEventListener('hashchange',route);$('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))});route();
+const moduleClearance={
+  armaments:{
+    origin:'KDC // CENTRAL COMMAND',
+    id:'MOD.03 / ARM',
+    kicker:'ARMAMENTS REGISTRY // CLEARANCE DESK',
+    channelLabel:'REGISTRY CHANNEL',
+    channel:'NUMBERED SERIES / PERSONAL ARMS',
+    scopeLabel:'SESSION STATUS',
+    scope:'REFERENCE CLEARANCE CONFIRMED',
+    message:'Retrieving armament specifications and operational restrictions.',
+    footer:'RECORD ACCESS ONLY / NO ACTIVATION CLEARANCE'
+  },
+  archive:{
+    origin:'KDC // RESEARCH & DEVELOPMENT',
+    id:'MOD.04 / R&D',
+    kicker:'BIOLOGICAL RESEARCH // SPECIMEN ARCHIVE',
+    channelLabel:'ARCHIVE NODE',
+    channel:'R&D / HISTORICAL SPECIMEN RECORDS',
+    scopeLabel:'RECORD SCOPE',
+    scope:'HISTORICAL / CLOSED INCIDENTS',
+    message:'Retrieving specimen dossiers and recorded fortitude assessments.',
+    footer:'HISTORICAL RECORDS / NO LIVE TELEMETRY'
+  }
+};
+const routeTiming={out:140,enter:240,gateIn:150,gateHold:1100,gateOut:240};
+let activeRoute=null,routeTimer=null,routeGeneration=0;
+const main=$('#main'),moduleGate=$('#module-access');
+function clearRouteEffects(){
+  if(routeTimer!==null){window.clearTimeout(routeTimer);routeTimer=null;}
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('module-page-out','module-page-in');
+    p.removeAttribute('inert');
+  });
+  moduleGate.hidden=true;
+  moduleGate.classList.remove('module-access-in','module-access-out');
+  document.body.classList.remove('module-accessing');
+  main.removeAttribute('aria-busy');
+}
+function later(ms,generation,callback){
+  routeTimer=window.setTimeout(()=>{
+    routeTimer=null;
+    if(generation===routeGeneration)callback();
+  },ms);
+}
+function showRoute(target){
+  activeRoute=target;
+  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==target);
+  document.querySelectorAll('#nav a').forEach(a=>{
+    if(a.hash==='#'+target)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  const [code,label]=terminalModules[target];
+  $('#terminal-context').textContent='MOD.'+code+' / '+label;
+  document.title='Kaiju Class-0 | '+label.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+  document.body.dataset.module=code;
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+}
+function closeNav(){ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');}
+function finishRoute(generation,focus){
+  if(generation!==routeGeneration)return;
+  clearRouteEffects();
+  if(focus){
+    main.setAttribute('tabindex','-1');
+    main.focus({preventScroll:true});
+  }
+}
+function prepareClearance(target){
+  const info=moduleClearance[target];
+  for(const [id,value] of [
+    ['origin',info.origin],['id',info.id],['kicker',info.kicker],
+    ['channel-label',info.channelLabel],['channel',info.channel],
+    ['scope-label',info.scopeLabel],['scope',info.scope],
+    ['message',info.message],['footer',info.footer]
+  ])$('#module-access-'+id).textContent=value;
+  moduleGate.hidden=false;
+  moduleGate.classList.add('module-access-in');
+}
+function route(initial=false){
+  const key=location.hash.slice(1)||'home';
+  if(key==='main'){
+    // Preserve the current module when using the accessible skip link.
+    if(activeRoute!==null)return;
+  }
+  const target=Object.prototype.hasOwnProperty.call(terminalModules,key)?key:'home';
+  const generation=++routeGeneration;
+  clearRouteEffects();
+  closeNav();
+  if(target===activeRoute)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Initial/deep-linked pages and entry-terminal loading must not run a
+  // second clearance sequence underneath the main login animation.
+  if(initial||activeRoute===null||reduce||document.body.classList.contains('entry-locked')){
+    showRoute(target);
+    if(!initial&&!document.body.classList.contains('entry-locked'))finishRoute(generation,true);
+    return;
+  }
+  const outgoing=document.getElementById(activeRoute);
+  main.setAttribute('aria-busy','true');
+  outgoing.setAttribute('inert','');
+  if(Object.prototype.hasOwnProperty.call(moduleClearance,target)){
+    // The gate fully covers the old page before swapping module content.
+    // It is cosmetic only and does not confer operational authorisation.
+    document.body.classList.add('module-accessing');
+    prepareClearance(target);
+    later(routeTiming.gateIn,generation,()=>{
+      showRoute(target);
+      outgoing.removeAttribute('inert');
+      document.getElementById(target).setAttribute('inert','');
+      later(routeTiming.gateHold,generation,()=>{
+        moduleGate.classList.remove('module-access-in');
+        moduleGate.classList.add('module-access-out');
+        later(routeTiming.gateOut,generation,()=>finishRoute(generation,true));
+      });
+    });
+  }else{
+    outgoing.classList.add('module-page-out');
+    later(routeTiming.out,generation,()=>{
+      outgoing.classList.remove('module-page-out');
+      outgoing.removeAttribute('inert');
+      showRoute(target);
+      const incoming=document.getElementById(target);
+      incoming.setAttribute('inert','');
+      incoming.classList.add('module-page-in');
+      later(routeTiming.enter,generation,()=>finishRoute(generation,true));
+    });
+  }
+}
+window.addEventListener('hashchange',()=>route(false));
+$('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))});
+route(true);
 const personnelGroups=[
 ['Vanguard','SQUAD 01','Vanguard'],
 ['Bastion','SQUAD 02','Bastion'],

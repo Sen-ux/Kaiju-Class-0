@@ -15,10 +15,10 @@
 #personnel .command-unit .record{grid-template-columns:250px minmax(0,1fr);border-top:4px solid #ffc400}
 @media(max-width:620px){#personnel .record,#personnel .command-unit .record{grid-template-columns:minmax(0,1fr)}#personnel .record>.art{grid-row:auto;max-width:260px;justify-self:center}#personnel .record>.record-body,#personnel .record>.open-record{grid-column:1}}
 
-/* Centre the abbreviated department codes inside the existing clipped badges. */
-#personnel .personnel-toggle:is([data-group="National Command"],[data-group="First Division"],[data-group="Central Command"],[data-group="Training"],[data-group="Research & Development"],[data-group="KES Crew 07"]) .group-code{display:flex;align-items:center;justify-content:center;min-width:0;padding:4px;white-space:nowrap;font:italic 700 16px/1.1 Arial,sans-serif;letter-spacing:.015em;text-align:center;-webkit-text-stroke:.3px currentColor}
-@media(max-width:760px){#personnel .personnel-toggle:is([data-group="National Command"],[data-group="First Division"],[data-group="Central Command"],[data-group="Training"],[data-group="Research & Development"],[data-group="KES Crew 07"]) .group-code{font-size:12px;-webkit-text-stroke:.2px currentColor}}
-@media(max-width:400px){#personnel .personnel-toggle:is([data-group="National Command"],[data-group="First Division"],[data-group="Central Command"],[data-group="Training"],[data-group="Research & Development"],[data-group="KES Crew 07"]) .group-code{font-size:11px}}
+/* Use identical centred typography for every personnel unit badge. */
+#personnel .personnel-toggle .group-code{display:flex;align-items:center;justify-content:center;min-width:0;padding:4px;white-space:nowrap;font:italic 700 16px/1.1 Arial,sans-serif;letter-spacing:.015em;text-align:center;-webkit-text-stroke:.3px currentColor}
+@media(max-width:760px){#personnel .personnel-toggle .group-code{font-size:12px;-webkit-text-stroke:.2px currentColor}}
+@media(max-width:400px){#personnel .personnel-toggle .group-code{font-size:11px}}
 
 /* Smooth accordions: clip only during the height animation. */
 #personnel .personnel-group-panel{display:flow-root;min-width:0}

@@ -43,7 +43,7 @@ The eight MP3s have been uploaded under assets/music/. Do not rename the tracks 
 
 ## Personnel directory order
 
-The personnel directory follows a command-first hierarchy: National Command (CMD), First Division (1DIV), command support and specialist departments (OPS, TRG and blue R&D), recruit squads 01–05 (Vanguard, Bastion, Reconnaissance, Wildcards and Irregulars), then independent civilian recovery (orange KES Crew 07). The unit index opens and jumps to matching groups. Horizontal personnel cards stack their image and content on small screens. Lettered badges use centred italic type with restrained extra stroke weight; numbered squad badges retain their original styling. Search and affiliation filtering preserve grouping and order.
+The personnel directory follows a command-first hierarchy: National Command (CMD), First Division (1DIV), command support and specialist departments (OPS, TRG and blue R&D), recruit squads 01–05 (Vanguard, Bastion, Reconnaissance, Wildcards and Irregulars), then independent civilian recovery (orange KES Crew 07). The unit index opens and jumps to matching groups. Horizontal personnel cards stack their image and content on small screens. All personnel unit badges, including numbered recruit squads, use the same centred italic type, responsive font sizes and restrained extra stroke weight. Badge shapes and departmental colours remain unchanged. Search and affiliation filtering preserve grouping and order.
 
 ## Personnel files
 

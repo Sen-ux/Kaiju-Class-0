@@ -162,7 +162,7 @@
     if(granting||composing)return;
     if(!code.textContent.length){
       code.setAttribute('aria-invalid','true');
-      message.textContent='INPUT REQUIRED // ENTER ANY MADE-UP CODE';
+      message.textContent='AUTHORISATION PENDING // ACCESS CODE REQUIRED';
       code.focus();
       return;
     }

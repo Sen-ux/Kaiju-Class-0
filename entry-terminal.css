@@ -79,11 +79,11 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
 .entry-footer {display:flex;justify-content:space-between;gap:10px;padding:14px clamp(16px,5vw,72px);border-top:1px solid #48463e;background:#171717;color:#a9a599;font:9px/1.5 var(--mono,monospace);letter-spacing:.07em;}
 .entry-result {padding:20px 13px 12px;border:1px solid #625d4d;border-top:3px solid var(--entry-yellow);background:#181818;text-align:center;}
 .entry-result-code {color:var(--entry-yellow);font-size:10px;letter-spacing:.1em;font-weight:700;}
-.entry-result h2 {font:900 italic clamp(34px,6vw,50px)/1.05 Impact,'Arial Black',Arial,sans-serif;margin:14px 0;color:var(--entry-white);letter-spacing:-.035em;}
+.entry-result h2 {font:900 italic clamp(34px,6vw,50px)/1.05 Impact,'Arial Black',Arial,sans-serif;margin:14px 0;color:var(--entry-white);letter-spacing:.015em;}
 .entry-result h2 span {color:var(--entry-yellow);}
 .entry-result p {color:#d1cdc2;font:13px/1.55 Arial,sans-serif;margin:0 0 17px;}
 .entry-progress {height:7px;background:#3a382e;overflow:hidden;}
-.entry-progress span {display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--entry-yellow) 0 12px,#aa8200 12px 14px);transform-origin:left center;animation:entry-progress 1s linear both;}
+.entry-progress span {display:block;height:100%;width:100%;background:var(--entry-yellow);transform-origin:left center;animation:entry-progress 1s linear both;}
 @keyframes entry-progress {from{transform:scaleX(0);}to{transform:scaleX(1);}}
 @media(max-height:800px){.entry-terminal{grid-template-rows:auto auto auto;}.entry-frame{padding:18px;align-items:flex-start;}.entry-heading{padding:15px 0;}.entry-heading h1{font-size:clamp(46px,7vw,65px);}.entry-mast{padding-top:13px;padding-bottom:13px;}}
 @media(max-width:480px){.entry-terminal{grid-template-rows:auto auto auto;}.entry-frame{padding:16px 12px;align-items:flex-start;}.entry-panel{padding:15px 14px;}.entry-heading{padding:17px 0;}.entry-mast{gap:9px;padding:14px 12px;}.entry-mast-mark{width:33px;height:37px;font-size:28px;}.entry-mast>span:nth-child(2)>small{font-size:7px;letter-spacing:0;white-space:normal;}.entry-mast-year{font-size:9px;}.entry-panel-id,.entry-panel-foot{font-size:8px;letter-spacing:.03em;}.entry-footer{flex-direction:column;gap:5px;padding:11px 12px;}.entry-readout>div{font-size:9px;}}

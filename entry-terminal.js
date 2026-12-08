@@ -20,13 +20,37 @@
     shell.hidden=false;
     shell.removeAttribute('inert');
     terminal.hidden=true;
-    document.body.classList.remove('entry-locked');
+    terminal.classList.remove('entry-handover');
+    document.body.classList.remove('entry-locked','entry-unlocking');
     if(focus){
       const main=document.getElementById('main');
       main.setAttribute('tabindex','-1');
       main.focus({preventScroll:true});
       window.scrollTo(0,0);
     }
+  }
+  // Render the archive behind the terminal, then retract the terminal
+  // in a two-axis shutter motion. The archive stays inert until completion.
+  function beginHandover(){
+    if(terminal.hidden||terminal.classList.contains('entry-handover'))return;
+    shell.hidden=false;
+    document.body.classList.add('entry-unlocking');
+    let finished=false,fallback;
+    function finish(){
+      if(finished)return;
+      finished=true;
+      terminal.removeEventListener('animationend',onEnd);
+      terminal.removeEventListener('animationcancel',onCancel);
+      window.clearTimeout(fallback);
+      reveal(true);
+    }
+    function onEnd(e){if(e.target===terminal&&e.animationName==='kdc-terminal-shutter')finish();}
+    function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-shutter')finish();}
+    terminal.addEventListener('animationend',onEnd);
+    terminal.addEventListener('animationcancel',onCancel);
+    terminal.classList.add('entry-handover');
+    // Ensure the archive still opens if CSS animation is unavailable.
+    fallback=window.setTimeout(finish,1100);
   }
   // This fictional console has no native input, password field, or form.
   // Only the count of characters matters; actual characters are discarded.
@@ -117,7 +141,24 @@
     markSession();
     notifyAudio(); // Synchronous with the visitor's trusted gesture.
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(()=>reveal(true),reduced?120:1100);
+    if(reduced){
+      window.setTimeout(()=>reveal(true),120);
+    }else{
+      const progress=result.querySelector('.entry-progress span');
+      let started=false,fallback;
+      function continueAfterProgress(){
+        if(started)return;
+        started=true;
+        if(progress)progress.removeEventListener('animationend',onProgress);
+        window.clearTimeout(fallback);
+        beginHandover();
+      }
+      function onProgress(e){
+        if(e.target===progress&&e.animationName==='entry-progress')continueAfterProgress();
+      }
+      if(progress)progress.addEventListener('animationend',onProgress);
+      fallback=window.setTimeout(continueAfterProgress,1100);
+    }
   }
   code.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229){e.preventDefault();grant();}

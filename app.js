@@ -36,6 +36,19 @@ const moduleClearance={
 const routeTiming={out:140,enter:240,gateIn:150,gateHold:1100,gateOut:240};
 let activeRoute=null,routeTimer=null,routeGeneration=0;
 const main=$('#main'),moduleGate=$('#module-access');
+// Remember each completed clearance independently for this tab session.
+const moduleClearanceKey='kdc.module-clearance.v1';
+const completedClearances=new Set();
+try{
+  const saved=JSON.parse(sessionStorage.getItem(moduleClearanceKey)||'[]');
+  if(Array.isArray(saved))for(const target of saved){
+    if(Object.prototype.hasOwnProperty.call(moduleClearance,target))completedClearances.add(target);
+  }
+}catch{}
+function rememberClearance(target){
+  completedClearances.add(target);
+  try{sessionStorage.setItem(moduleClearanceKey,JSON.stringify([...completedClearances]));}catch{}
+}
 function clearRouteEffects(){
   if(routeTimer!==null){window.clearTimeout(routeTimer);routeTimer=null;}
   document.querySelectorAll('.page').forEach(p=>{
@@ -44,6 +57,7 @@ function clearRouteEffects(){
   });
   moduleGate.hidden=true;
   moduleGate.classList.remove('module-access-in','module-access-out');
+  moduleGate.removeAttribute('data-department');
   document.body.classList.remove('module-accessing');
   main.removeAttribute('aria-busy');
 }
@@ -77,6 +91,7 @@ function finishRoute(generation,focus){
 }
 function prepareClearance(target){
   const info=moduleClearance[target];
+  moduleGate.setAttribute('data-department',target==='archive'?'rd':'command');
   for(const [id,value] of [
     ['origin',info.origin],['id',info.id],['kicker',info.kicker],
     ['channel-label',info.channelLabel],['channel',info.channel],
@@ -108,7 +123,7 @@ function route(initial=false){
   const outgoing=document.getElementById(activeRoute);
   main.setAttribute('aria-busy','true');
   outgoing.setAttribute('inert','');
-  if(Object.prototype.hasOwnProperty.call(moduleClearance,target)){
+  if(Object.prototype.hasOwnProperty.call(moduleClearance,target)&&!completedClearances.has(target)){
     // The gate fully covers the old page before swapping module content.
     // It is cosmetic only and does not confer operational authorisation.
     document.body.classList.add('module-accessing');
@@ -118,6 +133,8 @@ function route(initial=false){
       outgoing.removeAttribute('inert');
       document.getElementById(target).setAttribute('inert','');
       later(routeTiming.gateHold,generation,()=>{
+        // A fully displayed clearance does not replay, even if the exit is interrupted.
+        rememberClearance(target);
         moduleGate.classList.remove('module-access-in');
         moduleGate.classList.add('module-access-out');
         later(routeTiming.gateOut,generation,()=>finishRoute(generation,true));
@@ -185,7 +202,7 @@ $('#person-list').innerHTML=orderedPersonnelGroups().map(([group,label,title],i)
 const members=list.filter(r=>r.group===group).sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
 if(!members.length)return '';
 const open=isGroupExpanded(group),id='person-group-content-'+i,code=label.startsWith('SQUAD')?label.slice(-2):'D'+String(i-4).padStart(2,'0');
-return '<section class="personnel-group'+(open?' is-expanded':'')+'" aria-labelledby="person-group-heading-'+i+'"><h2 class="personnel-group-title" id="person-group-heading-'+i+'"><button class="personnel-toggle" type="button" data-group="'+esc(group)+'" aria-expanded="'+open+'" aria-controls="'+id+'"><span class="group-code" aria-hidden="true">'+esc(code)+'</span><span class="group-label"><span class="eyebrow">'+esc(label)+'</span><span class="group-name">'+esc(title)+'</span></span><span class="group-count"><span>'+String(members.length).padStart(2,'0')+'</span><small>'+(members.length===1?'FILE':'FILES')+'</small></span><span class="group-toggle-indicator"><span class="group-toggle-state">'+(open?'COLLAPSE':'EXPAND')+'</span><span class="group-toggle-symbol" aria-hidden="true">'+(open?'−':'+')+'</span></span></button></h2><div class="personnel-group-content" id="'+id+'"'+(open?'':' hidden')+'><div class="cards">'+members.map(personCard).join('')+'</div></div></section>';
+return '<section class="personnel-group'+(group==='Research & Development'?' rd-personnel-group':'')+(open?' is-expanded':'')+'" aria-labelledby="person-group-heading-'+i+'"><h2 class="personnel-group-title" id="person-group-heading-'+i+'"><button class="personnel-toggle" type="button" data-group="'+esc(group)+'" aria-expanded="'+open+'" aria-controls="'+id+'"><span class="group-code" aria-hidden="true">'+esc(code)+'</span><span class="group-label"><span class="eyebrow">'+esc(label)+'</span><span class="group-name">'+esc(title)+'</span></span><span class="group-count"><span>'+String(members.length).padStart(2,'0')+'</span><small>'+(members.length===1?'FILE':'FILES')+'</small></span><span class="group-toggle-indicator"><span class="group-toggle-state">'+(open?'COLLAPSE':'EXPAND')+'</span><span class="group-toggle-symbol" aria-hidden="true">'+(open?'−':'+')+'</span></span></button></h2><div class="personnel-group-content" id="'+id+'"'+(open?'':' hidden')+'><div class="cards">'+members.map(personCard).join('')+'</div></div></section>';
 }).join('')||empty;
 updateGroupControls();
 }
@@ -199,7 +216,7 @@ function detail(kind,id){const r=(kind==='person'?data.characters:kind==='arm'?d
 if(kind==='person'){body+=personnelDossier(r);}
 else if(kind==='arm'){body+=spec([['Source specimen',r.source],['Source fortitude',r.fortitude.toFixed(1)],['Type',r.type],['Status',r.status],['Operator',r.operator],['Restrictions',r.restriction]])+'<h3>Biological ability</h3><p>'+esc(r.ability)+'</p><h3>Resonance backlash</h3><p>'+esc(r.strain)+'</p>';}
 else{const [cf,ci,rf,ri]=r.casualties;const sum=(a,b)=>a==null||b==null?'Unknown':a+b;body+=spec([['Recorded year',r.year],['Fortitude',r.fortitude==null?'Unknown':r.fortitude.toFixed(1)],['Classification',cls(r.fortitude)],['Reading basis',r.fortitude==null?'Unmeasured':r.basis],['Morphology',r.morphology],['Location',r.location],['Status',r.year===1908?'Recovered deceased':'Neutralised / local incident closed'],['Core recovery',r.core],['Numbered Series',r.series??'None']])+'<h3>Incident & elimination</h3><p>'+esc(r.summary)+'</p><h3>Recorded casualties</h3>'+spec([['Civilian fatalities',cf??'Unknown'],['Civilian nonfatal injuries',ci??'Unknown'],['Responder fatalities',rf??'Unknown'],['Responder nonfatal injuries',ri??'Unknown'],['Total fatalities',sum(cf,rf)],['Total nonfatal injuries',sum(ci,ri)]])+'<p class="notice">Fictional historical data. Earlier records may be incomplete; unknown values are not zero. This specimen is not an active story encounter.</p>';}
-$('#detail-content').innerHTML=body+'</div>';$('#record-context').textContent='KDC / '+({person:'PERSONNEL FILE',arm:'ARMAMENT FILE',archive:'HISTORICAL SPECIMEN'}[kind]||'RECORD VIEW')+' // '+r.id;$('#detail').classList.toggle('personnel-detail',kind==='person');$('#detail').scrollTop=0;lastFocus=document.activeElement;$('#detail').setAttribute('aria-labelledby','record-title');$('#detail').showModal();}
+$('#detail-content').innerHTML=body+'</div>';$('#record-context').textContent=(kind==='archive'||(kind==='person'&&r.group==='Research & Development')?'KDC / R&D / ':'KDC / ')+({person:'PERSONNEL FILE',arm:'ARMAMENT FILE',archive:'HISTORICAL SPECIMEN'}[kind]||'RECORD VIEW')+' // '+r.id;$('#detail').classList.toggle('personnel-detail',kind==='person');$('#detail').classList.toggle('rd-detail',kind==='archive'||(kind==='person'&&r.group==='Research & Development'));$('#detail').scrollTop=0;lastFocus=document.activeElement;$('#detail').setAttribute('aria-labelledby','record-title');$('#detail').showModal();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kind][data-id]');if(b)detail(b.dataset.kind,b.dataset.id);});$('#close-detail').addEventListener('click',()=>$('#detail').close());$('#detail').addEventListener('click',e=>{if(e.target===$('#detail')){const r=$('#detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#detail').close()}});$('#detail').addEventListener('close',()=>lastFocus?.focus());
 async function init(){try{[data,archive]=await Promise.all(['data/world.json','data/archive.json'].map(async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()}));const groups=orderedPersonnelGroups();$('#person-group').insertAdjacentHTML('beforeend','<option value="Recruits">All recruit squads</option>'+groups.map(([g,label,title])=>'<option value="'+esc(g)+'">'+esc(label.startsWith('SQUAD')?label+' — '+title:title)+'</option>').join(''));$('#divisions').innerHTML=data.divisions.map(([n,base,region,role])=>'<article class="record"><div class="record-body"><span class="mono">DIVISION '+n+'</span><h3>'+esc(base)+' Base</h3><p>'+esc(region)+'</p><strong>'+esc(role)+'</strong></div></article>').join('');$('#timeline').innerHTML=data.timeline.map(([year,title,desc])=>'<article><strong>'+esc(year)+'</strong><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div></article>').join('');persons();archives();arms();['person-search','person-group'].forEach(id=>$('#'+id).addEventListener(id.includes('search')?'input':'change',persons));['archive-search','archive-era','archive-class','archive-series','archive-sort'].forEach(id=>$('#'+id).addEventListener(id.includes('search')?'input':'change',archives));}catch(e){console.error(e);$('#load-error').hidden=false;}}
 init();

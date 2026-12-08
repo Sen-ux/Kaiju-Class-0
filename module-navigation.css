@@ -135,3 +135,92 @@ body.module-accessing {overflow:hidden;}
 @media(prefers-reduced-motion:reduce){
   .page.module-page-out,.page.module-page-in,.module-access.module-access-in,.module-access.module-access-out,.module-access-progress span {animation:none!important;}
 }
+
+/* Research & Development / departmental interface.
+   Blue identifies scientific records; yellow remains the KDC-wide
+   authorisation and caution colour. Other modules retain their palette. */
+:root {
+  --rd-navy:#142535;
+  --rd-panel:#1c3043;
+  --rd-line:#426781;
+  --rd-blue:#70b5e4;
+  --rd-blue-dark:#235e8e;
+  --rd-pale:#e8f0f5;
+  --rd-yellow:#ffc400;
+}
+.module-access[data-department="rd"] {
+  background:radial-gradient(ellipse at 50% 45%,#233e53 0%,transparent 68%),
+    linear-gradient(#8fcaff0b 1px,transparent 1px),
+    linear-gradient(90deg,#8fcaff0b 1px,transparent 1px),#101c29;
+  background-size:auto,32px 32px,32px 32px,auto;
+}
+.module-access[data-department="rd"] .module-access-panel {background:var(--rd-panel);border-color:var(--rd-line);border-left-color:var(--rd-blue);}
+.module-access[data-department="rd"] .module-access-stripe {background:repeating-linear-gradient(-45deg,var(--rd-yellow) 0 12px,#182e42 12px 24px);}
+.module-access[data-department="rd"] .module-access-origin {color:#a2d5f8;}
+.module-access[data-department="rd"] .module-access-origin i {background:var(--rd-blue);}
+.module-access[data-department="rd"] .module-access-head,
+.module-access[data-department="rd"] .module-access-foot,
+.module-access[data-department="rd"] .module-access-kicker {color:#b0c8da;}
+.module-access[data-department="rd"] .module-access-readout {background:#132534;border-color:var(--rd-line);}
+.module-access[data-department="rd"] .module-access-readout>div {border-color:#30495d;}
+.module-access[data-department="rd"] .module-access-readout span {color:#abc6da;}
+.module-access[data-department="rd"] .module-access-readout b {color:#edf5fa;}
+.module-access[data-department="rd"] .module-access-message {color:#d5e4ee;}
+.module-access[data-department="rd"] .module-access-progress {background:#30495d;}
+.module-access[data-department="rd"] .module-access-progress span {background:var(--rd-blue);border-right:5px solid var(--rd-yellow);}
+.module-access[data-department="rd"] .module-access-foot {border-color:var(--rd-line);}
+/* Scoped archive chrome and registry panels. */
+body[data-module="04"]:not(.entry-locked) {
+  background-color:#eef2f3;
+  background-image:linear-gradient(#235e8e0a 1px,transparent 1px),linear-gradient(90deg,#235e8e0a 1px,transparent 1px);
+}
+body[data-module="04"] .terminal-status {background:var(--rd-navy);border-bottom-color:var(--rd-line);}
+body[data-module="04"] .terminal-network i {background:var(--rd-blue);}
+body[data-module="04"] .terminal-module {color:#a2d5f8;}
+.top nav a[href="#archive"][aria-current="page"] {background:var(--rd-blue);border-color:var(--rd-blue);color:#102637;}
+.top nav a[href="#archive"][aria-current="page"]::before {color:#214b6b;}
+#archive .page-heading {background:#f7fafb;border-color:#a5bdcd;border-left-color:var(--rd-blue-dark);}
+#archive .page-heading .eyebrow {color:var(--rd-blue-dark);border-bottom-color:var(--rd-blue);}
+#archive .page-heading::after {background:repeating-linear-gradient(-50deg,var(--rd-yellow) 0 9px,var(--rd-navy) 9px 18px);}
+#archive .page-heading h1 span {color:var(--rd-blue-dark);}
+#archive .controls {background:var(--rd-navy);border-color:var(--rd-line);border-top-color:var(--rd-blue);}
+#archive .controls label {color:#d9e6ef;}
+#archive .controls input,#archive .controls select,#archive .controls select option {background:var(--rd-panel);border-color:var(--rd-line);color:#f3f6f9;}
+#archive .controls input::placeholder {color:#b0c8da;}
+#archive .controls input:focus,#archive .controls select:focus {border-color:var(--rd-blue);outline-color:var(--rd-blue);}
+#archive .result-count {color:var(--rd-blue-dark);}
+#archive .fortitude-scale {border-top-color:var(--rd-blue-dark);background:#f7fafb;}
+#archive .fortitude-scale div:nth-child(-n+4)::before {background:var(--rd-blue);}
+#archive .fortitude-scale div:nth-child(6) {background:var(--rd-navy);}
+#archive .record,.rd-personnel-group .record {background:#f8fafb;border-color:#aebfcb;border-bottom-color:var(--rd-blue-dark);}
+#archive .record:hover,.rd-personnel-group .record:hover {border-color:var(--rd-blue-dark);}
+#archive .record-body .mono,.rd-personnel-group .record-body .mono {color:var(--rd-blue-dark);}
+#archive .record .art,.rd-personnel-group .record .art,.rd-detail .art {background-color:var(--rd-navy);border-bottom-color:var(--rd-blue);}
+#archive .art .placeholder strong,.rd-personnel-group .art .placeholder strong,.rd-detail .art .placeholder strong {color:#70b5e4c9;}
+#archive .art .placeholder,.rd-personnel-group .art .placeholder,.rd-detail .art .placeholder {color:#b0c8da;}
+#archive .art .art-id,.rd-personnel-group .art .art-id,.rd-detail .art .art-id {background:var(--rd-blue);color:#102637;border-left:3px solid var(--rd-yellow);}
+#archive .record .open-record,.rd-personnel-group .record .open-record {background:var(--rd-pale);color:#173d5b;border-top-color:#aebfcb;}
+#archive .record .open-record:hover,.rd-personnel-group .record .open-record:hover {background:var(--rd-blue);color:#102637;}
+#archive .record .pill {background:var(--rd-pale);border-left-color:var(--rd-blue-dark);}
+#archive .record .measure strong {color:var(--rd-blue-dark);}
+/* R&D personnel group and scientific dossiers share the same department accent. */
+.rd-personnel-group .personnel-toggle {background:var(--rd-navy);border-left-color:var(--rd-blue);}
+.rd-personnel-group .personnel-toggle:hover {background:var(--rd-panel);}
+.rd-personnel-group .group-code {background:var(--rd-blue);color:#102637;}
+.rd-personnel-group .group-label .eyebrow {color:#b0c8da;}
+.rd-personnel-group .personnel-group-content {border-top-color:var(--rd-blue);background:var(--rd-pale);}
+.rd-personnel-group .affiliation-tag,.rd-detail .affiliation-tag {background:var(--rd-pale);border-left-color:var(--rd-blue-dark);color:#173d5b;}
+#detail.rd-detail {border-bottom-color:var(--rd-blue-dark);}
+#detail.rd-detail .detail-top {background:var(--rd-navy);border-bottom-color:var(--rd-blue);}
+#detail.rd-detail .detail-top .eyebrow {color:#b4ddf9;}
+#detail.rd-detail .detail-body {background:#f8fafb;}
+.rd-detail .dossier-meta {border-bottom-color:var(--rd-blue-dark);}
+.rd-detail .dossier-meta .eyebrow {background:var(--rd-blue);color:#102637;}
+.rd-detail .dossier-section h3>span {background:var(--rd-blue);color:#102637;}
+.rd-detail .dossier-rcp {background:var(--rd-navy);border-left-color:var(--rd-blue);}
+.rd-detail .detail-body .spec {border-top-color:#a5bdcd;}
+.rd-detail .detail-body .spec>div:nth-child(even) {background:var(--rd-pale);}
+@media(forced-colors:active) {
+  .module-access[data-department="rd"] .module-access-panel,
+  #archive .page-heading,.rd-personnel-group .personnel-toggle {border-color:ButtonText;}
+}

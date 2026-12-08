@@ -30,7 +30,7 @@
     }
   }
   // Render the archive behind the terminal, then retract the terminal
-  // in a two-axis shutter motion. The archive stays inert until completion.
+  // with a CRT power-off effect. The archive stays inert until completion.
   function beginHandover(){
     if(terminal.hidden||terminal.classList.contains('entry-handover'))return;
     shell.hidden=false;
@@ -44,8 +44,8 @@
       window.clearTimeout(fallback);
       reveal(true);
     }
-    function onEnd(e){if(e.target===terminal&&e.animationName==='kdc-terminal-shutter')finish();}
-    function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-shutter')finish();}
+    function onEnd(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}
+    function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}
     terminal.addEventListener('animationend',onEnd);
     terminal.addEventListener('animationcancel',onCancel);
     terminal.classList.add('entry-handover');

@@ -103,56 +103,40 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
 .entry-code-message:empty{display:none;}
 
 
-/* KDC terminal handover: retract the full viewport into a data strip.
-   The real archive is already rendered behind this overlay. */
+/* CRT power-off: compress the actual terminal image (not a clipped
+   shutter), leaving one continuous phosphor line and a fading point. */
 .entry-terminal.entry-handover {
   overflow:hidden;
   pointer-events:none;
-  animation:kdc-terminal-shutter 780ms cubic-bezier(.6,.08,.22,1) both;
-}
-.entry-terminal.entry-handover > .entry-mast,
-.entry-terminal.entry-handover > .entry-frame,
-.entry-terminal.entry-handover > .entry-footer {
-  animation:kdc-terminal-content-out 330ms ease-in both;
+  transform-origin:50% 50%;
+  animation:kdc-terminal-crt-off 680ms linear both;
+  will-change:transform,opacity;
 }
 .entry-terminal.entry-handover::after {
   content:'';
-  position:fixed;
-  left:0;right:0;top:50%;height:5px;
-  transform:translateY(-50%);
-  background:repeating-linear-gradient(90deg,#ffc400 0 24px,#b58a00 24px 26px,#ffc400 26px 40px);
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:#ffe8a0;
   opacity:0;
   pointer-events:none;
-  animation:kdc-terminal-data-strip 780ms linear both;
+  animation:kdc-terminal-phosphor 680ms linear both;
 }
-@keyframes kdc-terminal-content-out {
-  0%,12% {opacity:1;}
-  100% {opacity:0;}
+@keyframes kdc-terminal-crt-off {
+  0%,8% {transform:scale(1,1);opacity:1;animation-timing-function:cubic-bezier(.5,.02,.8,.2);}
+  32% {transform:scale(1,.055);opacity:1;animation-timing-function:ease-out;}
+  43% {transform:scale(1,.0045);opacity:1;}
+  57% {transform:scale(1,.0045);opacity:1;animation-timing-function:cubic-bezier(.35,.01,.65,1);}
+  81% {transform:scale(.0045,.0045);opacity:1;}
+  88% {transform:scale(.0045,.0045);opacity:.85;}
+  100% {transform:scale(0,0);opacity:0;}
 }
-@keyframes kdc-terminal-shutter {
-  0%,10% {clip-path:inset(0);opacity:1;}
-  68% {clip-path:inset(calc(50% - 3px) 0);opacity:1;}
-  78% {clip-path:inset(calc(50% - 3px) 0);opacity:1;}
-  100% {clip-path:inset(calc(50% - 3px) 50%);opacity:0;}
-}
-@keyframes kdc-terminal-data-strip {
-  0%,33% {opacity:0;}
-  60%,85% {opacity:1;}
-  100% {opacity:0;}
-}
-@supports not (clip-path:inset(0)) {
-  .entry-terminal.entry-handover {animation-name:kdc-terminal-shutter;}
-  @keyframes kdc-terminal-shutter {
-    0%,10% {opacity:1;}
-    100% {opacity:0;}
-  }
+@keyframes kdc-terminal-phosphor {
+  0%,24% {opacity:0;}
+  32% {opacity:.18;}
+  43%,100% {opacity:1;}
 }
 @media(prefers-reduced-motion:reduce) {
   .entry-terminal.entry-handover,
-  .entry-terminal.entry-handover > .entry-mast,
-  .entry-terminal.entry-handover > .entry-frame,
-  .entry-terminal.entry-handover > .entry-footer,
-  .entry-terminal.entry-handover::after {
-    animation-duration:1ms!important;
-  }
+  .entry-terminal.entry-handover::after {animation-duration:1ms!important;}
 }

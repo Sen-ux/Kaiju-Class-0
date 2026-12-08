@@ -2,6 +2,7 @@
 (() => {
   const terminal=document.getElementById('entry-terminal');
   const shell=document.getElementById('site-shell');
+  const blackout=document.getElementById('entry-blackout');
   const controls=document.getElementById('entry-controls');
   const code=document.getElementById('entry-code');
   const message=document.getElementById('entry-code-message');
@@ -21,6 +22,8 @@
     shell.removeAttribute('inert');
     terminal.hidden=true;
     terminal.classList.remove('entry-handover');
+    blackout.hidden=true;
+    blackout.classList.remove('entry-blackout-fading');
     document.body.classList.remove('entry-locked','entry-unlocking');
     if(focus){
       const main=document.getElementById('main');
@@ -29,10 +32,34 @@
       window.scrollTo(0,0);
     }
   }
-  // Render the archive behind the terminal, then retract the terminal
-  // with a CRT power-off effect. The archive stays inert until completion.
+  // Only after the CRT has gone dark, briefly hold the dark screen
+  // and gently reveal the archive. Keep it inert throughout the fade.
+  function fadeInArchive(){
+    terminal.hidden=true;
+    terminal.classList.remove('entry-handover');
+    let finished=false,fallback;
+    function finish(){
+      if(finished)return;
+      finished=true;
+      blackout.removeEventListener('animationend',onEnd);
+      blackout.removeEventListener('animationcancel',onEnd);
+      window.clearTimeout(fallback);
+      reveal(true);
+    }
+    function onEnd(e){
+      if(e.target===blackout&&e.animationName==='kdc-archive-fade-in')finish();
+    }
+    blackout.addEventListener('animationend',onEnd);
+    blackout.addEventListener('animationcancel',onEnd);
+    blackout.classList.add('entry-blackout-fading');
+    // Safety fallback for unavailable or interrupted CSS animation.
+    fallback=window.setTimeout(finish,1050);
+  }
+  // Render the archive behind an opaque dark layer, so the CRT's
+  // luminous line remains isolated and visible until it vanishes.
   function beginHandover(){
     if(terminal.hidden||terminal.classList.contains('entry-handover'))return;
+    blackout.hidden=false;
     shell.hidden=false;
     document.body.classList.add('entry-unlocking');
     let finished=false,fallback;
@@ -42,7 +69,7 @@
       terminal.removeEventListener('animationend',onEnd);
       terminal.removeEventListener('animationcancel',onCancel);
       window.clearTimeout(fallback);
-      reveal(true);
+      fadeInArchive();
     }
     function onEnd(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}
     function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}

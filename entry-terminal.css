@@ -140,3 +140,28 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
   .entry-terminal.entry-handover,
   .entry-terminal.entry-handover::after {animation-duration:1ms!important;}
 }
+
+/* The CRT powers down against a dark screen, never a visible archive.
+   After a small pause, the veil fades rather than flashing to ivory. */
+.entry-blackout {
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:#141414;
+  opacity:1;
+  pointer-events:auto;
+}
+.entry-blackout[hidden] {display:none!important;}
+.entry-blackout.entry-blackout-fading {
+  animation:kdc-archive-fade-in 650ms ease-in-out 180ms both;
+}
+@keyframes kdc-archive-fade-in {
+  from {opacity:1;}
+  to {opacity:0;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .entry-blackout.entry-blackout-fading {
+    animation-duration:1ms!important;
+    animation-delay:0ms!important;
+  }
+}

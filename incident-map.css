@@ -38,3 +38,5 @@ body.nk-map-open{overflow:hidden}#nkir .nk-fullscreen{position:fixed;inset:12px;
 
 /* Historical interval controls are native sliders with a solid yellow track accent. */
 .nk-year-slider{margin-top:14px;padding:11px 12px;background:#151f26;border:1px solid #46565f}.nk-year-slider-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#c9d4d9}.nk-year-slider-head strong{font:700 15px var(--mono,monospace);color:#ffe080}.nk-year-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:8px}.nk-year-sliders label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:#b9c8cf}#nkir .nk-year-sliders input[type=range]{width:100%;accent-color:#ffc400;border:0;padding:3px 0;background:transparent;cursor:pointer}.nk-year-ticks{display:flex;justify-content:space-between;font:10px var(--mono,monospace);color:#a3b3bc;margin-top:5px}
+
+.nk-pop{position:absolute;top:26px;right:8px;width:min(260px,80%);display:grid;gap:5px;padding:10px;background:#152027;color:#f3f0e9;border:1px solid #ffc400;font-size:13px}.nk-pop[hidden]{display:none}.nk-pop [data-close]{justify-self:end}

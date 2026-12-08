@@ -9,6 +9,8 @@
  const colours={Minor:'#9db1bb',Standard:'#ffc400',Greater:'#eea45f',Disaster:'#eb7839',Catastrophe:'#e36368',Calamity:'#c3a6f5',Unknown:'#a9a9a9'};
  const palette=[[0,[30,60,118]],[.18,[55,119,189]],[.37,[58,176,151]],[.60,[242,213,75]],[.80,[243,130,43]],[1,[234,60,49]]];
  let records=[],bases=[],geo=null,paths='',shown=[],mode='density',view=null,fit=null,heatURL='',heatExtent=null,clusters=new Map(),loaded=false,loading=false,selected=null,raf=0,drag=null,skipClick=false,dimensions={w:760,h:600};
+ let spider=null,rev=0,drawn='',lastScale=0;
+ const pop=document.createElement('div');pop.className='nk-pop';pop.hidden=true;wrap.append(pop);
  const load=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json();};
  function mapSize(){
   const w=Math.max(280,Math.round(wrap.clientWidth||760)),height=wrap.classList.contains('nk-expanded')?Math.max(380,Math.min(830,window.innerHeight-170)):Math.max(460,Math.min(650,Math.round(w*.83)));
@@ -16,12 +18,13 @@
   if(!fit){const bounds=geoBounds();fit={cx:(bounds[0]+bounds[2])/2,cy:(bounds[1]+bounds[3])/2,scale:Math.min((w-44)/(bounds[2]-bounds[0]),(height-44)/(bounds[3]-bounds[1]))};}
  }
  function geoBounds(){
+  if(geoBounds.c)return geoBounds.c;
   let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
   for(const f of geo?.features||[])for(const polygon of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)for(const ring of polygon)for(const point of ring){
    const [x,y]=xy(point);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
   }
   for(const r of records){if(r.coordinates){const [x,y]=xy(r.coordinates);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}}
-  return Number.isFinite(minX)?[minX-16,minY-16,maxX+16,maxY+16]:[0,0,1000,1000];
+  return geoBounds.c=Number.isFinite(minX)?[minX-16,minY-16,maxX+16,maxY+16]:[0,0,1000,1000];
  }
  function screen(p){return [(p[0]-view.cx)*view.scale+dimensions.w/2,(p[1]-view.cy)*view.scale+dimensions.h/2];}
  function visible(p,margin=15){return p[0]>-margin&&p[1]>-margin&&p[0]<dimensions.w+margin&&p[1]<dimensions.h+margin;}
@@ -52,54 +55,65 @@
  const overlap=(a,b)=>a.x<b.x+b.w+5&&a.x+a.w+5>b.x&&a.y<b.y+b.h+5&&a.y+a.h+5>b.y;
  function draw(){
   if(!loaded||!view||!wrap.clientWidth)return;
-  const {w,h:height}=dimensions,scale=view.scale,dx=w/2-view.cx*scale,dy=height/2-view.cy*scale;
-  let out='<defs><pattern id="nk-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#64808a" stroke-opacity=".16" stroke-width=".6"/></pattern></defs><rect width="'+w+'" height="'+height+'" fill="#101b24"/><rect width="'+w+'" height="'+height+'" fill="url(#nk-grid)"/>';
-  out+='<g transform="translate('+dx+' '+dy+') scale('+scale+')">'+paths;
-  if($('nk-coverage').checked)for(const b of bases){const p=xy(b.coordinates),radius=b.division_id==='01'?112:b.division_id==='06'?94:66;out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+radius+'" fill="#70b5e4" fill-opacity=".045" stroke="#70b5e4" stroke-opacity=".45" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';}
-  if(mode==='density'&&heatURL)out+='<image href="'+heatURL+'" x="'+heatExtent[0]+'" y="'+heatExtent[1]+'" width="'+heatExtent[2]+'" height="'+heatExtent[3]+'" preserveAspectRatio="none" pointer-events="none"/>';
-  out+='</g>';
+  const {w,h:height}=dimensions,scale=view.scale,dx=w/2-view.cx*scale,dy=height/2-view.cy*scale,at=c=>xy(c).map(v=>v*scale);
+  if(lastScale!==scale){spider=null;pop.hidden=true;lastScale=scale;}
+  const size=w+'x'+height;
+  if(map.dataset.size!==size){map.dataset.size=size;drawn='';map.innerHTML='<rect width="'+w+'" height="'+height+'" fill="#101b24"/><g id="nk-geo">'+paths+'<g id="nk-under"></g></g><g id="nk-marks"></g><text x="12" y="'+(height-10)+'" font-size="10" fill="#aabdc7" pointer-events="none">Scroll or pinch to zoom · drag to move</text>';}
+  $('nk-geo').setAttribute('transform','translate('+dx+' '+dy+') scale('+scale+')');
+  $('nk-marks').setAttribute('transform','translate('+dx+' '+dy+')');
+  const key=[scale,mode,selected,spider,rev,size,$('nk-dots').checked,$('nk-bases').checked,$('nk-coverage').checked].join();
+  if(key===drawn)return;drawn=key;
+  let under='',out='',top='';
+  if($('nk-coverage').checked)for(const b of bases){const p=xy(b.coordinates),radius=b.division_id==='01'?112:b.division_id==='06'?94:66;under+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+radius+'" fill="#70b5e4" fill-opacity=".045" stroke="#70b5e4" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';}
+  if(mode==='density'&&heatURL)under+='<image href="'+heatURL+'" x="'+heatExtent[0]+'" y="'+heatExtent[1]+'" width="'+heatExtent[2]+'" height="'+heatExtent[3]+'" preserveAspectRatio="none" pointer-events="none"/>';
+  $('nk-under').innerHTML=under;
   // General geographic labels use real sea locations; hide at close zoom to avoid label noise.
-  if(scale<fit.scale*2.5){for(const [name,loc] of [['SEA OF JAPAN',[134.9,38.5]],['PACIFIC OCEAN',[143.6,31.9]],['EAST CHINA SEA',[125.6,29.2]]]){const p=screen(xy(loc));if(visible(p,0)&&p[0]>55&&p[0]<w-55&&p[1]>30&&p[1]<height-15)out+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" fill="#90aab9" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.2" opacity=".74" pointer-events="none">'+name+'</text>';}}
-  const markers=mode!=='density'||$('nk-dots').checked,points=shown.filter(r=>r.coordinates&&r.record_type==='incident').map(r=>({r,p:screen(xy(r.coordinates))})).filter(o=>visible(o.p,25));
+  if(scale<fit.scale*2.5){for(const [name,loc] of [['SEA OF JAPAN',[134.9,38.5]],['PACIFIC OCEAN',[143.6,31.9]],['EAST CHINA SEA',[125.6,29.2]]]){const p=at(loc);out+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" fill="#90aab9" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.2" opacity=".74" pointer-events="none">'+name+'</text>';}}
+  const markers=mode!=='density'||$('nk-dots').checked,marks=[];
+  const dot=(r,x,y)=>{
+    const money=mode==='cost',metric=money?r.direct_destruction_jpy_2038:r.displaced,isMetric=money||mode==='displaced';
+    const rr=isMetric?(metric==null?5:Math.min(12,3+Math.log10(metric+1)*(money?.75:2))):mode==='fortitude'?3+(r.fortitude??0)*.65:5.5;
+    const fill=isMetric?(metric==null?'none':money?'#ffc400':'#70b5e4'):mode==='fortitude'?colours[cls(r.fortitude)]:'#e9eeee';
+    return '<g class="nk-map-action" role="button" tabindex="0" data-nkir-id="'+h(r.id)+'" aria-label="'+h(r.id+' '+r.location)+'"><circle cx="'+x+'" cy="'+y+'" r="13" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+fill+'" stroke="'+(selected===r.id?'#fff':isMetric&&metric==null?'#8eb2cf':'#101b24')+'" stroke-width="'+(selected===r.id?3:1.2)+'"/><title>'+h(r.location+' • '+r.id)+'</title></g>';
+  };
   clusters.clear();
   if(markers){
-   const grid=new Map(),cell=mode==='incidents'||mode==='density'?29:38;
-   for(const o of points){const k=Math.floor(o.p[0]/cell)+','+Math.floor(o.p[1]/cell);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(o);}
-   for(const group of grid.values()){
-    const x=group.reduce((s,o)=>s+o.p[0],0)/group.length,y=group.reduce((s,o)=>s+o.p[1],0)/group.length;
-    if(group.length>1){
-     const id='c'+clusters.size;clusters.set(id,group);
-     const rr=Math.min(19,10+Math.log2(group.length)*2.0),max=Math.max(...group.map(o=>o.r.fortitude??0)),colour=mode==='fortitude'?colours[cls(max)]:'#ffc400';
-     out+='<g class="nk-map-action nk-cluster" role="button" tabindex="0" data-cluster="'+id+'" aria-label="'+group.length+' incidents; expand cluster"><circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="#172329" stroke="'+colour+'" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" fill="#fff" text-anchor="middle" font-size="12" font-weight="700">'+group.length+'</text><title>'+group.length+' incidents</title></g>';
-    }else{
-     const r=group[0].r,metric=mode==='cost'?r.direct_destruction_jpy_2038:mode==='displaced'?r.displaced:null,isMetric=mode==='cost'||mode==='displaced';
-     const rr=isMetric?(metric==null?5:Math.min(15,3+Math.log10(metric+1)*(mode==='cost'?.9:2.5))):mode==='fortitude'?3+(r.fortitude??0)*.65:4.5;
-     const fill=isMetric?(metric==null?'none':mode==='cost'?'#ffc400':'#70b5e4'):mode==='fortitude'?colours[cls(r.fortitude)]:'#e9eeee';
-     const stroke=selected===r.id?'#fff':'#101b24';
-     out+='<g class="nk-map-action" role="button" tabindex="0" data-nkir-id="'+h(r.id)+'" aria-label="'+h(r.id+' '+r.location)+'"><circle cx="'+x+'" cy="'+y+'" r="'+Math.max(12,rr)+'" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+fill+'" fill-opacity=".9" stroke="'+(isMetric&&metric==null?'#8eb2cf':stroke)+'" stroke-width="'+(selected===r.id?3:1.2)+'"/><title>'+h(r.location+' • '+r.id+' • F'+r.fortitude)+'</title></g>';
+   for(const r of shown){if(!r.coordinates||r.record_type!=='incident')continue;const p=at(r.coordinates);
+    const near=marks.find(m=>Math.hypot(m.p[0]-p[0],m.p[1]-p[1])<40);
+    if(near)near.g.push({r});else marks.push({p,g:[{r}]});}
+   for(const {p:[x,y],g} of marks){
+    if(g.length===1){out+=dot(g[0].r,x,y);continue;}
+    const id=g[0].r.id;clusters.set(id,g);
+    const colour=mode==='fortitude'?colours[cls(Math.max(...g.map(o=>o.r.fortitude??0)))]:'#ffc400';
+    out+='<g class="nk-map-action nk-cluster" role="button" tabindex="0" data-cluster="'+h(id)+'" aria-label="'+g.length+' incidents; open group"><circle cx="'+x+'" cy="'+y+'" r="'+Math.min(19,10+Math.log2(g.length)*2)+'" fill="#172329" stroke="'+colour+'" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" fill="#fff" text-anchor="middle" font-size="12" font-weight="700">'+g.length+'</text></g>';
+    if(spider===id){
+     let ring=34,i=0,left=g.length,legs='',dots='';
+     while(left){const n=Math.min(left,Math.floor(2*Math.PI*ring/28));
+      for(let k=0;k<n;k++,i++){const a=2*Math.PI*k/n,px=x+ring*Math.cos(a),py=y+ring*Math.sin(a);legs+='<path d="M'+x+' '+y+'L'+px+' '+py+'" stroke="#8eb2cf"/>';dots+=dot(g[i].r,px,py);}
+      left-=n;if(left)ring+=30;}
+     top='<circle cx="'+x+'" cy="'+y+'" r="'+(ring+18)+'" fill="#101b24" fill-opacity=".94" stroke="#ffc400"/>'+legs+dots;
     }
    }
   }
   if($('nk-bases').checked){
-   const kanto=bases.filter(b=>['01','03','05'].includes(b.division_id)),kp=kanto.map(b=>screen(xy(b.coordinates))),spread=Math.max(...kp.map(p=>Math.hypot(p[0]-kp[0][0],p[1]-kp[0][1])));
-   const grouped=spread<55;let pins=bases.filter(b=>!grouped||!['01','03','05'].includes(b.division_id)).map(b=>({p:screen(xy(b.coordinates)),key:b.division_id,lines:[b.division_id+'  '+b.name],base:b}));
+   const kanto=bases.filter(b=>['01','03','05'].includes(b.division_id)),kp=kanto.map(b=>at(b.coordinates)),spread=Math.max(...kp.map(p=>Math.hypot(p[0]-kp[0][0],p[1]-kp[0][1])));
+   const grouped=spread<55;let pins=bases.filter(b=>!grouped||!['01','03','05'].includes(b.division_id)).map(b=>({p:at(b.coordinates),key:b.division_id,lines:[b.division_id+'  '+b.name],base:b}));
    if(grouped)pins.push({p:[kp.reduce((a,p)=>a+p[0],0)/3,kp.reduce((a,p)=>a+p[1],0)/3],key:'kanto',lines:kanto.map(b=>b.division_id+'  '+b.name)});
-   pins=pins.filter(b=>visible(b.p,3));
-   const occupied=pins.map(b=>({x:b.p[0]-11,y:b.p[1]-11,w:22,h:22})),font=w<450?11.5:13;
+   for(const b of pins){let n=0;const [x,y]=b.p;while(n<4&&marks.some(m=>Math.hypot(m.p[0]-b.p[0],m.p[1]-b.p[1])<30))b.p=[x,y-30*++n];if(n)out+='<path d="M'+x+' '+y+'L'+b.p+'" stroke="#ffc400"/>';}
+   const occupied=pins.concat(marks).map(b=>({x:b.p[0]-14,y:b.p[1]-14,w:28,h:28})),font=w<450?11.5:13;
    for(const b of pins){
     const [x,y]=b.p,isGroup=b.key==='kanto',label=b.lines.join(', '),bw=Math.max(...b.lines.map(s=>s.length))*font*.61+20,bh=b.lines.length*(font+6)+12;
     const candidates=[
      [x+20,y-bh/2],[x-bw-20,y-bh/2],[x+20,y-bh-16],[x-bw-20,y-bh-16],[x+20,y+16],[x-bw-20,y+16],[x-bw/2,y-bh-22],[x-bw/2,y+22]
     ];
-    const placed=candidates.map(([a,c])=>({x:Math.max(6,Math.min(w-bw-6,a)),y:Math.max(6,Math.min(height-bh-6,c)),w:bw,h:bh})).find(a=>!occupied.some(o=>overlap(a,o)));
+    const placed=candidates.map(([a,c])=>({x:a,y:c,w:bw,h:bh})).find(a=>!occupied.some(o=>overlap(a,o)));
     const action=isGroup?'data-view="kanto"':'data-base="'+b.key+'"';
     out+='<g class="nk-map-action nk-base-pin" tabindex="0" role="button" '+action+' aria-label="'+h(label+(isGroup?' — zoom to Kantō':' — open installation'))+'"><rect x="'+(x-10)+'" y="'+(y-10)+'" width="20" height="20" rx="2" fill="#12191c" stroke="#ffc400" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffc400">'+(isGroup?'3':b.key)+'</text>';
     if(placed){occupied.push(placed);const a=placed,tx=a.x+a.w/2,ty=a.y+a.h/2;out+='<path d="M'+x+' '+y+'L'+tx+' '+ty+'" fill="none" stroke="#ffc400" stroke-opacity=".75" stroke-width="1" pointer-events="none"/><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" rx="2" fill="#152027" stroke="#a98d36" stroke-width="1"/>'+b.lines.map((line,i)=>'<text x="'+(a.x+10)+'" y="'+(a.y+font+7+i*(font+6))+'" fill="#fff4ce" font-family="Arial, sans-serif" font-weight="600" font-size="'+font+'" letter-spacing="0.25">'+h(line)+'</text>').join('');}
     out+='<title>'+h(label)+'</title></g>';
    }
   }
-  out+='<g pointer-events="none" font-family="Arial,sans-serif" font-size="10" fill="#aabdc7"><text x="12" y="17">HISTORICAL DATA // JPN</text><text x="'+(w-13)+'" y="17" text-anchor="end">N ↑</text></g>';
-  map.innerHTML=out;
+  $('nk-marks').innerHTML=out+top;
   const no=shown.filter(r=>r.record_type==='incident'&&!r.coordinates).length;
   $('nk-note').textContent=(geo?'47 prefectures · simplified coastlines · approximate fictional locations. ':'Geographic boundaries unavailable; the register and filters still work. ')+(no?no+' matched incident(s) have no established map position. ':'')+($('nk-coverage').checked?'Coverage circles are illustrative regional responsibility guides, not official borders. ':'');
   const legend=$('nk-legend');
@@ -126,7 +140,7 @@
  function syncYearSliders(){const from=+$('nk-from').value,to=+$('nk-to').value;$('nk-from-slider').value=from;$('nk-to-slider').value=to;$('nk-year-label').textContent=from+'–'+to;}
  function update(){
   syncYearSliders();const f=filters();if(f.from<1908||f.to>2038||f.from>f.to){$('nk-filter-message').textContent='Choose a valid year range between 1908 and 2038.';shown=[];}else{$('nk-filter-message').textContent='';shown=H.select(records,f);}
-  selected=null;report.innerHTML='<p>Select an incident marker, installation or listed record to view its public report.</p>';
+  selected=null;spider=null;pop.hidden=true;rev++;report.innerHTML='<p>Select an incident marker, installation or listed record to view its public report.</p>';
   stats(shown);list();makeHeat();requestDraw();
   $('nk-record-summary').textContent=shown.length+' published entries · '+shown.filter(r=>r.record_type==='incident'&&r.coordinates).length+' mapped incidents';
  }
@@ -151,18 +165,23 @@
   report.innerHTML='<div class="nk-report-heading"><div><span class="nk-eyebrow">KDC // DIVISION '+h(b.division_id)+'</span><h3>'+h(b.name)+'</h3><p>'+h(b.area)+'</p></div></div><p class="nk-summary">'+h(b.role)+'</p>'+rows('Installation record',[['Location status','Approximate fictional locator; not an exact installation address'],['Operational responsibility',b.area],['Recorded responses in current selection',number(rr.length)],['Direct destruction across these incidents',yen(s.get('direct_destruction_jpy_2038').value)],['Civilian displacement across these incidents',number(s.get('displaced').value)],['Average response duration',duration(s.average.value)],['Note','Cross-division responses appear in each responding base view; national totals count each incident only once.']])+'<div class="nk-report-links"><button type="button" data-filter-base="'+h(id)+'">Filter to responding division</button><button type="button" data-view="base-locate" data-base-id="'+h(id)+'">Locate installation</button></div>';
   report.scrollIntoView({block:'nearest',behavior:'instant'});
  }
- function zoom(f,at=null){const next=Math.max(fit.scale*.75,Math.min(45,view.scale*f));if(at){const wx=(at[0]-dimensions.w/2)/view.scale+view.cx,wy=(at[1]-dimensions.h/2)/view.scale+view.cy;view.cx=wx-(at[0]-dimensions.w/2)/next;view.cy=wy-(at[1]-dimensions.h/2)/next;}view.scale=next;draw();}
+ function zoom(f,at=null){const next=Math.max(fit.scale,Math.min(45,view.scale*f));if(at){const wx=(at[0]-dimensions.w/2)/view.scale+view.cx,wy=(at[1]-dimensions.h/2)/view.scale+view.cy;view.cx=wx-(at[0]-dimensions.w/2)/next;view.cy=wy-(at[1]-dimensions.h/2)/next;}view.scale=next;requestDraw();}
  function locate(p,scale=5){const a=xy(p);view={cx:a[0],cy:a[1],scale:Math.max(fit.scale,scale)};draw();map.focus({preventScroll:true});}
  function kanto(){locate([139.59,35.60],Math.min(20,Math.max(9,dimensions.w/45)));}
  function clickAction(t){
   const d=t.dataset;
   if(d.mode){mode=d.mode;root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));draw();}
-  else if(d.cluster){const group=clusters.get(d.cluster);if(!group)return;const clusterRecords=group.map(o=>o.r);list(clusterRecords,true);if(view.scale<35){const a=group.map(o=>xy(o.r.coordinates));view.cx=a.reduce((s,p)=>s+p[0],0)/a.length;view.cy=a.reduce((s,p)=>s+p[1],0)/a.length;view.scale=Math.min(45,view.scale*2);draw();}map.focus({preventScroll:true});}
+  else if(d.cluster){const g=clusters.get(d.cluster);if(!g)return;list(g.map(o=>o.r),true);pop.hidden=true;
+   const pts=g.map(o=>xy(o.r.coordinates)),span=Math.max(...pts.map(p=>Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])));
+   if(g.length<=12||span*45<40||view.scale>=44){spider=d.cluster;[view.cx,view.cy]=pts[0];}
+   else{view.cx=pts.reduce((a,p)=>a+p[0],0)/g.length;view.cy=pts.reduce((a,p)=>a+p[1],0)/g.length;view.scale=Math.min(45,view.scale*2.2);}
+   draw();map.focus({preventScroll:true});}
   else if(d.view){if(d.view==='japan')resetView();else if(d.view==='kanto')kanto();else if(d.view==='in')zoom(1.6);else if(d.view==='out')zoom(1/1.6);else if(d.view==='locate'){const r=records.find(r=>r.id===d.locationId);if(r?.coordinates){locate(r.coordinates,7);wrap.scrollIntoView({block:'nearest',behavior:'instant'});}}else if(d.view==='base-locate'){const b=bases.find(b=>b.division_id===d.baseId);if(b){locate(b.coordinates,10);wrap.scrollIntoView({block:'nearest',behavior:'instant'});}}else if(d.view==='expand'){const panel=$('nk-map-panel'),expanded=panel.classList.toggle('nk-fullscreen');wrap.classList.toggle('nk-expanded',expanded);t.textContent=expanded?'Exit expanded view':'Expand map';t.setAttribute('aria-pressed',String(expanded));document.body.classList.toggle('nk-map-open',expanded);fit=null;mapSize();view={...fit};draw();if(expanded)t.focus();}}
   else if(d.filterBase){$('nk-division').value=d.filterBase;update();}
   else if(d.base){showBase(d.base);}
-  else if(d.nkirId){showRecord(d.nkirId);}
+  else if(d.nkirId){if(map.contains(t))card(d.nkirId);else{pop.hidden=true;showRecord(d.nkirId);}}
  }
+ function card(id){const r=records.find(r=>r.id===id);if(!r)return;selected=id;pop.innerHTML='<button type="button" data-close aria-label="Close">×</button><strong>'+h(r.location)+'</strong><span>'+h(r.id+' · '+r.year+' · '+cls(r.fortitude))+'</span><span>Destruction: '+h(H.compactYen(r.direct_destruction_jpy_2038))+' · Displaced: '+h(number(r.displaced))+'</span><button type="button" data-nkir-id="'+h(r.id)+'">Full report</button>';pop.hidden=false;draw();}
  function setDates(){const p=$('nk-period').value;if(p==='all'){$('nk-from').value=1908;$('nk-to').value=2038;}else if(p!=='custom'){$('nk-from').value=2038-Number(p);$('nk-to').value=2038;}update();}
  async function start(){
   if(loading||loaded)return;loading=true;$('nk-loading').textContent='Loading public incident records…';
@@ -185,14 +204,23 @@
  function sliderInput(which){const a=$('nk-from-slider'),b=$('nk-to-slider');let from=+a.value,to=+b.value;if(from>to){if(which==='from')to=from;else from=to;}a.value=from;b.value=to;$('nk-from').value=from;$('nk-to').value=to;$('nk-period').value='custom';$('nk-year-label').textContent=from+'–'+to;if(!yearFrame)yearFrame=requestAnimationFrame(()=>{yearFrame=0;update();});}
  $('nk-from-slider').addEventListener('input',()=>sliderInput('from'));
  $('nk-to-slider').addEventListener('input',()=>sliderInput('to'));
- ['nk-search','nk-from','nk-to','nk-class','nk-environment','nk-prefecture','nk-division','nk-impact','nk-cost','nk-type'].forEach(id=>$(id).addEventListener(id==='nk-search'?'input':'change',()=>{if(id==='nk-from'||id==='nk-to')$('nk-period').value='custom';update();}));
+ ['nk-search','nk-from','nk-to','nk-class','nk-environment','nk-prefecture','nk-division','nk-impact','nk-cost','nk-type'].forEach(id=>$(id).addEventListener(id==='nk-search'?'input':'change',()=>{if(id==='nk-search'){clearTimeout(update.t);update.t=setTimeout(update,160);return;}if(id==='nk-from'||id==='nk-to')$('nk-period').value='custom';update();}));
  ['nk-dots','nk-bases','nk-coverage'].forEach(id=>$(id).addEventListener('change',draw));
  $('nk-reset').addEventListener('click',()=>{$('nk-filter-form').reset();mode='density';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));update();resetView();});
  map.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:view.cx,cy:view.cy,moved:false};skipClick=false;});
  map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;map.setPointerCapture(e.pointerId);map.classList.add('nk-dragging');}if(drag.moved){view.cx=drag.cx-dx/view.scale;view.cy=drag.cy-dy/view.scale;requestDraw();}});
  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;skipClick=drag.moved;drag=null;map.classList.remove('nk-dragging');if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);setTimeout(()=>{skipClick=false;},50);}
  map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',endDrag);
- map.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=map.getBoundingClientRect();zoom(e.deltaY<0?1.22:1/1.22,[e.clientX-r.left,e.clientY-r.top]);},{passive:false});
+ map.addEventListener('wheel',e=>{if(!view)return;const step=e.deltaY*(e.deltaMode===1?33:1);
+  if(step>0&&view.scale<=fit.scale*1.001&&!e.ctrlKey)return; // fully zoomed out: let the page scroll
+  e.preventDefault();const r=map.getBoundingClientRect();zoom(Math.exp(-Math.max(-120,Math.min(120,step))*.0022),[e.clientX-r.left,e.clientY-r.top]);},{passive:false});
+ map.addEventListener('dblclick',e=>{if(e.target.closest('.nk-map-action'))return;const r=map.getBoundingClientRect();zoom(1.8,[e.clientX-r.left,e.clientY-r.top]);});
+ const touches=new Map();let gap=0;
+ map.addEventListener('pointerdown',e=>{touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){drag=null;gap=0;}});
+ map.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size!==2)return;const [a,b]=[...touches.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=map.getBoundingClientRect();if(gap)zoom(d/gap,[(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top]);gap=d;});
+ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>touches.delete(e.pointerId));
+ pop.addEventListener('click',e=>{if(e.target.closest('[data-close]'))pop.hidden=true;});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(spider||!pop.hidden)){spider=null;pop.hidden=true;draw();}});
  map.addEventListener('keydown',e=>{const t=e.target.closest('[data-nkir-id],[data-base],[data-cluster],[data-view]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();clickAction(t);return;}if(e.target!==map)return;if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.5);}else if(e.key==='-'){e.preventDefault();zoom(1/1.5);}else if(e.key.startsWith('Arrow')){e.preventDefault();view.cx+=(e.key==='ArrowRight'?45:e.key==='ArrowLeft'?-45:0)/view.scale;view.cy+=(e.key==='ArrowDown'?45:e.key==='ArrowUp'?-45:0)/view.scale;draw();}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nk-map-panel').classList.contains('nk-fullscreen')&&!document.getElementById('detail').open){e.preventDefault();clickAction($('nk-expand'));}});
  const world=document.getElementById('world');

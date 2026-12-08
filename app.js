@@ -165,9 +165,9 @@ const personnelGroups=[
 ['Irregulars','SQUAD 05','Irregulars'],
 ['First Division','ELITE OFFICERS','First Division'],
 ['National Command','KDC LEADERSHIP','National Command'],
-['Research & Development','SCIENTIFIC PERSONNEL','Research & Development'],
 ['Training','TRAINING OFFICERS','Training'],
 ['Central Command','OPERATIONS SUPPORT','Central Command'],
+['Research & Development','SCIENTIFIC PERSONNEL','Research & Development'],
 ['KES Crew 07','CIVILIAN RECOVERY','KES Crew 07']
 ];
 function orderedPersonnelGroups(){const known=new Set(personnelGroups.map(([g])=>g));return [...personnelGroups,...[...new Set(data.characters.map(r=>r.group))].filter(g=>!known.has(g)).map(g=>[g,'PERSONNEL',g])];}

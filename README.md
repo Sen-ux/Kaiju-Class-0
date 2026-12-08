@@ -43,7 +43,7 @@ The eight MP3s have been uploaded under assets/music/. Do not rename the tracks 
 
 ## Personnel directory order
 
-Recruit squads appear first, in order: Squad 01 Vanguard, Squad 02 Bastion, Squad 03 Reconnaissance, Squad 04 Wildcards, Squad 05 Irregulars. First Division, National Command, Research & Development, Training, Central Command and KES Crew 07 follow in distinct groups. Search and affiliation filtering preserve that grouping and order.
+Recruit squads appear first, in order: Squad 01 Vanguard, Squad 02 Bastion, Squad 03 Reconnaissance, Squad 04 Wildcards, Squad 05 Irregulars. First Division (D01), National Command (D02), Training (D03), Central Command (D04), Research & Development (D05) and KES Crew 07 (D06) follow in distinct groups, keeping the black-and-yellow KDC departments together, followed by blue R&D and orange KES. Search and affiliation filtering preserve that grouping and order.
 
 ## Personnel files
 

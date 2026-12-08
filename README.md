@@ -23,3 +23,20 @@ Missing images show intentional archive placeholders. Upload the existing promot
 The site deliberately does not reveal Nao's latent Stillpoint compatibility in the public personnel file. No story-specific OOC.AI URL was supplied, so the launch link goes to OOC.AI's homepage; replace the URL once the story is published.
 
 The archive summaries are condensed for this first version; the original detailed dossier pack remains the source for expanded descriptions. No artwork is included yet.
+
+## Audio archive (Vol. 01)
+
+The floating audio player uses native HTML audio, a sequential loop, track selection, seek, play/pause, mute and volume controls. Playback is off until enabled by a visitor. The panel may be collapsed without interrupting playback, and track and volume preferences are stored locally. Default volume is 20%.
+
+Place the original eight MP3s under `assets/music/` with their exact filenames (including spaces and capitalisation):
+```
+01-Same Time Tomorrow.mp3
+02-Keep The Line Open.mp3
+03-Half a Second.mp3
+04-Second Shift.mp3
+05-Still Around.mp3
+06-In Between.mp3
+07-Nothing on the Schedule.mp3
+08-Out of Office.mp3
+```
+The code and playlist are committed, but the actual MP3s must be uploaded separately. Do not rename the tracks unless you also update audio-player.js.

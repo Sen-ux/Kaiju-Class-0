@@ -89,3 +89,7 @@ The World module now includes a historical register after Detection and response
 The Peak Fortitude map mode includes a narrow vertical F0–F10 ruler on the right, with the six existing classification colours and a separate unknown-fortitude swatch. It occupies its own space rather than covering map markers, and is hidden in other visualisation modes. Switching modes adjusts the map viewport; reset restores the original full-width density view.
 
 The homepage includes a fictional public statement from Director-General Masanori Kurose (personnel file 16), after the headline statistics and before Beyond the sirens. The quotation and statement are new in-universe copy. Upload a separate 3:4 portrait to `assets/characters/masanori-kurose-portrait.webp` (WebP preferred; e.g. 900×1200). The pending image slot automatically disappears on successful image load. The existing personnel portrait path is unchanged.
+
+## Personnel character voices
+
+Every one of the 32 personnel records includes a short, original in-universe `quote` field in `data/world.json`. Quotes reflect existing personality, duties and initial-story circumstances without revealing future story developments. The personnel card displays the quote beneath the role and above the RCP or non-combat indicator, with right-aligned text and department-specific accent; the expanded dossier repeats the same quote. No original character fields or stats have changed.

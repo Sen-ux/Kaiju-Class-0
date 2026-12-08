@@ -72,3 +72,16 @@
 .director-portrait figcaption strong{font:700 12px/1.4 var(--mono);letter-spacing:.09em}
 .director-portrait figcaption span{font:9px/1.5 var(--mono);color:#ffc400;letter-spacing:.055em}
 @media(max-width:700px){#home .director-message{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 17px}.director-portrait{justify-self:start;max-width:260px}.director-statement{font-size:14px}}
+
+/* Character voices: short, spoiler-free quotes in the personnel cards and dossiers. */
+.personnel-record,.personnel-dossier{--person-quote-accent:var(--yellow);--person-quote-ink:#4e4b43}
+.rd-personnel-group .personnel-record,.rd-detail .personnel-dossier{--person-quote-accent:#70b5e4;--person-quote-ink:#304f64}
+.kes-personnel-group .personnel-record,.kes-detail .personnel-dossier{--person-quote-accent:#dc5918;--person-quote-ink:#67402f}
+.personnel-record .record-body>.personnel-card-role{margin-bottom:6px}
+.personnel-quote{color:var(--person-quote-ink,#4e4b43);font-size:13px;font-style:italic;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+.personnel-record .personnel-quote{align-self:flex-end;max-width:100%;width:34ch;margin:0 0 12px;padding:3px 10px 3px 0;border-right:2px solid var(--person-quote-accent);text-align:right}
+.personnel-record .record-body>.measure{margin-top:auto;padding-top:5px}
+.personnel-record .record-body>.pill{align-self:flex-start;margin-top:auto}
+.personnel-record .personnel-quote>span,.dossier-quote>span{font-weight:700}
+.dossier-quote{margin:8px 0 16px;padding:5px 0 5px 12px;border-left:3px solid var(--person-quote-accent);font-size:15px}
+@media(max-width:480px){.personnel-record .personnel-quote{width:auto;max-width:100%;font-size:13px;margin-bottom:12px}}

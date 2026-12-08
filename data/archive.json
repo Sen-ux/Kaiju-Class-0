@@ -1,0 +1,572 @@
+[
+  {
+    "id": "AR-1908-001",
+    "name": "The First Specimen",
+    "year": 1908,
+    "fortitude": null,
+    "morphology": "Marine / unidentified",
+    "location": "Japanese coastline",
+    "core": "Unknown; no identifiable core",
+    "series": null,
+    "summary": "Recovered deceased; cause of death unknown. First verified evidence, not the first kaiju ever to exist.",
+    "casualties": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1908_the_first_specimen.webp"
+  },
+  {
+    "id": "AR-1934-014",
+    "name": "Shorebreaker",
+    "year": 1934,
+    "fortitude": 5.8,
+    "morphology": "Coastal / crustacean-like",
+    "location": "Western Pacific, Japanese coastal settlement",
+    "core": "Not assessed",
+    "series": null,
+    "summary": "Conventional suppression breached its shell during the First Great Emergence.",
+    "casualties": [
+      43,
+      112,
+      18,
+      39
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1934_shorebreaker.webp"
+  },
+  {
+    "id": "AR-1949-006",
+    "name": "Ironcoil",
+    "year": 1949,
+    "fortitude": 4.7,
+    "morphology": "Subterranean / annulated",
+    "location": "Central Japan mountain railway",
+    "core": "No core documented",
+    "series": null,
+    "summary": "Conventional military suppression halted vital activity; railway remained closed for engineering inspection.",
+    "casualties": [
+      11,
+      32,
+      7,
+      18
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1949_ironcoil.webp"
+  },
+  {
+    "id": "AR-1958-003",
+    "name": "Stoneback",
+    "year": 1958,
+    "fortitude": 3.9,
+    "morphology": "Armoured quadruped",
+    "location": "Western Tokyo industrial fringe",
+    "core": "No developed core",
+    "series": null,
+    "summary": "Early KDC conventional suppression immobilised the bus-sized specimen.",
+    "casualties": [
+      2,
+      19,
+      1,
+      8
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1958_stoneback.webp"
+  },
+  {
+    "id": "AR-1963-011",
+    "name": "The Lantern Swarm",
+    "year": 1963,
+    "fortitude": 2.6,
+    "morphology": "Parasitic swarm",
+    "location": "Northern Honshu",
+    "core": "None detected",
+    "series": null,
+    "summary": "Early KDC containment teams eliminated a local colony emerging from a deceased host.",
+    "casualties": [
+      3,
+      24,
+      0,
+      11
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1963_the_lantern_swarm.webp"
+  },
+  {
+    "id": "AR-1969-004",
+    "name": "Breakwater",
+    "year": 1969,
+    "fortitude": 7.1,
+    "morphology": "Amphibious shell-bearing",
+    "location": "Pacific coast of Honshu",
+    "core": "Preservation failed",
+    "series": null,
+    "summary": "Conventional maritime and land forces overcame its protective shell.",
+    "casualties": [
+      67,
+      186,
+      24,
+      71
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1969_breakwater.webp"
+  },
+  {
+    "id": "AR-1973-008",
+    "name": "Threadmaw",
+    "year": 1973,
+    "fortitude": 3.2,
+    "morphology": "Sensory predator",
+    "location": "Central Honshu woodland",
+    "core": "No developed core",
+    "series": null,
+    "summary": "Conventional suppression; sensory fibres recovered for research.",
+    "casualties": [
+      1,
+      6,
+      0,
+      4
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1973_threadmaw.webp"
+  },
+  {
+    "id": "AR-1976-012",
+    "name": "Bastion Shell",
+    "year": 1976,
+    "fortitude": 5.6,
+    "morphology": "Defensive shell",
+    "location": "Kansai industrial yard",
+    "core": "No viable core",
+    "series": null,
+    "summary": "Prolonged suppression overcame locked dermal plating.",
+    "casualties": [
+      4,
+      22,
+      3,
+      16
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1976_bastion_shell.webp"
+  },
+  {
+    "id": "AR-1981-005",
+    "name": "Red Marrow",
+    "year": 1981,
+    "fortitude": 6.3,
+    "morphology": "Muscular hexapod",
+    "location": "Northern Honshu",
+    "core": "Unsuitable for conversion",
+    "series": null,
+    "summary": "Conventional suppression; myofibres recovered for amplification research.",
+    "casualties": [
+      9,
+      41,
+      5,
+      23
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1981_red_marrow.webp"
+  },
+  {
+    "id": "AR-1985-009",
+    "name": "Glasswing",
+    "year": 1985,
+    "fortitude": 4.8,
+    "morphology": "Aerial membrane-bearing",
+    "location": "Western Japan coastal uplands",
+    "core": "None detected",
+    "series": null,
+    "summary": "Coordinated aerial response and conventional KDC suppression.",
+    "casualties": [
+      3,
+      17,
+      1,
+      9
+    ],
+    "basis": "Retrospective estimate; historical reports incomplete",
+    "image": "assets/archive/1985_glasswing.webp"
+  },
+  {
+    "id": "AR-1987-007",
+    "name": "Ripper",
+    "year": 1987,
+    "fortitude": 3.7,
+    "morphology": "Agile quadruped",
+    "location": "Kanto service compound",
+    "core": "No developed core",
+    "series": null,
+    "summary": "Early integrated-suit infantry intercepted and neutralised the specimen.",
+    "casualties": [
+      0,
+      5,
+      0,
+      7
+    ],
+    "basis": "Early recorded / reviewed reading",
+    "image": "assets/archive/1987_ripper.webp"
+  },
+  {
+    "id": "AR-1992-016",
+    "name": "Hollowback",
+    "year": 1992,
+    "fortitude": 5.4,
+    "morphology": "Parasite-host",
+    "location": "Kansai factory district",
+    "core": "No viable core",
+    "series": null,
+    "summary": "Suit-equipped officers neutralised host; containment teams removed local parasites.",
+    "casualties": [
+      5,
+      29,
+      2,
+      14
+    ],
+    "basis": "Early recorded / reviewed reading",
+    "image": "assets/archive/1992_hollowback.webp"
+  },
+  {
+    "id": "AR-1997-021",
+    "name": "Needle Colony",
+    "year": 1997,
+    "fortitude": 1.8,
+    "morphology": "Parasitic cluster",
+    "location": "Eastern Japan recovery site",
+    "core": "None",
+    "series": null,
+    "summary": "Containment personnel eliminated local colony before recovery resumed.",
+    "casualties": [
+      0,
+      12,
+      0,
+      3
+    ],
+    "basis": "Early recorded / reviewed reading",
+    "image": "assets/archive/1997_needle_colony.webp"
+  },
+  {
+    "id": "AR-2001-002",
+    "name": "Tidebreaker",
+    "year": 2001,
+    "fortitude": 7.8,
+    "morphology": "Aquatic pressure organs",
+    "location": "Pacific coast outer harbour",
+    "core": "No viable core",
+    "series": null,
+    "summary": "Combined maritime and coastal suppression; core too damaged to preserve.",
+    "casualties": [
+      38,
+      104,
+      14,
+      48
+    ],
+    "basis": "Early recorded / reviewed reading",
+    "image": "assets/archive/2001_tidebreaker.webp"
+  },
+  {
+    "id": "AR-2005-013",
+    "name": "Obsidian Maw",
+    "year": 2005,
+    "fortitude": 8.2,
+    "morphology": "Heavy core-bearing predator",
+    "location": "Central Japan quarry",
+    "core": "Recovered; unsafe conversion",
+    "series": null,
+    "summary": "Major KDC response; R&D rejected unstable core.",
+    "casualties": [
+      21,
+      68,
+      19,
+      52
+    ],
+    "basis": "Early recorded / reviewed reading",
+    "image": "assets/archive/2005_obsidian_maw.webp"
+  },
+  {
+    "id": "AR-2008-009",
+    "name": "Ashcrawler",
+    "year": 2008,
+    "fortitude": 3.4,
+    "morphology": "Low-profile hexapod",
+    "location": "Western Tokyo freight district",
+    "core": "No developed core",
+    "series": null,
+    "summary": "Ordinary KDC squad neutralised specimen after local evacuation.",
+    "casualties": [
+      0,
+      4,
+      0,
+      2
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2008_ashcrawler.webp"
+  },
+  {
+    "id": "IK-04",
+    "name": "Bellower",
+    "year": 2009,
+    "fortitude": 9.1,
+    "morphology": "Kinetic accumulation",
+    "location": "Outer Tokyo defence line",
+    "core": "Viable; preserved until later conversion",
+    "series": "NS-04 Recoil",
+    "summary": "National multi-division suppression overcame kinetic accumulation. No Numbered Series existed in 2009.",
+    "casualties": [
+      286,
+      914,
+      117,
+      303
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2009_bellower.webp"
+  },
+  {
+    "id": "AR-2012-017",
+    "name": "Spindle",
+    "year": 2012,
+    "fortitude": 4.6,
+    "morphology": "Multi-jointed stalker",
+    "location": "Nagoya commercial district",
+    "core": "None detected",
+    "series": null,
+    "summary": "Mobile KDC officers used conventional biological equipment.",
+    "casualties": [
+      2,
+      13,
+      1,
+      9
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2012_spindle.webp"
+  },
+  {
+    "id": "IK-01",
+    "name": "Strider",
+    "year": 2014,
+    "fortitude": 8.1,
+    "morphology": "Sensory mobility",
+    "location": "Saitama Prefecture",
+    "core": "Viable sensory core",
+    "series": "NS-01 Echo",
+    "summary": "Cross-division suppression overcame mobility and vibration awareness.",
+    "casualties": [
+      48,
+      176,
+      23,
+      89
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2014_strider.webp"
+  },
+  {
+    "id": "IK-02",
+    "name": "Cinderback",
+    "year": 2017,
+    "fortitude": 7.6,
+    "morphology": "Thermal armoured quadruped",
+    "location": "Osaka Bay industrial sector",
+    "core": "Partially damaged; stabilised",
+    "series": "NS-02 Furnace",
+    "summary": "Cooling cartridges and heavy suppression overcame thermal regulation.",
+    "casualties": [
+      32,
+      148,
+      16,
+      61
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2017_cinderback.webp"
+  },
+  {
+    "id": "IK-03",
+    "name": "Pale Gale",
+    "year": 2020,
+    "fortitude": 7.9,
+    "morphology": "Atmospheric pressure mobility",
+    "location": "Chubu mountain corridor",
+    "core": "Viable",
+    "series": "NS-03 Slipstream",
+    "summary": "Coordinated mobile suppression overcame pressure-assisted movement.",
+    "casualties": [
+      19,
+      62,
+      14,
+      48
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2020_pale_gale.webp"
+  },
+  {
+    "id": "AR-2022-023",
+    "name": "Crownspine",
+    "year": 2022,
+    "fortitude": 8.4,
+    "morphology": "Defensive spine-bearing",
+    "location": "Kanto logistics outskirts",
+    "core": "Destroyed",
+    "series": null,
+    "summary": "Division-level suppression overcame protective structures; core destroyed.",
+    "casualties": [
+      41,
+      133,
+      21,
+      75
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2022_crownspine.webp"
+  },
+  {
+    "id": "AR-2024-032",
+    "name": "Fleshmite Colony",
+    "year": 2024,
+    "fortitude": 1.2,
+    "morphology": "Parasitic scavengers",
+    "location": "Greater Tokyo recovery yard",
+    "core": "None detected",
+    "series": null,
+    "summary": "KDC containment specialists cleared local parasites before KES resumed work.",
+    "casualties": [
+      0,
+      3,
+      0,
+      1
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2024_fleshmite_colony.webp"
+  },
+  {
+    "id": "AR-2025-018",
+    "name": "Razorhound",
+    "year": 2025,
+    "fortitude": 2.8,
+    "morphology": "Agile quadruped",
+    "location": "Western Tokyo residential outskirts",
+    "core": "No developed core",
+    "series": null,
+    "summary": "Ordinary squad intercepted predator after evacuation.",
+    "casualties": [
+      0,
+      4,
+      0,
+      2
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2025_razorhound.webp"
+  },
+  {
+    "id": "IK-05",
+    "name": "White Husk",
+    "year": 2026,
+    "fortitude": 8.7,
+    "morphology": "Adaptive tissue restructuring",
+    "location": "Coastal redevelopment zone",
+    "core": "Viable but unstable",
+    "series": "NS-05 Palimpsest",
+    "summary": "Coordinated suppression exhausted adaptive capacity; core isolated under research restrictions.",
+    "casualties": [
+      26,
+      91,
+      19,
+      67
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2026_white_husk.webp"
+  },
+  {
+    "id": "HK-12",
+    "name": "Gravemaw",
+    "year": 2028,
+    "fortitude": 6.4,
+    "morphology": "Subterranean tunneller",
+    "location": "Sendai railway junction",
+    "core": "No viable core",
+    "series": null,
+    "summary": "Subterranean specialists neutralised specimen after civilian relocation.",
+    "casualties": [
+      34,
+      127,
+      8,
+      37
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2028_gravemaw.webp"
+  },
+  {
+    "id": "HK-19",
+    "name": "Mireclaw",
+    "year": 2030,
+    "fortitude": 5.8,
+    "morphology": "Amphibious predator",
+    "location": "Kyushu estuary",
+    "core": "No developed core",
+    "series": null,
+    "summary": "Maritime and local specialists coordinated suppression.",
+    "casualties": [
+      7,
+      38,
+      3,
+      17
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2030_mireclaw.webp"
+  },
+  {
+    "id": "HK-27",
+    "name": "Dreadhorn",
+    "year": 2031,
+    "fortitude": 6.9,
+    "morphology": "Siege morphology",
+    "location": "Nagoya logistics district",
+    "core": "Rare developed core destroyed",
+    "series": null,
+    "summary": "Heavy assault officers overcame cranial armour; tissue retained for research.",
+    "casualties": [
+      13,
+      54,
+      6,
+      24
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2031_dreadhorn.webp"
+  },
+  {
+    "id": "IK-06",
+    "name": "Stilljaw",
+    "year": 2032,
+    "fortitude": 9.3,
+    "morphology": "Precision pressure predator",
+    "location": "Yokohama freight district",
+    "core": "Viable",
+    "series": "NS-06 Stillpoint",
+    "summary": "National multi-division response overcame pressure-concentration capabilities. Stillpoint did not yet exist.",
+    "casualties": [
+      412,
+      1286,
+      163,
+      407
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2032_stilljaw.webp"
+  },
+  {
+    "id": "HK-31",
+    "name": "Velis Fang",
+    "year": 2033,
+    "fortitude": 5.2,
+    "morphology": "Pack leader",
+    "location": "Northern Japanese industrial outskirts",
+    "core": "Nonviable core-like material",
+    "series": null,
+    "summary": "Coordinated squads neutralised primary specimen and associated local organisms.",
+    "casualties": [
+      6,
+      31,
+      2,
+      12
+    ],
+    "basis": "Recorded field reading",
+    "image": "assets/archive/2033_velis_fang.webp"
+  }
+]

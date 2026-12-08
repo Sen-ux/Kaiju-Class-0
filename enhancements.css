@@ -1,0 +1,14 @@
+/* Fortitude gauge on specimen cards (scale of 10) */
+.threat{height:8px;margin:8px 0;background:#d3cec3;overflow:hidden}
+.threat i{display:block;height:100%;width:calc(var(--level)*10%);background:linear-gradient(90deg,#ffc400,#d9480f);background-size:var(--full) 100%}
+.threat.unknown{background:repeating-linear-gradient(135deg,#d3cec3 0 5px,transparent 5px 10px)}
+/* Dossier scan reveal */
+@media (prefers-reduced-motion:no-preference){
+  #detail.scan #detail-content{animation:dossier-reveal .45s ease-out}
+  #detail.scan .detail-top{box-shadow:0 3px 0 #ffc400}
+  @keyframes dossier-reveal{from{clip-path:inset(0 0 100% 0);filter:brightness(1.35)}to{clip-path:inset(0);filter:none}}
+}
+
+/* Keep the bold condensed title legible without changing its identity. */
+.hero h1 { letter-spacing: .025em; }
+.hero h1 em { letter-spacing: .005em; }

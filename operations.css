@@ -16,6 +16,7 @@
 @keyframes ops-confirm{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-7px)}}
 .ops-monitor{display:flex;align-items:center;gap:8px;margin:10px 0 13px;padding:9px 0;border-top:1px solid #414b4e;border-bottom:1px solid #414b4e;color:#c0c7c9;font:700 10px/1.35 var(--mono);letter-spacing:.06em}
 .ops-monitor-led{width:7px;height:7px;border:1px solid #8e9c9d;border-radius:50%;background:#58676a;flex:none}
+.ops-feed p.ops-report-detail{margin:-4px 0 10px;color:#ffc400;font:700 10px/1.5 var(--mono);letter-spacing:.045em;overflow-wrap:anywhere}
 .ops-monitor.is-confirmed{color:#ffc400}.ops-monitor.is-confirmed .ops-monitor-led{background:#ffc400;border-color:#ffc400;box-shadow:0 0 8px #ffc40066}
 #ops-kills{display:inline-flex;align-items:center;line-height:1.12;max-width:100%;letter-spacing:0}
 .ops-digits{display:inline-flex;align-items:center;white-space:nowrap}

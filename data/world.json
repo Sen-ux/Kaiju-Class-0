@@ -1098,24 +1098,6 @@
       "restriction": "Tier IV + X; secure prototype custody, R&D validation and medical approval required before any human trial.",
       "image": "assets/armaments/ns-12.webp",
       "compatibility": "Human compatibility trials not yet conducted"
-    },
-    {
-      "id": "NS-13",
-      "name": "Vestige",
-      "source": "IK-13 Revenant",
-      "fortitude": 8.9,
-      "type": "Full-body humanoid biological combat suit",
-      "status": "Experimental / incompatible",
-      "operator": "No compatible user — zero successful matches",
-      "ability": "Integrated Somatic Resonance: unlike conventional suits built around processed tissue modules, Vestige preserves a continuous humanoid biological architecture from the source specimen. It is designed to function as a second musculature, enhancing the wearer's movement, strength, sensory response and physical resilience as a single integrated system. No separate weapon is incorporated. These capabilities are theoretical; no human has successfully operated it.",
-      "strain": "Compatibility testing has produced no successful integration. The source tissue's coordinated neurological signature is fundamentally unlike existing KRCS interfaces. Human operational backlash is unknown; no confirmed safe release percentage exists.",
-      "restriction": "Tier III + X; exceptional research containment. No operator certification, human activation clearance or field deployment. Further testing requires R&D and medical approval.",
-      "image": "assets/armaments/ns-13.webp",
-      "compatibility": "ZERO SUCCESSFUL MATCHES",
-      "sourceMorphology": "Humanoid kaiju",
-      "configuration": "Full-body living biological suit; no separate weapon",
-      "researchNote": "Unique among the registered systems in preserving the source's humanoid whole-body architecture. A humanoid silhouette has not translated into human compatibility. No established operator, successful synchronisation or demonstrated human combat capability.",
-      "outlier": true
     }
   ],
   "standardArmaments": [

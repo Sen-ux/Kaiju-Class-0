@@ -1019,6 +1019,209 @@
       "image": "assets/armaments/ns-06.webp"
     }
   ],
+  "standardArmaments": [
+    {
+      "id": "STD-01",
+      "name": "Service rifle",
+      "category": "Ranged",
+      "issue": "General issue",
+      "type": "General-purpose suppression firearm",
+      "overview": "The dependable workhorse of KDC infantry, designed around routine KRCS integration, standardised biological components and straightforward servicing.",
+      "variants": "Standard infantry configuration",
+      "limitations": "General issue does not guarantee effectiveness against exceptionally resilient specimens.",
+      "examples": [
+        "06",
+        "09",
+        "20"
+      ],
+      "image": "assets/armaments/std-01.webp"
+    },
+    {
+      "id": "STD-02",
+      "name": "Compact rifle",
+      "category": "Ranged",
+      "issue": "General issue",
+      "type": "Mobile and rescue-support firearm",
+      "overview": "A compact anti-kaiju rifle family for personnel whose duties emphasise mobility, rescue and protective equipment.",
+      "variants": "Compact service configuration",
+      "limitations": "Reduced sustained suppression capacity compared with larger systems. Civilian protection remains the priority.",
+      "examples": [
+        "12"
+      ],
+      "image": "assets/armaments/std-02.webp"
+    },
+    {
+      "id": "STD-03",
+      "name": "Marksman rifle",
+      "category": "Ranged",
+      "issue": "Specialist issue",
+      "type": "Precision suppression firearm",
+      "overview": "A standard precision armament for trained marksmen and reconnaissance specialists, distinguished by reinforced biological components and observation equipment.",
+      "variants": "Standard marksman and light reconnaissance configurations",
+      "limitations": "Requires specialist certification and consistent judgement. A favourable RCP reading alone does not establish proficiency.",
+      "examples": [
+        "03",
+        "07"
+      ],
+      "image": "assets/armaments/std-03.webp"
+    },
+    {
+      "id": "STD-04",
+      "name": "Heavy marksman rifle",
+      "category": "Ranged",
+      "issue": "Specialist issue",
+      "type": "Heavy precision suppression firearm",
+      "overview": "A conventional heavy anti-kaiju rifle with a larger reinforced form and demanding operator interface, distinct from exceptional-core rifles.",
+      "variants": "Conventional heavy marksman configuration",
+      "limitations": "Higher equipment burden and physiological demand; applicable heavy-armament authorisation. Not a Numbered Series system.",
+      "examples": [
+        "27"
+      ],
+      "image": "assets/armaments/std-04.webp"
+    },
+    {
+      "id": "STD-05",
+      "name": "Heavy suppression shotgun",
+      "category": "Ranged",
+      "issue": "Specialist issue",
+      "type": "Heavy assault firearm",
+      "overview": "A robust biological armament family with substantial reinforced housing, associated with the KDC's heavy assault role.",
+      "variants": "Heavy suppression configuration",
+      "limitations": "Bulky equipment, fatigue and authorised-output limitations apply.",
+      "examples": [
+        "05"
+      ],
+      "image": "assets/armaments/std-05.webp"
+    },
+    {
+      "id": "STD-06",
+      "name": "Compact firearms",
+      "category": "Ranged",
+      "issue": "Specialist issue",
+      "type": "Biological sidearm family",
+      "overview": "Lightweight biological firearms for mobile personnel, available in paired configurations to certified specialists.",
+      "variants": "Single and paired compact configurations",
+      "limitations": "Limited sustained capacity relative to larger service systems; paired issue requires training.",
+      "examples": [
+        "11"
+      ],
+      "image": "assets/armaments/std-06.webp"
+    },
+    {
+      "id": "STD-07",
+      "name": "Biological blade",
+      "category": "Close quarters",
+      "issue": "General issue",
+      "type": "Biological cutting armament",
+      "overview": "A reinforced kaiju-derived blade family used by mobile infantry and general-purpose combatants. Utility versions fulfil routine equipment duties without unique biological powers.",
+      "variants": "Full-length combat and utility variants",
+      "limitations": "Subject to material wear, damage and operator fatigue.",
+      "examples": [
+        "08",
+        "09"
+      ],
+      "image": "assets/armaments/std-07.webp"
+    },
+    {
+      "id": "STD-08",
+      "name": "Twin biological blades",
+      "category": "Close quarters",
+      "issue": "Specialist issue",
+      "type": "Paired biological armaments",
+      "overview": "Matched standard biological blades for close-quarters specialists. Their capabilities rely on the operator and ordinary processed materials.",
+      "variants": "Paired blade configuration",
+      "limitations": "Requires coordination and endurance; does not reproduce personalised Crosswind or Numbered Series properties.",
+      "examples": [
+        "02"
+      ],
+      "image": "assets/armaments/std-08.webp"
+    },
+    {
+      "id": "STD-09",
+      "name": "Heavy biological battle axe",
+      "category": "Close quarters",
+      "issue": "Specialist issue",
+      "type": "Heavy biological assault armament",
+      "overview": "A substantial reinforced biological axe with a large silhouette characteristic of armaments for enhanced infantry.",
+      "variants": "Heavy axe configuration",
+      "limitations": "Equipment burden and fatigue require specialist proficiency. No guaranteed fortitude threshold.",
+      "examples": [
+        "01"
+      ],
+      "image": "assets/armaments/std-09.webp"
+    },
+    {
+      "id": "STD-10",
+      "name": "Biological combat spear",
+      "category": "Close quarters",
+      "issue": "Specialist issue",
+      "type": "Biological polearm",
+      "overview": "A standard biological polearm associated with precision assault personnel, distinguished by its extended profile and reinforced construction.",
+      "variants": "Standard combat spear configuration",
+      "limitations": "Subject to operator proficiency, equipment condition and operational restrictions.",
+      "examples": [
+        "10"
+      ],
+      "image": "assets/armaments/std-10.webp"
+    },
+    {
+      "id": "STD-11",
+      "name": "Paired biological tonfas",
+      "category": "Close quarters",
+      "issue": "Specialist issue",
+      "type": "Interception armaments",
+      "overview": "Compact paired biological armaments designed to complement the physical capabilities and mobility of a KRCS operator.",
+      "variants": "Paired tonfa configuration",
+      "limitations": "Requires specialist training; fatigue and equipment wear remain relevant.",
+      "examples": [
+        "28"
+      ],
+      "image": "assets/armaments/std-11.webp"
+    },
+    {
+      "id": "STD-12",
+      "name": "Reinforced biological gauntlets",
+      "category": "Close quarters",
+      "issue": "Specialist issue",
+      "type": "Reinforced hand and forearm equipment",
+      "overview": "A protective and reinforced armament family associated with close-combat personnel and training staff.",
+      "variants": "Reinforced training and combat configurations",
+      "limitations": "No kinetic accumulation or exceptional-core abilities associated with NS-04 Recoil.",
+      "examples": [
+        "21"
+      ],
+      "image": "assets/armaments/std-12.webp"
+    },
+    {
+      "id": "STD-13",
+      "name": "Suppression shield",
+      "category": "Protection & support",
+      "issue": "Specialist issue",
+      "type": "Defensive and rescue-support equipment",
+      "overview": "Reinforced biological protective equipment for defensive specialists and personnel supporting civilian rescue.",
+      "variants": "Full-size suppression shield and compact shield",
+      "limitations": "Protection is not absolute; equipment condition, endurance and incident severity remain relevant.",
+      "examples": [
+        "04",
+        "12"
+      ],
+      "image": "assets/armaments/std-13.webp"
+    },
+    {
+      "id": "STD-14",
+      "name": "Restraint launcher",
+      "category": "Protection & support",
+      "issue": "Specialist issue",
+      "type": "Containment-support armament",
+      "overview": "A standard specialist system intended for approved biological containment and coordinated support duties.",
+      "variants": "Standard restraint configuration",
+      "limitations": "Containment suitability depends on the specimen and authorised resources; command assessment remains necessary.",
+      "examples": [
+        "29"
+      ],
+      "image": "assets/armaments/std-14.webp"
+    }
+  ],
   "timeline": [
     [
       "1908",

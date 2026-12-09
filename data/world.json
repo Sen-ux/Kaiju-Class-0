@@ -1102,7 +1102,7 @@
   ],
   "standardArmaments": [
     {
-      "id": "STD-01",
+      "id": "SA-01",
       "name": "Service rifle",
       "category": "Ranged",
       "issue": "General issue",
@@ -1115,10 +1115,10 @@
         "09",
         "20"
       ],
-      "image": "assets/armaments/std-01.webp"
+      "image": "assets/armaments/sa-01.webp"
     },
     {
-      "id": "STD-02",
+      "id": "SA-02",
       "name": "Compact rifle",
       "category": "Ranged",
       "issue": "General issue",
@@ -1129,10 +1129,10 @@
       "examples": [
         "12"
       ],
-      "image": "assets/armaments/std-02.webp"
+      "image": "assets/armaments/sa-02.webp"
     },
     {
-      "id": "STD-03",
+      "id": "SA-03",
       "name": "Marksman rifle",
       "category": "Ranged",
       "issue": "Specialist issue",
@@ -1144,10 +1144,10 @@
         "03",
         "07"
       ],
-      "image": "assets/armaments/std-03.webp"
+      "image": "assets/armaments/sa-03.webp"
     },
     {
-      "id": "STD-04",
+      "id": "SA-04",
       "name": "Heavy marksman rifle",
       "category": "Ranged",
       "issue": "Specialist issue",
@@ -1158,10 +1158,10 @@
       "examples": [
         "27"
       ],
-      "image": "assets/armaments/std-04.webp"
+      "image": "assets/armaments/sa-04.webp"
     },
     {
-      "id": "STD-05",
+      "id": "SA-05",
       "name": "Heavy suppression shotgun",
       "category": "Ranged",
       "issue": "Specialist issue",
@@ -1172,10 +1172,10 @@
       "examples": [
         "05"
       ],
-      "image": "assets/armaments/std-05.webp"
+      "image": "assets/armaments/sa-05.webp"
     },
     {
-      "id": "STD-06",
+      "id": "SA-06",
       "name": "Compact firearms",
       "category": "Ranged",
       "issue": "Specialist issue",
@@ -1186,10 +1186,10 @@
       "examples": [
         "11"
       ],
-      "image": "assets/armaments/std-06.webp"
+      "image": "assets/armaments/sa-06.webp"
     },
     {
-      "id": "STD-07",
+      "id": "SA-07",
       "name": "Biological blade",
       "category": "Close quarters",
       "issue": "General issue",
@@ -1201,10 +1201,10 @@
         "08",
         "09"
       ],
-      "image": "assets/armaments/std-07.webp"
+      "image": "assets/armaments/sa-07.webp"
     },
     {
-      "id": "STD-08",
+      "id": "SA-08",
       "name": "Twin biological blades",
       "category": "Close quarters",
       "issue": "Specialist issue",
@@ -1215,10 +1215,10 @@
       "examples": [
         "02"
       ],
-      "image": "assets/armaments/std-08.webp"
+      "image": "assets/armaments/sa-08.webp"
     },
     {
-      "id": "STD-09",
+      "id": "SA-09",
       "name": "Heavy biological battle axe",
       "category": "Close quarters",
       "issue": "Specialist issue",
@@ -1229,10 +1229,10 @@
       "examples": [
         "01"
       ],
-      "image": "assets/armaments/std-09.webp"
+      "image": "assets/armaments/sa-09.webp"
     },
     {
-      "id": "STD-10",
+      "id": "SA-10",
       "name": "Biological combat spear",
       "category": "Close quarters",
       "issue": "Specialist issue",
@@ -1243,10 +1243,10 @@
       "examples": [
         "10"
       ],
-      "image": "assets/armaments/std-10.webp"
+      "image": "assets/armaments/sa-10.webp"
     },
     {
-      "id": "STD-11",
+      "id": "SA-11",
       "name": "Paired biological tonfas",
       "category": "Close quarters",
       "issue": "Specialist issue",
@@ -1257,10 +1257,10 @@
       "examples": [
         "28"
       ],
-      "image": "assets/armaments/std-11.webp"
+      "image": "assets/armaments/sa-11.webp"
     },
     {
-      "id": "STD-12",
+      "id": "SA-12",
       "name": "Reinforced biological gauntlets",
       "category": "Close quarters",
       "issue": "Specialist issue",
@@ -1271,10 +1271,10 @@
       "examples": [
         "21"
       ],
-      "image": "assets/armaments/std-12.webp"
+      "image": "assets/armaments/sa-12.webp"
     },
     {
-      "id": "STD-13",
+      "id": "SA-13",
       "name": "Suppression shield",
       "category": "Protection & support",
       "issue": "Specialist issue",
@@ -1286,10 +1286,10 @@
         "04",
         "12"
       ],
-      "image": "assets/armaments/std-13.webp"
+      "image": "assets/armaments/sa-13.webp"
     },
     {
-      "id": "STD-14",
+      "id": "SA-14",
       "name": "Restraint launcher",
       "category": "Protection & support",
       "issue": "Specialist issue",
@@ -1300,7 +1300,7 @@
       "examples": [
         "29"
       ],
-      "image": "assets/armaments/std-14.webp"
+      "image": "assets/armaments/sa-14.webp"
     }
   ],
   "timeline": [

@@ -12,3 +12,14 @@
 /* Keep the bold condensed title legible without changing its identity. */
 .hero h1 { letter-spacing: .025em; }
 .hero h1 em { letter-spacing: .005em; }
+
+/* Numbered Series operator register: visible on cards and expanded files. */
+.armament-operators{display:grid;gap:7px;margin:4px 0 14px;padding:10px 12px;background:#f1eee5;border:1px solid #d3cec3;border-left:3px solid #b48100;min-width:0}
+.armament-operators>div{display:grid;gap:3px;min-width:0}
+.armament-operators dt{font:700 9px/1.4 var(--mono,monospace);letter-spacing:.075em;text-transform:uppercase;color:#67645e}
+.armament-operators dd{margin:0;color:#171717;font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.armament-operators>div+div{border-top:1px solid #d3cec3;padding-top:7px}
+.armament-operators>div+div dd{font-size:12px;font-weight:600;color:#67645e}
+.armament-operators.is-classified{background:#222526;border-color:#222526;border-left-color:#ffc400}
+.armament-operators.is-classified dt{color:#d5d2c9}
+.armament-operators.is-classified dd{font:700 14px/1.4 var(--mono,monospace);letter-spacing:.09em;color:#ffc400}

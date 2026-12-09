@@ -47,3 +47,13 @@
 .standard-examples span{font:700 9px/1.4 var(--mono);letter-spacing:.055em;color:var(--muted)}
 .standard-examples strong{font-size:12px;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:600px){.standard-family>summary{grid-template-columns:34px minmax(0,1fr) auto 24px;gap:8px;padding:10px}.standard-family-code{height:36px;font-size:17px}.standard-family-copy strong{font-size:13px}.standard-family-copy small{font-size:9px}.standard-family-count{font-size:14px}.standard-family-toggle{width:24px;height:24px}.standard-family-content{padding:10px}}
+
+/* Exceptional compatibility records are displayed separately from operator status. */
+.numbered-intro{max-width:900px;color:var(--muted);font-size:14px;margin:0 0 20px}
+.numbered-compatibility{display:grid;gap:4px;margin:0 0 12px;padding:9px 11px;border:1px solid #d3cec3;border-left:3px solid #7d7c73;background:#f1eee5}
+.numbered-compatibility span{font:700 9px/1.4 var(--mono);letter-spacing:.07em;color:#67645e}
+.numbered-compatibility strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.numbered-outlier-compatibility{background:#222526;border-color:#222526;border-left-color:#ffc400;color:#ffc400}
+.numbered-outlier-compatibility span{color:#d5d2c9}
+.numbered-outlier-compatibility strong{font:700 13px/1.45 var(--mono);letter-spacing:.06em}
+#armament-list .numbered-outlier{border-bottom-color:#b48100}

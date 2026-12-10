@@ -55,7 +55,7 @@ function shell(){
  });
  selectSettings();dlg.querySelector('.sv-top-actions [data-v=settings]').setAttribute('aria-expanded','false');
 }
-function load(){return library||(library=Promise.all([import('./vendor/three.module.min.js'),import('./site-scape.js?v=sim15'),fetch('data/site-geography.json?v=1').then(r=>{if(!r.ok)throw Error('Regional context unavailable');return r.json();}).catch(()=>({profiles:{},unavailable:true})),fetch('data/recruit-field-reports.json?v=1').then(r=>{if(!r.ok)throw Error('Field previews unavailable');return r.json();}).catch(()=>({records:[],profiles:{}})),fetch('data/kdc-facilities.json?v=1').then(r=>{if(!r.ok)throw Error('Facility directory unavailable');return r.json();}).catch(()=>({facilities:[]})),fetch('data/kdc-bases.json?v=20261208-nkir1').then(r=>{if(!r.ok)throw Error('Base directory unavailable');return r.json();}).catch(()=>({bases:[]})),fetch('data/site-designs.json?v=1').then(r=>{if(!r.ok)throw Error('Scene design profiles unavailable');return r.json();}).catch(()=>({profiles:{}}))]).catch(e=>{library=null;throw e;}));}
+function load(){return library||(library=Promise.all([import('./vendor/three.module.min.js'),import('./site-scape.js?v=sim15'),fetch('data/site-geography.json?v=1').then(r=>{if(!r.ok)throw Error('Regional context unavailable');return r.json();}).catch(()=>({profiles:{},unavailable:true})),fetch('data/recruit-field-reports.json?v=1').then(r=>{if(!r.ok)throw Error('Field previews unavailable');return r.json();}).catch(()=>({records:[],profiles:{}})),fetch('data/kdc-facilities.json?v=2').then(r=>{if(!r.ok)throw Error('Facility directory unavailable');return r.json();}).catch(()=>({facilities:[]})),fetch('data/kdc-bases.json?v=20261208-nkir1').then(r=>{if(!r.ok)throw Error('Base directory unavailable');return r.json();}).catch(()=>({bases:[]})),fetch('data/site-designs.json?v=1').then(r=>{if(!r.ok)throw Error('Scene design profiles unavailable');return r.json();}).catch(()=>({profiles:{}}))]).catch(e=>{library=null;throw e;}));}
 function stop(){
  if(!run)return;const v=run;run=null;cancelAnimationFrame(v.raf);v.off.forEach(f=>f());const geometry=new Set(),materials=new Set();
  v.scene.traverse(o=>{if(o.geometry)geometry.add(o.geometry);for(const m of [].concat(o.material||[]))materials.add(m);if(o.isInstancedMesh)o.dispose?.();});
@@ -73,7 +73,7 @@ async function open(id,from,opt={}){
   const facility=(FACILITIES.facilities||[]).find(x=>x.id===id),base=facility?(BASES.bases||[]).find(b=>b.division_id===facility.division_id):null;
   let r,S;
   if(facility&&base){
-   const F=await import('./facility-scape.js?v=1');if(token!==serial||!dlg.open)return;
+   const F=await import('./facility-scape.js?v=2');if(token!==serial||!dlg.open)return;
    r={id,location:facility.type==='training'?base.name+' / '+facility.theme:base.name,year:2038};
    S=F.buildFacility(T,facility,base);
   }else{
@@ -175,6 +175,7 @@ async function open(id,from,opt={}){
    $('sv-site-meta').textContent=facility.id+' · '+base.area+' · '+(facility.type==='training'?'RESTRICTED EXERCISE AREA':'DIVISION '+base.division_id);
    $('nk-site-info').innerHTML='<div class="sv-geo-context"><small>PUBLIC ARCHITECTURAL OVERVIEW</small><b>'+esc(facility.theme)+'</b><span>'+esc(facility.description)+'</span></div>'+
    (facility.type==='training'?'<div class="sv-training"><small>RESTRICTED LIVE TRAINING</small><b>Maximum Fortitude 5.0</b><span>Ordinary exercises use minor captured specimens. Higher-fortitude exercises require separate approval and instructor supervision.</span><small>Empty exercise scene; no live specimen or containment details displayed.</small></div>':'<div class="sv-geo-context"><small>DIVISION RESPONSIBILITY</small><b>'+esc(base.role)+'</b><span>Unique stylised campus inspired by KDC concept architecture.</span></div>')+
+   (S.campusStats?'<div class="sv-geo-context"><small>CAMPUS ARCHITECTURE</small><b>'+esc(S.campusStats.layout)+'</b><span>'+n(S.campusStats.buildings)+' principal buildings · '+n(S.campusStats.gardens)+' landscaped gardens · '+n(S.campusStats.trees)+' modelled campus trees</span><span>Pedestrian pathways, practice-range scenery and NKDN sensor pavilion.</span></div>':'')+
    '<div class="sv-geo-context"><small>EXPLORE THE RECONSTRUCTION</small><span>Overview fits the larger campus. Street and top-down controls are available.</span></div>'+S.markers.map(p=>'<button type="button" class="sv-unit-link" data-facility-focus="'+esc(p.id)+'"><span>'+esc(p.name)+'</span><b>↗</b></button>').join('');
   }else $('nk-site-info').innerHTML='<div class="sv-stats"><div><small>FORTITUDE</small><b>'+esc(r.fortitude==null?'—':r.fortitude.toFixed(1))+'</b></div><div><small>NEUTRALISED</small><b>'+esc(r.neutralised_count??'—')+'</b></div><div><small>RESPONSE UNITS</small><b>'+S.positions.length+'</b></div></div>'+
    '<div class="sv-legend"><span><i class="sv-ok"></i>'+c.ok+' intact</span><span><i class="sv-hit"></i>'+c.hit+' damaged</span><span><i class="sv-ruin"></i>'+c.ruin+' collapsed</span></div><small class="sv-muted">Generated structures, not archived building totals.</small>'+

@@ -10,7 +10,7 @@
       "division_id": "01",
       "type": "base",
       "theme": "Metropolitan command campus",
-      "description": "Dense skyline-facing multi-block command complex with stacked dark-grey towers, roof terraces and yellow KDC insignia.",
+      "description": "Dense terraced metropolitan complex with 21 individually modelled principal buildings, multi-storey command towers, roof platforms, skybridges and landscaped courtyards. Includes a fictional practice area and NKDN sensor pavilion.",
       "landscape": "metro"
     },
     {
@@ -27,7 +27,7 @@
       "division_id": "02",
       "type": "base",
       "theme": "Heavy-response industrial campus",
-      "description": "Broad reinforced low-rise halls, large workshop forms and a substantial administration block.",
+      "description": "Linear industrial campus with 16 principal buildings, broad assembly and workshop halls, distinctive roof forms and landscaped pedestrian corridors. Includes a fictional practice area and NKDN sensor pavilion.",
       "landscape": "industrial"
     },
     {
@@ -44,7 +44,7 @@
       "division_id": "03",
       "type": "base",
       "theme": "Training and urban rescue academy",
-      "description": "Interconnected academic, accommodation and instruction buildings, with courtyards and roof platforms.",
+      "description": "Courtyard academy with 16 principal buildings, instruction and accommodation wings, interconnected pavilions and garden spaces. Includes a fictional practice area and NKDN sensor pavilion.",
       "landscape": "suburban"
     },
     {
@@ -61,7 +61,7 @@
       "division_id": "04",
       "type": "base",
       "theme": "Central reconnaissance campus",
-      "description": "Stepped modern research and operations buildings, landscaped plazas and broad roof forms.",
+      "description": "Staggered reconnaissance terraces with 16 principal buildings, stepped research pavilions, wooded surroundings and irregular planted courts. Includes a fictional practice area and NKDN sensor pavilion.",
       "landscape": "hills"
     },
     {
@@ -78,7 +78,7 @@
       "division_id": "05",
       "type": "base",
       "theme": "Maritime waterfront campus",
-      "description": "Long waterfront blocks, harbour-inspired architecture and coastal skyline.",
+      "description": "Asymmetric waterfront complex with 17 principal buildings, coastal industrial halls, maritime administration and landscaped pedestrian routes. Includes a fictional practice area and NKDN sensor pavilion.",
       "landscape": "coastal"
     },
     {
@@ -95,7 +95,7 @@
       "division_id": "06",
       "type": "base",
       "theme": "Northern biological research campus",
-      "description": "Compact dark-grey research pavilions, forested surroundings and mountain silhouettes.",
+      "description": "Woodland research village with 17 principal buildings, research pavilions, mountain backdrop and green corridors. Includes a fictional practice area and NKDN sensor pavilion.",
       "landscape": "mountain"
     },
     {

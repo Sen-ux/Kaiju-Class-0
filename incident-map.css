@@ -70,3 +70,122 @@ body.nk-map-open{overflow:hidden}#nkir .nk-fullscreen{position:fixed;inset:12px;
 #nkir:has(#nk-terrain-on:not(:checked)) .nk-terrain{display:none}
 #nkir:has(#nk-terrain-on:checked) .nk-land{fill:transparent;stroke:#e8f0ea;stroke-opacity:.45}
 #nkir:has(#nk-terrain-on:checked) .nk-urban{fill-opacity:.35}
+
+/* Site view and zoom-to-enter */
+#nk-site{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#050b12;color:#f3f0e9;overflow:hidden}
+#nk-site[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.nk-site-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:#101112;border-bottom:2px solid #ffc400;font:12px var(--mono,monospace)}
+.nk-site-bar strong{color:#ffc400}
+.nk-site-bar button{min-height:40px;min-width:44px;padding:6px 12px;background:#171717;color:#f3f0e9;border:1px solid #777;font:inherit;cursor:pointer}
+#nk-site-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#nk-site-info{position:absolute;left:12px;bottom:12px;max-width:min(340px,75vw);padding:10px 12px;background:#101112ee;border:1px solid #ffc400;font:12px/1.5 var(--mono,monospace)}
+#nk-site :focus-visible{outline:3px solid #ffc400}
+
+.nk-dive,.nk-site-exit{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:grid;gap:5px;width:min(320px,86%);padding:8px 12px;background:#101112f2;border:1px solid #ffc400;color:#f3f0e9;font:12px var(--mono,monospace);text-align:center;z-index:4}
+.nk-dive[hidden],.nk-site-exit[hidden]{display:none}
+.nk-dive i,.nk-site-exit i{display:block;height:6px;background:#2c3b44}.nk-dive em,.nk-site-exit em{display:block;height:100%;width:0;background:#ffc400}
+
+/* Site view: clearer controls, free camera pad, tighter zoom range */
+#nk-site .nk-site-bar{display:grid;gap:4px;padding:10px 14px 8px;border-bottom:3px solid #ffc400}
+.nk-site-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nk-site-views{display:flex;gap:6px;flex-wrap:wrap}
+#nk-site .nk-site-bar button{min-height:48px;min-width:48px;padding:8px 16px;font:700 13px var(--mono,monospace);letter-spacing:1px;text-transform:uppercase;background:#1d2022;color:#f3f0e9;border:2px solid #8a9296}
+#nk-site .nk-site-views button[aria-pressed=true]{background:#ffc400;color:#111;border-color:#ffc400}
+#nk-site .nk-site-bar .nk-site-exit-btn{margin-left:auto;background:#ff5a3c;color:#111;border-color:#ffd0c4}
+.nk-site-bar small{font:11px var(--mono,monospace);color:#aab4b8}
+#nk-site-hud{position:absolute;left:12px;bottom:12px;display:grid;gap:8px;max-width:min(400px,calc(100vw - 170px))}
+#nk-site #nk-site-info{position:static;max-width:none}
+#nk-site-help{padding:6px 10px;background:#101112ee;border:1px solid #6d7478;font:11px/1.45 var(--mono,monospace);color:#cfd6d9}
+#nk-site-pad{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,58px);grid-template-areas:". f ." "l b r";gap:6px;touch-action:none}
+#nk-site-pad[hidden]{display:none}
+#nk-site-pad button{width:58px;height:58px;font-size:20px;background:#101112e8;color:#ffc400;border:2px solid #ffc400;touch-action:none}
+#nk-site-pad [data-hold=f]{grid-area:f}#nk-site-pad [data-hold=l]{grid-area:l}#nk-site-pad [data-hold=b]{grid-area:b}#nk-site-pad [data-hold=r]{grid-area:r}
+
+/* Persistent 3D reconstruction hint, visible in normal and expanded map views. */
+#nkir .nk-3d-tip{display:flex;align-items:center;gap:9px;margin:0 0 9px;padding:10px 12px;border:1px solid #49514b;border-left:3px solid #ffc400;background:#22282b;color:#ffc400;font-size:12px;line-height:1.5;min-width:0}
+#nkir .nk-3d-tip svg{flex:0 0 19px;display:block}
+#nkir .nk-3d-tip span{min-width:0}
+#nkir .nk-3d-tip strong{color:#f4f1e7;font-size:12px;font-weight:700}
+#nkir .nk-3d-tip small{color:#bec9cd;font-size:11px;line-height:1.5}
+@media(max-width:600px){#nkir .nk-3d-tip{align-items:flex-start;padding:8px 10px}#nkir .nk-3d-tip small{display:block;margin-top:3px}}
+
+/* Explicitly optional story-relative field previews. */
+#nkir .nk-field-preview{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:11px 13px;border:1px solid #80a77e70;border-left:3px solid #b7e5ad;background:#a5d69b0b;color:#dcebd9;cursor:pointer}
+#nkir .nk-field-preview input{accent-color:#b7e5ad;flex:0 0 auto;margin-top:3px}
+#nkir .nk-field-preview span{display:grid;gap:3px}
+#nkir .nk-field-preview strong{font-size:12px;font-weight:700;color:#c9edc0}
+#nkir .nk-field-preview small{font-size:11px;color:#aebeb0;line-height:1.5}
+
+/* Unified threat-class markers and matching fortitude rail. */
+#nkir .nk-grad{background:none;isolation:isolate}
+#nkir .nk-grad::before{content:"";position:absolute;inset:0 auto 0 0;width:12px;border-radius:7px;background:linear-gradient(to top,var(--nk-f-minor,#9db1bb) 0% 30%,var(--nk-f-standard,#ffc400) 30% 50%,var(--nk-f-greater,#eea45f) 50% 70%,var(--nk-f-disaster,#eb7839) 70% 80%,var(--nk-f-catastrophe,#e36368) 80% 90%,var(--nk-f-calamity,#c3a6f5) 90% 100%);box-shadow:0 0 0 1px #ffffff22}
+#nkir .nk-grad span{left:19px;border-bottom:1px solid #ffffff2b;padding-bottom:2px;line-height:1.2;font-weight:500}
+#nkir .nk-grad span:nth-child(1){color:var(--nk-f-minor,#9db1bb)}
+#nkir .nk-grad span:nth-child(2){color:var(--nk-f-standard,#ffc400)}
+#nkir .nk-grad span:nth-child(3){color:var(--nk-f-greater,#eea45f)}
+#nkir .nk-grad span:nth-child(4){color:var(--nk-f-disaster,#eb7839)}
+#nkir .nk-grad span:nth-child(5){color:var(--nk-f-catastrophe,#e36368)}
+#nkir .nk-grad span:nth-child(6),#nkir .nk-grad span:nth-child(7){color:var(--nk-f-calamity,#c3a6f5)}
+#nkir .nk-incident-pin{transition:filter .16s ease}
+#nkir .nk-incident-pin:hover,#nkir .nk-incident-pin:focus-visible{filter:drop-shadow(0 0 5px var(--pin,#fff)) brightness(1.13)}
+#nkir .nk-incident-pin:hover .nk-core,#nkir .nk-incident-pin:focus-visible .nk-core{stroke:#fff;stroke-width:1.4}
+#nkir .nk-incident-pin:hover .nk-pin-ring,#nkir .nk-incident-pin:focus-visible .nk-pin-ring,#nkir .nk-pin-selected .nk-pin-ring{stroke-width:2.4}
+@media(prefers-reduced-motion:reduce){#nkir .nk-incident-pin{transition:none}}
+
+/* Fictional facilities and regional NKDN / Central Command overview. */
+#nkir .nk-training-pin,#nkir .nk-network-pin{cursor:pointer;transition:filter .16s ease}
+#nkir .nk-training-pin:hover,#nkir .nk-training-pin:focus-visible{filter:drop-shadow(0 0 6px #f3b478) brightness(1.12)}
+#nkir .nk-network-pin:hover,#nkir .nk-network-pin:focus-visible{filter:drop-shadow(0 0 6px #83d9ed) brightness(1.12)}
+#nkir .nk-facility-report{margin-top:16px;padding:13px 15px;border:1px solid #d5b56b40;background:#e7ba4e08;border-radius:8px}
+#nkir .nk-facility-report h4{margin:5px 0 7px;color:#f5e6c5}
+#nkir .nk-facility-report p{color:#c9d2d6;line-height:1.55}
+#nkir .nk-network-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0;padding:12px;border:1px solid #83d9ed44;background:#83d9ed0a;border-radius:8px}
+#nkir .nk-network-flow span{padding:7px 9px;background:#132c38;border:1px solid #83d9ed35;border-radius:5px;color:#d0f1f7;font-size:11px;font-weight:600}
+#nkir .nk-network-flow i{font-style:normal;color:#83d9ed}
+@media(prefers-reduced-motion:reduce){#nkir .nk-training-pin,#nkir .nk-network-pin{transition:none}}
+
+
+/* KDC map controls: native switches with a compact, modern instrument-panel treatment. */
+#nkir .nk-overlay-controls{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px;padding:10px 0 15px;margin:0;color:#dce5e8;font-size:12px}
+#nkir .nk-control-group{min-width:0;padding:11px 12px;background:#1b272e;border:1px solid #3a4c55;border-radius:10px}
+#nkir .nk-control-group h4{font:700 10px/1.3 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#adc0c9;margin:0 0 9px}
+#nkir .nk-layer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px}
+#nkir .nk-layer-control{position:relative;display:flex;min-width:0;min-height:40px;align-items:center;justify-content:space-between;gap:9px;padding:8px 9px;border:1px solid #42535c;border-radius:7px;background:#142129;cursor:pointer;transition:background .16s,border-color .16s}
+#nkir .nk-layer-name{min-width:0;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#nkir .nk-layer-control input[type=checkbox]{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#nkir .nk-layer-toggle{position:relative;flex:0 0 36px;width:36px;height:20px;border:1px solid #647781;border-radius:12px;background:#34444e;pointer-events:none;transition:background .16s,border-color .16s}
+#nkir .nk-layer-toggle::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#c0cdd2;transition:transform .16s ease,background .16s}
+#nkir .nk-layer-control:has(input:checked){border-color:#8c773d;background:#282b25}
+#nkir .nk-layer-control input:checked~.nk-layer-toggle{background:#ffc400;border-color:#ffc400}
+#nkir .nk-layer-control input:checked~.nk-layer-toggle::after{transform:translateX(16px);background:#202321}
+#nkir .nk-layer-control:hover:not(:has(input:disabled)){border-color:#b49a58;background:#293438}
+#nkir .nk-layer-control:has(input:focus-visible){outline:2px solid #ffc400;outline-offset:2px}
+#nkir .nk-layer-control:has(input:disabled){opacity:.48;cursor:not-allowed}
+#nkir .nk-layer-control input:disabled{cursor:not-allowed}
+#nkir .nk-brightness{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 9px;align-items:center;padding:8px 10px 5px;border:1px solid #42535c;border-radius:7px;background:#142129}
+#nkir .nk-brightness label{font-weight:600;cursor:default}
+#nkir .nk-brightness output{font:700 12px/1.4 var(--mono,monospace);color:#ffda68;font-variant-numeric:tabular-nums}
+#nkir .nk-brightness input[type=range]{--nk-bright-progress:60%;grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:28px;margin:0;padding:0;border:0;border-radius:5px;background:transparent;accent-color:#ffc400;cursor:pointer}
+#nkir .nk-brightness input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#ffc400 var(--nk-bright-progress),#42535c var(--nk-bright-progress))}
+#nkir .nk-brightness input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border:2px solid #ffdb67;border-radius:50%;background:#ffc400;box-shadow:0 0 0 2px #172329}
+#nkir .nk-brightness input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#42535c}
+#nkir .nk-brightness input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:#ffc400}
+#nkir .nk-brightness input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #ffdb67;border-radius:50%;background:#ffc400;box-shadow:0 0 0 2px #172329}
+#nkir .nk-brightness:has(input:disabled){opacity:.48}
+#nkir .nk-brightness input:disabled{cursor:not-allowed}
+#nkir .nk-brightness-ticks{grid-column:1/-1;display:flex;justify-content:space-between;color:#a7bac4;font:10px/1.2 var(--mono,monospace)}
+@media(max-width:900px){#nkir .nk-overlay-controls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#nkir .nk-control-group{padding:9px}#nkir .nk-layer-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}#nkir .nk-layer-control{min-height:44px;padding:7px;gap:5px}#nkir .nk-layer-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#nkir .nk-layer-control,#nkir .nk-layer-toggle,#nkir .nk-layer-toggle::after{transition:none}}
+@media(forced-colors:active){#nkir .nk-layer-control input[type=checkbox]{position:static;opacity:1;width:18px;height:18px;flex:0 0 18px}#nkir .nk-layer-toggle{display:none}#nkir .nk-brightness input[type=range]{appearance:auto;-webkit-appearance:auto}}
+
+/* Balance the five operational switches across two complete rows. */
+#nkir .nk-control-group:first-child .nk-layer-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#nkir .nk-control-group:first-child .nk-layer-control{grid-column:span 2}
+#nkir .nk-control-group:first-child .nk-layer-control:nth-child(n+4){grid-column:span 3}
+@media(max-width:600px){
+ #nkir .nk-control-group:first-child .nk-layer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #nkir .nk-control-group:first-child .nk-layer-control:nth-child(n){grid-column:span 1}
+ #nkir .nk-control-group:first-child .nk-layer-control:last-child{grid-column:1/-1}
+}
+@media(max-width:350px){#nkir .nk-control-group:first-child .nk-layer-grid{grid-template-columns:minmax(0,1fr)}}

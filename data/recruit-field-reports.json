@@ -1,0 +1,748 @@
+{
+  "note": "Optional 2038 post-enlistment examples. Excluded from the 1908–2037 historical archive and suppression total. P07 conditional, not guaranteed canon.",
+  "records": [
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.602,
+        35.665
+      ],
+      "domain": "inland",
+      "fortitude": 1.8,
+      "morphology": "Small quadrupedal kaiju",
+      "primary_specimens": 1,
+      "secondary_organisms": 0,
+      "neutralised_count": 1,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Orange",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 180000,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "Minor street furniture damage.",
+      "recovery_authority": "Kaidō Environmental Services",
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "urban"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Maki Senda",
+        "Squad 01 — Vanguard (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P01",
+      "year": 2038,
+      "location": "Western Tokyo — supervised commercial response",
+      "summary": "Following successful enlistment and field-readiness assessment at Kisaragi Base, Vanguard accompanies Maki Senda and a regular Third Division detail on a minor commercial-area incursion. The specimen is neutralised under instructor supervision; no independent recruit command.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. Field approval and instructor supervision required.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 01 — Vanguard",
+        "squadNumber": 1,
+        "members": [
+          {
+            "id": "01",
+            "name": "Akari Kuze"
+          },
+          {
+            "id": "02",
+            "name": "Renji Asakura"
+          },
+          {
+            "id": "03",
+            "name": "Mio Tachibana"
+          }
+        ],
+        "trainer": "Maki Senda",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": null,
+        "numberedNote": "Conventional SA armaments only",
+        "conditional": false
+      }
+    },
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.486,
+        35.692
+      ],
+      "domain": "inland",
+      "fortitude": 1.2,
+      "morphology": "Detached host parasite cluster",
+      "primary_specimens": 1,
+      "secondary_organisms": 2,
+      "neutralised_count": 3,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Orange",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 0,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "No recorded direct damage.",
+      "recovery_authority": null,
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "suburban"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Tatsuo Kanda",
+        "Squad 02 — Bastion (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P02",
+      "year": 2038,
+      "location": "Western Tokyo — residential service area",
+      "summary": "Bastion joins a supervised Third Division response after qualifying for field assignments. Tatsuo Kanda oversees the probationary officers and regular responders remain responsible for the incident. The associated organisms are cleared without recorded direct property damage.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. Field approval and instructor supervision required.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 02 — Bastion",
+        "squadNumber": 2,
+        "members": [
+          {
+            "id": "04",
+            "name": "Daichi Morisawa"
+          },
+          {
+            "id": "05",
+            "name": "Rikka Tsunemori"
+          },
+          {
+            "id": "06",
+            "name": "Sōta Ibuki"
+          }
+        ],
+        "trainer": "Tatsuo Kanda",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": null,
+        "numberedNote": "Conventional SA armaments only",
+        "conditional": false
+      }
+    },
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.249,
+        35.747
+      ],
+      "domain": "inland",
+      "fortitude": 2.2,
+      "morphology": "Small woodland predator",
+      "primary_specimens": 1,
+      "secondary_organisms": 0,
+      "neutralised_count": 1,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Orange",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 460000,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "Minor forestry equipment damage.",
+      "recovery_authority": "Kaidō Environmental Services",
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "woodland"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Reiji Hamada",
+        "Squad 03 — Reconnaissance (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P03",
+      "year": 2038,
+      "location": "Western Tokyo — woodland fringe",
+      "summary": "Reconnaissance accompanies Reiji Hamada and a regular response unit for a supervised woodland assignment after enlistment. The encounter is resolved before reaching populated property, with no independent deployment of the probationary squad.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. Field approval and instructor supervision required.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 03 — Reconnaissance",
+        "squadNumber": 3,
+        "members": [
+          {
+            "id": "07",
+            "name": "Natsume Kiryū"
+          },
+          {
+            "id": "08",
+            "name": "Haruto Saegusa"
+          },
+          {
+            "id": "09",
+            "name": "Kei Arakida"
+          }
+        ],
+        "trainer": "Reiji Hamada",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": null,
+        "numberedNote": "Conventional SA armaments only",
+        "conditional": false
+      }
+    },
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.439,
+        35.718
+      ],
+      "domain": "inland",
+      "fortitude": 2.6,
+      "morphology": "Agile juvenile kaiju",
+      "primary_specimens": 1,
+      "secondary_organisms": 1,
+      "neutralised_count": 2,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Orange",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 2100000,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "Local loading-yard and service equipment damage.",
+      "recovery_authority": "Kaidō Environmental Services",
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "industrial"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Maki Senda",
+        "Squad 04 — Wildcards (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P04",
+      "year": 2038,
+      "location": "Western Tokyo — municipal distribution yard",
+      "summary": "Wildcards accompanies Maki Senda during an approved probationary field assignment. Regular Third Division personnel retain overall command. The primary specimen and secondary organism are neutralised; the recovery contractor receives the site after clearance.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. Field approval and instructor supervision required.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 04 — Wildcards",
+        "squadNumber": 4,
+        "members": [
+          {
+            "id": "10",
+            "name": "Shiori Amamiya"
+          },
+          {
+            "id": "11",
+            "name": "Tōma Inukai"
+          },
+          {
+            "id": "12",
+            "name": "Yuna Mikage"
+          }
+        ],
+        "trainer": "Maki Senda",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": null,
+        "numberedNote": "Conventional SA armaments only",
+        "conditional": false
+      }
+    },
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.541,
+        35.735
+      ],
+      "domain": "inland",
+      "fortitude": 2.4,
+      "morphology": "Small shell-bearing predator",
+      "primary_specimens": 1,
+      "secondary_organisms": 0,
+      "neutralised_count": 1,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Orange",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 850000,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "Minor damage to warehouse access infrastructure.",
+      "recovery_authority": "Kaidō Environmental Services",
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "industrial"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Tatsuo Kanda",
+        "Squad 05 — Irregulars (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P05",
+      "year": 2038,
+      "location": "Western Tokyo — warehouse access road",
+      "summary": "Irregulars attends an instructor-supervised minor incursion following field-readiness approval. The squad uses conventional SA equipment only, including its standard heavy marksman rifle. No Numbered Series compatibility, certification or assignment is assumed.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. Field approval and instructor supervision required.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 05 — Irregulars",
+        "squadNumber": 5,
+        "members": [
+          {
+            "id": "27",
+            "name": "Nao Fuyutsuki"
+          },
+          {
+            "id": "28",
+            "name": "Kohaku Mizuhara"
+          },
+          {
+            "id": "29",
+            "name": "Fumika Arai"
+          }
+        ],
+        "trainer": "Tatsuo Kanda",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": null,
+        "numberedNote": "Conventional SA armaments only",
+        "conditional": false
+      }
+    },
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.625,
+        35.724
+      ],
+      "domain": "inland",
+      "fortitude": 4.4,
+      "morphology": "Fast-moving quadruped with associated organisms",
+      "primary_specimens": 1,
+      "secondary_organisms": 2,
+      "neutralised_count": 3,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Escalated — conditional example",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [
+        "NS-08 Lattice"
+      ],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 38000000,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "Local commercial damage and temporary access restrictions.",
+      "recovery_authority": "Kaidō Environmental Services",
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "urban"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Reiji Hamada",
+        "Squad 03 — Reconnaissance (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments",
+        "NS-08 Lattice (separate authorisation)"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P06",
+      "year": 2038,
+      "location": "Western Tokyo — escalated urban incident",
+      "summary": "An initially routine supervised assignment develops into a higher-fortitude incident. Regular Third Division personnel assume responsibility, and Reconnaissance remains under Reiji Hamada's supervision. A certified NS-08 Lattice operator receives appropriate clearance; recruits have no Numbered Series assignment.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. Certified Third Division operator (name not publicly listed); command-authorised deployment and activation. The probationary squad does not operate the system.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 03 — Reconnaissance",
+        "squadNumber": 3,
+        "members": [
+          {
+            "id": "07",
+            "name": "Natsume Kiryū"
+          },
+          {
+            "id": "08",
+            "name": "Haruto Saegusa"
+          },
+          {
+            "id": "09",
+            "name": "Kei Arakida"
+          }
+        ],
+        "trainer": "Reiji Hamada",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": "NS-08 Lattice",
+        "numberedNote": "Certified Third Division operator (name not publicly listed); command-authorised deployment and activation. The probationary squad does not operate the system.",
+        "conditional": false
+      }
+    },
+    {
+      "date": null,
+      "prefecture": "Tokyo",
+      "coordinates": [
+        139.368,
+        35.688
+      ],
+      "domain": "inland",
+      "fortitude": 6.3,
+      "morphology": "Rapidly escalating heavy biological organism",
+      "primary_specimens": 1,
+      "secondary_organisms": 1,
+      "neutralised_count": 2,
+      "detection_source": "NKDN / Central Command",
+      "alert_level": "Escalated — conditional example",
+      "response_seconds": null,
+      "suppression_seconds": null,
+      "numbered_series_deployed": [
+        "NS-06 Stillpoint"
+      ],
+      "archive_id": null,
+      "core_derived_series": null,
+      "before_landfall": null,
+      "civilian_fatalities": null,
+      "civilian_injuries": null,
+      "responder_fatalities": null,
+      "responder_injuries": null,
+      "evacuated": null,
+      "displaced": null,
+      "remaining_displaced": null,
+      "displacement_as_of": null,
+      "residential_damaged": null,
+      "residential_destroyed": null,
+      "direct_destruction_jpy_2038": 290000000,
+      "suppression_damage_subset_jpy_2038": null,
+      "recovery_jpy_2038": null,
+      "indirect_losses_jpy_2038": null,
+      "total_economic_impact_jpy_2038": null,
+      "nominal_damage_jpy": null,
+      "nominal_price_year": null,
+      "price_basis": "Illustrative 2038 yen, excluded from historical totals.",
+      "infrastructure_summary": "Substantial industrial structural damage in this conditional reconstruction.",
+      "recovery_authority": "Kaidō Environmental Services",
+      "reopening_date": null,
+      "record_type": "incident",
+      "date_precision": "year",
+      "report_status": "Illustrative post-enlistment field report — not established history",
+      "spatial_precision": "Approximate fictional example location",
+      "environment": [
+        "inland",
+        "industrial"
+      ],
+      "responding_divisions": [
+        "03"
+      ],
+      "responding_organisations": [
+        "Third Division — Kisaragi",
+        "Training / Tatsuo Kanda",
+        "Squad 05 — Irregulars (supervised probationary assignment)",
+        "Municipal emergency services"
+      ],
+      "deployed_armaments": [
+        "Standard biological armaments",
+        "NS-06 Stillpoint (separate authorisation)"
+      ],
+      "outcome": "neutralised",
+      "id": "NKIR-2038-P07",
+      "year": 2038,
+      "location": "Western Tokyo — exceptional emergency response",
+      "summary": "Conditional later-story scenario, not a guaranteed event or outcome of the Recruit opening. A supervised assignment escalates unexpectedly; the probationary squad remains under Tatsuo Kanda and senior responders take command. Only if all experimental-system approvals have independently been obtained is NS-06 deployment recorded. Operator identity remains classified; no routine possession or recruitment-stage compatibility is implied.",
+      "verification_notes": "Optional post-enlistment scenario preview; not a fixed story event, public opening canon or historical count. No player character or compulsory participation implied. CLASSIFIED operator. Conditional later-story example only: compatibility confirmed, operator certification, R&D stability review, medical approval, senior-command deployment authorisation and separate Central Command activation clearance. Secure custody resumes after use. No identity or standing recruit clearance disclosed.",
+      "preview": true,
+      "training": {
+        "cohort": 2038,
+        "squad": "Squad 05 — Irregulars",
+        "squadNumber": 5,
+        "members": [
+          {
+            "id": "27",
+            "name": "Nao Fuyutsuki"
+          },
+          {
+            "id": "28",
+            "name": "Kohaku Mizuhara"
+          },
+          {
+            "id": "29",
+            "name": "Fumika Arai"
+          }
+        ],
+        "trainer": "Tatsuo Kanda",
+        "stage": "After successful enlistment and individual field-readiness approval",
+        "supervision": "Instructor and regular Third Division command",
+        "numbered": "NS-06 Stillpoint",
+        "numberedNote": "CLASSIFIED operator. Conditional later-story example only: compatibility confirmed, operator certification, R&D stability review, medical approval, senior-command deployment authorisation and separate Central Command activation clearance. Secure custody resumes after use. No identity or standing recruit clearance disclosed.",
+        "conditional": true
+      }
+    }
+  ],
+  "profiles": {
+    "NKIR-2038-P01": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "metro",
+      "urbanClass": "metropolitan",
+      "terrain": "lowland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    },
+    "NKIR-2038-P02": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "suburban",
+      "urbanClass": "urban",
+      "terrain": "lowland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    },
+    "NKIR-2038-P03": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "woodland",
+      "urbanClass": "fringe",
+      "terrain": "woodland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    },
+    "NKIR-2038-P04": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "industrial",
+      "urbanClass": "fringe",
+      "terrain": "lowland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    },
+    "NKIR-2038-P05": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "industrial",
+      "urbanClass": "fringe",
+      "terrain": "lowland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    },
+    "NKIR-2038-P06": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "metro",
+      "urbanClass": "metropolitan",
+      "terrain": "lowland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    },
+    "NKIR-2038-P07": {
+      "source": "fictional Western Tokyo regional context",
+      "style": "industrial",
+      "urbanClass": "fringe",
+      "terrain": "lowland",
+      "era": "modern",
+      "urbanKm": null,
+      "coastKm": null,
+      "coastBearing": null
+    }
+  }
+}

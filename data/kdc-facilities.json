@@ -1,0 +1,181 @@
+{
+  "note": "Public fictional campus and exercise-district concepts. These are stylised visual reconstructions, not surveys, real locations, operational security plans, containment specifications or confirmed new canon. Training symbols are schematic offsets from existing regional base locators, not geographic boundaries.",
+  "policy": {
+    "limit": 5,
+    "description": "Captured minor kaiju ordinarily used in controlled, instructor-supervised exercises. Fortitude 3.0–5.0 is exceptional, subject to separate approval and field-readiness; no Numbered Series entitlement. No live specimens or exact holding arrangements are disclosed."
+  },
+  "facilities": [
+    {
+      "id": "BASE-01",
+      "division_id": "01",
+      "type": "base",
+      "theme": "Metropolitan command campus",
+      "description": "Dense skyline-facing multi-block command complex with stacked dark-grey towers, roof terraces and yellow KDC insignia.",
+      "landscape": "metro"
+    },
+    {
+      "id": "TRAIN-01",
+      "division_id": "01",
+      "type": "training",
+      "theme": "Metropolitan urban exercise district",
+      "description": "Dense abandoned commercial blocks and civic streets.",
+      "landscape": "metro",
+      "limit": 5
+    },
+    {
+      "id": "BASE-02",
+      "division_id": "02",
+      "type": "base",
+      "theme": "Heavy-response industrial campus",
+      "description": "Broad reinforced low-rise halls, large workshop forms and a substantial administration block.",
+      "landscape": "industrial"
+    },
+    {
+      "id": "TRAIN-02",
+      "division_id": "02",
+      "type": "training",
+      "theme": "Industrial exercise district",
+      "description": "Abandoned warehouses, industrial facades and service roads.",
+      "landscape": "industrial",
+      "limit": 5
+    },
+    {
+      "id": "BASE-03",
+      "division_id": "03",
+      "type": "base",
+      "theme": "Training and urban rescue academy",
+      "description": "Interconnected academic, accommodation and instruction buildings, with courtyards and roof platforms.",
+      "landscape": "suburban"
+    },
+    {
+      "id": "TRAIN-03",
+      "division_id": "03",
+      "type": "training",
+      "theme": "Urban rescue exercise district",
+      "description": "Abandoned residential and commercial streets, courtyards and mixed-height buildings.",
+      "landscape": "suburban",
+      "limit": 5
+    },
+    {
+      "id": "BASE-04",
+      "division_id": "04",
+      "type": "base",
+      "theme": "Central reconnaissance campus",
+      "description": "Stepped modern research and operations buildings, landscaped plazas and broad roof forms.",
+      "landscape": "hills"
+    },
+    {
+      "id": "TRAIN-04",
+      "division_id": "04",
+      "type": "training",
+      "theme": "Regional town exercise district",
+      "description": "Low-rise town blocks and traditional dwellings set against wooded hills.",
+      "landscape": "hills",
+      "limit": 5
+    },
+    {
+      "id": "BASE-05",
+      "division_id": "05",
+      "type": "base",
+      "theme": "Maritime waterfront campus",
+      "description": "Long waterfront blocks, harbour-inspired architecture and coastal skyline.",
+      "landscape": "coastal"
+    },
+    {
+      "id": "TRAIN-05",
+      "division_id": "05",
+      "type": "training",
+      "theme": "Coastal exercise district",
+      "description": "Abandoned waterfront buildings and streets with a shoreline.",
+      "landscape": "coastal",
+      "limit": 5
+    },
+    {
+      "id": "BASE-06",
+      "division_id": "06",
+      "type": "base",
+      "theme": "Northern biological research campus",
+      "description": "Compact dark-grey research pavilions, forested surroundings and mountain silhouettes.",
+      "landscape": "mountain"
+    },
+    {
+      "id": "TRAIN-06",
+      "division_id": "06",
+      "type": "training",
+      "theme": "Northern settlement exercise district",
+      "description": "Abandoned rural settlement and woodland-edge buildings.",
+      "landscape": "mountain",
+      "limit": 5
+    }
+  ],
+  "network": {
+    "name": "National Kaiju Detection Network",
+    "acronym": "NKDN",
+    "note": "Schematic, fictional regional overview only. Links represent information sharing, not physical routes, radio paths, sensor ranges, operational locations or coverage guarantees. Detection remains fallible; status is not live.",
+    "command": "Central Command",
+    "officers": [
+      {
+        "name": "Ryōhei Kanzaki",
+        "role": "Relay / communications"
+      },
+      {
+        "name": "Ayame Kisaragi",
+        "role": "Atlas / logistics and mapping"
+      },
+      {
+        "name": "Dr. Kaede Saionji",
+        "role": "Safeguard / armament clearance"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "NKDN-01",
+        "division_id": "01",
+        "name": "Metropolitan / national liaison",
+        "sensorTypes": "Urban biological monitoring · radar feeds · satellite liaison",
+        "status": "Regional monitoring / schematic",
+        "command": "Central Command regional outpost"
+      },
+      {
+        "id": "NKDN-02",
+        "division_id": "02",
+        "name": "Kansai regional relay",
+        "sensorTypes": "Seismic and urban biological monitoring · atmospheric feeds",
+        "status": "Regional monitoring / schematic",
+        "command": "Central Command regional outpost"
+      },
+      {
+        "id": "NKDN-03",
+        "division_id": "03",
+        "name": "Western metropolitan relay",
+        "sensorTypes": "Urban detection · seismic monitoring · civilian reports",
+        "status": "Regional monitoring / schematic",
+        "command": "Central Command regional outpost"
+      },
+      {
+        "id": "NKDN-04",
+        "division_id": "04",
+        "name": "Central regional relay",
+        "sensorTypes": "Atmospheric monitoring · radar feeds · seismic activity",
+        "status": "Regional monitoring / schematic",
+        "command": "Central Command regional outpost"
+      },
+      {
+        "id": "NKDN-05",
+        "division_id": "05",
+        "name": "Pacific maritime relay",
+        "sensorTypes": "Maritime radar · biological and atmospheric monitoring",
+        "status": "Regional monitoring / schematic",
+        "command": "Central Command regional outpost"
+      },
+      {
+        "id": "NKDN-06",
+        "division_id": "06",
+        "name": "Northern regional relay",
+        "sensorTypes": "Seismic · maritime · atmospheric and biological monitoring",
+        "status": "Regional monitoring / schematic",
+        "command": "Central Command regional outpost"
+      }
+    ]
+  }
+}

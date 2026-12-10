@@ -165,3 +165,55 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
     animation-delay:0ms!important;
   }
 }
+
+
+/* KDC standby lattice: a subdued honeycomb with a travelling amber pulse.
+   Entirely decorative; no script, pointer interception or new entry timing. */
+.entry-terminal {
+  background:radial-gradient(ellipse at 50% 48%,#28261e 0%,#171714 48%,#111313 100%);
+}
+.entry-frame {
+  position:relative;
+  isolation:isolate;
+  --entry-hex-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48' viewBox='0 0 84 48'%3E%3Cpath d='M0 24 14 0H42L56 24 42 48H14L0 24M56 24H84' fill='none' stroke='white' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cg fill='white'%3E%3Ccircle cx='14' cy='0' r='1.65'/%3E%3Ccircle cx='42' cy='0' r='1.65'/%3E%3Ccircle cx='14' cy='48' r='1.65'/%3E%3Ccircle cx='42' cy='48' r='1.65'/%3E%3Ccircle cx='56' cy='24' r='1.65'/%3E%3Ccircle cx='0' cy='24' r='1.65'/%3E%3Ccircle cx='84' cy='24' r='1.65'/%3E%3C/g%3E%3C/svg%3E");
+}
+.entry-frame::before,.entry-frame::after {
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  -webkit-mask-image:var(--entry-hex-mask);mask-image:var(--entry-hex-mask);
+  -webkit-mask-size:84px 48px;mask-size:84px 48px;
+  -webkit-mask-position:center;mask-position:center;
+}
+.entry-frame::before {
+  background:radial-gradient(ellipse at 50% 50%,#8b743d 0%,#554b31 55%,#2d3433 100%);
+  opacity:.46;animation:kdc-entry-hex-idle 6s ease-in-out infinite alternate;
+}
+.entry-frame::after {
+  background-image:radial-gradient(ellipse at center,#ffd46bba 0%,#ce9c365e 30%,transparent 70%);
+  background-repeat:no-repeat;background-size:72% 125%;
+  opacity:.68;animation:kdc-entry-hex-pulse 9s ease-in-out infinite;
+}
+.entry-frame>.entry-panel {z-index:1;}
+@keyframes kdc-entry-hex-idle {from{opacity:.33;}to{opacity:.58;}}
+@keyframes kdc-entry-hex-pulse {
+  0%{background-position:-185% 50%;opacity:0;}
+  17%{opacity:.66;}
+  55%{opacity:.85;}
+  83%{opacity:.60;}
+  100%{background-position:285% 50%;opacity:0;}
+}
+.entry-terminal.entry-handover .entry-frame::before,
+.entry-terminal.entry-handover .entry-frame::after {animation-play-state:paused;}
+@supports not (mask-image:url("")) {
+  .entry-frame::before,.entry-frame::after{display:none;}
+}
+@media(max-width:600px){
+  .entry-frame::before,.entry-frame::after{-webkit-mask-size:63px 36px;mask-size:63px 36px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-frame::before{animation:none;opacity:.42;}
+  .entry-frame::after{animation:none;background-position:50% 50%;opacity:.24;}
+}
+@media(forced-colors:active){.entry-frame::before,.entry-frame::after{display:none;}}
+/* Let short viewports scroll the complete terminal rather than overlap the mast/footer. */
+.entry-terminal{grid-template-rows:auto minmax(min-content,1fr) auto;}
+.entry-frame{min-height:min-content;}

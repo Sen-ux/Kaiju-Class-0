@@ -189,3 +189,15 @@ body.nk-map-open{overflow:hidden}#nkir .nk-fullscreen{position:fixed;inset:12px;
  #nkir .nk-control-group:first-child .nk-layer-control:last-child{grid-column:1/-1}
 }
 @media(max-width:350px){#nkir .nk-control-group:first-child .nk-layer-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Base-only quick access: stays inside the map, including expanded map mode. */
+#nkir .nk-pop.nk-base-preview{width:min(300px,calc(100% - 16px));top:12px;gap:8px;padding:12px;background:#152027f7;box-shadow:0 10px 24px #0007;border-left:3px solid #ffc400;z-index:5;overflow-wrap:anywhere}
+#nkir .nk-base-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nkir .nk-base-preview-head [data-close]{padding:0;width:36px;min-height:36px;flex:none;font-size:21px;line-height:1}
+#nkir #nk-base-preview-title{font-size:18px;line-height:1.2;color:#fff4ce}
+#nkir .nk-base-preview-area{font:11px/1.4 var(--mono,monospace);color:#b9cbd3}
+#nkir .nk-base-preview p{margin:0;color:#d2dce0;font-size:12px;line-height:1.45}
+#nkir .nk-base-preview .nk-base-open{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#ffc400;border-color:#ffc400;color:#161616;font-weight:800}
+#nkir .nk-base-preview .nk-base-open:hover{background:#ffdb56;color:#161616}
+#nkir .nk-base-preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#nkir .nk-base-preview-actions button{font-size:11px;line-height:1.25;min-width:0;padding:8px 5px}

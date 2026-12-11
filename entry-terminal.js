@@ -3,16 +3,18 @@
   const terminal=document.getElementById('entry-terminal');
   const shell=document.getElementById('site-shell');
   const blackout=document.getElementById('entry-blackout');
+  const crt=document.getElementById('entry-crt');
   const controls=document.getElementById('entry-controls');
   const code=document.getElementById('entry-code');
   const message=document.getElementById('entry-code-message');
   const submit=document.getElementById('entry-submit');
   const result=document.getElementById('entry-result');
   const session=document.getElementById('entry-session');
-  const sessionKey='kdc.archive.guest-session.v1';
+  const sessionKey='kdc.archive.guest-session.visual-r2';
   const maxLength=256;
   const blackoutHoldMs=840;
   const fadeFallbackMs=900;
+  const crtOffMs=1000; // keep in step with the kdc-terminal-crt-off keyframes
   let granting=false,composing=false;
   const hasSession=()=>{try{return sessionStorage.getItem(sessionKey)==='open';}catch{return false;}};
   const markSession=()=>{try{sessionStorage.setItem(sessionKey,'open');}catch{}};
@@ -26,6 +28,7 @@
     terminal.classList.remove('entry-handover');
     blackout.hidden=true;
     blackout.classList.remove('entry-blackout-fading');
+    if(crt){crt.hidden=true;crt.classList.remove('is-off','is-booting');}
     document.body.classList.remove('entry-locked','entry-unlocking');
     if(focus){
       const main=document.getElementById('main');
@@ -61,6 +64,8 @@
     blackout.addEventListener('animationend',onEnd);
     blackout.addEventListener('animationcancel',onEnd);
     blackout.classList.add('entry-blackout-fading');
+    if(crt){crt.classList.remove('is-off');crt.classList.add('is-booting');}
+    document.dispatchEvent(new Event('kdc:archive-boot')); // lets the archive animate in as the veil lifts
     // Safety fallback for unavailable or interrupted CSS animation.
     fallback=window.setTimeout(finish,fadeFallbackMs);
   }
@@ -84,9 +89,10 @@
     function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}
     terminal.addEventListener('animationend',onEnd);
     terminal.addEventListener('animationcancel',onCancel);
+    if(crt){crt.hidden=false;crt.classList.remove('is-booting');void crt.offsetWidth;crt.classList.add('is-off');}
     terminal.classList.add('entry-handover');
     // Ensure the archive still opens if CSS animation is unavailable.
-    fallback=window.setTimeout(finish,1100);
+    fallback=window.setTimeout(finish,crtOffMs+500);
   }
   // This fictional console has no native input, password field, or form.
   // Only the count of characters matters; actual characters are discarded.

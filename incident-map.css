@@ -50,7 +50,7 @@ body.nk-map-open{overflow:hidden}#nkir .nk-fullscreen{position:fixed;inset:12px;
 .nk-fortitude-unknown{display:flex;align-items:center;gap:5px;color:#d4dce0;font:700 11px/1.4 Arial,sans-serif}
 .nk-fortitude-unknown i{display:inline-block;width:10px;height:10px;background:#a9a9a9;border:1px solid #d1d9dc}
 #nkir .nk-fortitude-rail small{font-size:9px;line-height:1.3;text-align:center}
-@media(max-width:480px){.nk-fortitude-rail{flex-basis:51px;padding:12px 2px}.nk-fortitude-label{font-size:7px;letter-spacing:0}.nk-fortitude-ruler{width:47px}}
+@media(max-width:480px){.nk-fortitude-rail{padding:12px 2px}.nk-fortitude-label{font-size:7px;letter-spacing:0}.nk-fortitude-ruler{width:47px}}
 
 .nk-fortitude-rail{flex-basis:108px}
 .nk-grad{position:relative;flex:1;width:100%;min-height:380px;margin:8px 0;background:linear-gradient(to top,#9db1bb 0 15%,#ffc400 40%,#eea45f 60%,#eb7839 75%,#e36368 85%,#c3a6f5 95%) left/14px 100% no-repeat}

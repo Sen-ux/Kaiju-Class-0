@@ -527,7 +527,7 @@ export function buildSite(T,r,context={}){
  // Damage geometry: visibly broken streets and rubble, not a uniform colour filter.
  if(S.damage&&!S.sea){const major=S.structuralDamage;for(let i=0;i<route.length-1;i++){const a=route[i],b=route[i+1];for(let j=0;j<(major?Math.min(24,8+Math.round(width*.35)):2);j++){const t=R(),localWidth=a.width+(b.width-a.width)*t,x=a.x+(b.x-a.x)*t+(R()-.5)*localWidth,z=a.z+(b.z-a.z)*t+(R()-.5)*localWidth;if(x>coast||waterAt(x,z,1))continue;flat('burnt',x,z,major?1+R()*width*.60:.30+R()*.75,major?.6+R()*4:.18+R()*.4,.23,R()*6.28);if(major&&R()<.75)onGround(x,z,()=>debris(x,z,2+severity*3,2+severity*3,2+Math.floor(severity*5)));}}}
  // Illustrative response assets share the incident seed but are independent of architecture.
- const Q=rng(hash(r.id+'|response-v4')),reserved=[],occupied=[];
+ const reserved=[],occupied=[];
  const openGround=(x,z,margin=.7)=>Math.abs(x)<half-4&&Math.abs(z)<half-4&&x<coast-(kind==='coastal'?8:3)&&!waterAt(x,z,margin+1)&&(!reliefTerrain||slopeAt(x,z)<(margin>3?.18:.58))&&!footprints.some(b=>Math.abs(x-b.x)<b.w/2+margin&&Math.abs(z-b.z)<b.d/2+margin)&&!siteObstacles.some(b=>Math.abs(x-b.x)<b.w/2+margin&&Math.abs(z-b.z)<b.d/2+margin)&&!trees.some(t=>Math.hypot(x-t.x,z-t.z)<t.r+margin);
  const free=(x,z,margin=1.1)=>openGround(x,z,margin)&&!reserved.some(b=>Math.hypot(x-b.x,z-b.z)<b.rad+margin)&&!occupied.some(b=>Math.hypot(x-b.x,z-b.z)<margin);
  function locate(x,z,margin,max=half*2){if(free(x,z,margin))return {x,z};for(let rad=2;rad<=max;rad+=2){const steps=Math.max(16,Math.ceil(rad*1.9));for(let j=0;j<steps;j++){const a=(j+.25)*Math.PI*2/steps,xx=x+Math.cos(a)*rad,zz=z+Math.sin(a)*rad;if(free(xx,zz,margin))return{x:xx,z:zz};}}return null;}

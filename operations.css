@@ -10,7 +10,7 @@
 .ops-feed h2,.ops-strength h2{font:800 clamp(20px,2.5vw,30px)/1.15 Arial,sans-serif;letter-spacing:-.03em;margin:12px 0;color:#f6f3eb}
 .ops-feed h2 span,.ops-strength h2 span{color:#ffc400}
 .ops-count{display:flex;gap:12px;align-items:center;min-width:0}
-#ops-kills{font:700 clamp(42px,7vw,86px)/1.12 var(--mono);color:#ffc400;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ops-kills{font:700 clamp(42px,7vw,86px)/1.12 var(--mono);color:#ffc400;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ops-increment{font:700 15px var(--mono);color:#ffc400;opacity:0;transform:translateY(6px)}
 .ops-increment.is-ticking{animation:ops-confirm .95s ease-out both}
 @keyframes ops-confirm{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-7px)}}

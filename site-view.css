@@ -127,7 +127,6 @@
 #nk-site.site-v3 .sv-civilian .sv-unit-link:hover{background:#e0753238}
 #nk-site.site-v3 .sv-marker-recovery{color:#ffcfac;background:#35271eec;border-color:#ef995caa}
 #nk-site .sv-marker-recovery::after{background:#35271e;border-color:#ef995caa}
-#nk-site .sv-switch:has(input:disabled){opacity:.5;cursor:default}
 #nk-site .sv-switch:has(input[data-setting=recovery]:checked) i{background:#e07532}
 
 /* Coarse geographic context, not surveyed site geometry. */

@@ -55,7 +55,7 @@ function shell(){
  });
  selectSettings();dlg.querySelector('.sv-top-actions [data-v=settings]').setAttribute('aria-expanded','false');
 }
-function load(){return library||(library=Promise.all([import('./vendor/three.module.min.js'),import('./site-scape.js?v=sim15'),fetch('data/site-geography.json?v=1').then(r=>{if(!r.ok)throw Error('Regional context unavailable');return r.json();}).catch(()=>({profiles:{},unavailable:true})),fetch('data/recruit-field-reports.json?v=1').then(r=>{if(!r.ok)throw Error('Field previews unavailable');return r.json();}).catch(()=>({records:[],profiles:{}})),fetch('data/kdc-facilities.json?v=2').then(r=>{if(!r.ok)throw Error('Facility directory unavailable');return r.json();}).catch(()=>({facilities:[]})),fetch('data/kdc-bases.json?v=20261208-nkir1').then(r=>{if(!r.ok)throw Error('Base directory unavailable');return r.json();}).catch(()=>({bases:[]})),fetch('data/site-designs.json?v=1').then(r=>{if(!r.ok)throw Error('Scene design profiles unavailable');return r.json();}).catch(()=>({profiles:{}}))]).catch(e=>{library=null;throw e;}));}
+function load(){return library||(library=Promise.all([import('./vendor/three.module.min.js'),import('./site-scape.js?v=20261211-visual-r2'),fetch('data/site-geography.json?v=1').then(r=>{if(!r.ok)throw Error('Regional context unavailable');return r.json();}).catch(()=>({profiles:{},unavailable:true})),fetch('data/recruit-field-reports.json?v=1').then(r=>{if(!r.ok)throw Error('Field previews unavailable');return r.json();}).catch(()=>({records:[],profiles:{}})),fetch('data/kdc-facilities.json?v=2').then(r=>{if(!r.ok)throw Error('Facility directory unavailable');return r.json();}).catch(()=>({facilities:[]})),fetch('data/kdc-bases.json?v=20261208-nkir1').then(r=>{if(!r.ok)throw Error('Base directory unavailable');return r.json();}).catch(()=>({bases:[]})),fetch('data/site-designs.json?v=1').then(r=>{if(!r.ok)throw Error('Scene design profiles unavailable');return r.json();}).catch(()=>({profiles:{}}))]).catch(e=>{library=null;throw e;}));}
 function stop(){
  if(!run)return;const v=run;run=null;cancelAnimationFrame(v.raf);v.off.forEach(f=>f());const geometry=new Set(),materials=new Set();
  v.scene.traverse(o=>{if(o.geometry)geometry.add(o.geometry);for(const m of [].concat(o.material||[]))materials.add(m);if(o.isInstancedMesh)o.dispose?.();});
@@ -73,7 +73,7 @@ async function open(id,from,opt={}){
   const facility=(FACILITIES.facilities||[]).find(x=>x.id===id),base=facility?(BASES.bases||[]).find(b=>b.division_id===facility.division_id):null;
   let r,S;
   if(facility&&base){
-   const F=await import('./facility-scape.js?v=2');if(token!==serial||!dlg.open)return;
+   const F=await import('./facility-scape.js?v=20261211-visual-r2');if(token!==serial||!dlg.open)return;
    r={id,location:facility.type==='training'?base.name+' / '+facility.theme:base.name,year:2038};
    S=F.buildFacility(T,facility,base);
   }else{

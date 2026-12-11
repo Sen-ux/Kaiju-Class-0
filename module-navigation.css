@@ -5,16 +5,28 @@
   pointer-events:none;
 }
 .page.module-page-in {
-  animation:kdc-module-in 240ms cubic-bezier(.22,.68,.35,1) both;
+  position:relative;
+  animation:kdc-module-in 260ms cubic-bezier(.22,.68,.35,1) both;
   pointer-events:none;
 }
+/* a thin scan line crosses the incoming module, like a screen redrawing */
+.page.module-page-in::before {
+  content:'';position:absolute;left:0;right:0;top:0;height:2px;z-index:6;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ffc400 18%,#fff3bf 50%,#ffc400 82%,transparent);
+  box-shadow:0 0 14px 2px #ffc40099;
+  animation:kdc-module-scan 260ms linear both;
+}
 @keyframes kdc-module-out {
-  from {opacity:1;transform:translateY(0);}
-  to {opacity:0;transform:translateY(-3px);}
+  from {opacity:1;transform:none;}
+  to {opacity:0;transform:perspective(1200px) translate3d(0,-6px,-36px) rotateX(1.2deg);}
 }
 @keyframes kdc-module-in {
-  from {opacity:0;transform:translateY(5px);}
-  to {opacity:1;transform:translateY(0);}
+  from {opacity:0;transform:perspective(1200px) translate3d(0,14px,-32px) rotateX(-1.6deg);}
+  to {opacity:1;transform:none;}
+}
+@keyframes kdc-module-scan {
+  from {transform:translateY(0);opacity:1;}
+  to {transform:translateY(min(70vh,620px));opacity:0;}
 }
 body.module-accessing {overflow:hidden;}
 .module-access {
@@ -133,7 +145,7 @@ body.module-accessing {overflow:hidden;}
   .module-access-foot{font-size:8px;}
 }
 @media(prefers-reduced-motion:reduce){
-  .page.module-page-out,.page.module-page-in,.module-access.module-access-in,.module-access.module-access-out,.module-access-progress span {animation:none!important;}
+  .page.module-page-out,.page.module-page-in,.page.module-page-in::before,.module-access.module-access-in,.module-access.module-access-out,.module-access-progress span {animation:none!important;}
 }
 
 /* Research & Development / departmental interface.

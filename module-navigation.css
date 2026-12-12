@@ -1,12 +1,12 @@
 /* KDC module handover: ordinary navigation and automatic registry access.
    No external dependencies, no credential fields, no interruption to audio. */
 .page.module-page-out {
-  animation:kdc-module-out 140ms ease-in both;
+  animation:kdc-module-out var(--kdc-route-out,140ms) ease-in both;
   pointer-events:none;
 }
 .page.module-page-in {
   position:relative;
-  animation:kdc-module-in 260ms cubic-bezier(.22,.68,.35,1) both;
+  animation:kdc-module-in var(--kdc-route-enter,260ms) cubic-bezier(.22,.68,.35,1) both;
   pointer-events:none;
 }
 /* a thin scan line crosses the incoming module, like a screen redrawing */
@@ -14,7 +14,7 @@
   content:'';position:absolute;left:0;right:0;top:0;height:2px;z-index:6;pointer-events:none;
   background:linear-gradient(90deg,transparent,#ffc400 18%,#fff3bf 50%,#ffc400 82%,transparent);
   box-shadow:0 0 14px 2px #ffc40099;
-  animation:kdc-module-scan 260ms linear both;
+  animation:kdc-module-scan var(--kdc-route-enter,260ms) linear both;
 }
 @keyframes kdc-module-out {
   from {opacity:1;transform:none;}
@@ -23,6 +23,13 @@
 @keyframes kdc-module-in {
   from {opacity:0;transform:perspective(1200px) translate3d(0,14px,-32px) rotateX(-1.6deg);}
   to {opacity:1;transform:none;}
+}
+/* Personnel enters and exits at its natural size. */
+@media(prefers-reduced-motion:no-preference){
+  #personnel.module-page-in{animation-name:kdc-personnel-module-in}
+  #personnel.module-page-out{animation-name:kdc-personnel-module-out}
+  @keyframes kdc-personnel-module-in{from{opacity:0}to{opacity:1}}
+  @keyframes kdc-personnel-module-out{from{opacity:1}to{opacity:0}}
 }
 @keyframes kdc-module-scan {
   from {transform:translateY(0);opacity:1;}
@@ -48,8 +55,8 @@ body.module-accessing {overflow:hidden;}
   font-family:var(--mono,monospace);
 }
 .module-access[hidden] {display:none!important;}
-.module-access.module-access-in {animation:kdc-clearance-in 150ms ease-out both;}
-.module-access.module-access-out {animation:kdc-clearance-out 240ms ease-in-out both;}
+.module-access.module-access-in {animation:kdc-clearance-in var(--kdc-route-gateIn,150ms) ease-out both;}
+.module-access.module-access-out {animation:kdc-clearance-out var(--kdc-route-gateOut,240ms) ease-in-out both;}
 @keyframes kdc-clearance-in {from{opacity:0;}to{opacity:1;}}
 @keyframes kdc-clearance-out {from{opacity:1;}to{opacity:0;}}
 .module-access-panel {
@@ -133,7 +140,7 @@ body.module-accessing {overflow:hidden;}
   color:#d1cdc2;
 }
 .module-access-progress {height:5px;background:#3a382e;overflow:hidden;}
-.module-access-progress span {display:block;height:100%;width:100%;background:#ffc400;transform-origin:left center;animation:kdc-clearance-progress 1100ms linear 150ms both;}
+.module-access-progress span {display:block;height:100%;width:100%;background:#ffc400;transform-origin:left center;animation:kdc-clearance-progress var(--kdc-route-gateHold,1100ms) linear var(--kdc-route-gateIn,150ms) both;}
 @keyframes kdc-clearance-progress {from{transform:scaleX(0);}to{transform:scaleX(1);}}
 .module-access-foot {margin-top:14px;padding-top:11px;border-top:1px solid #4d493c;font-size:9px;}
 @media(max-width:480px){

@@ -1,7 +1,5 @@
 /* Archive motion layer (see fx.js).  Everything that moves lives inside the
    no-preference query; reduced-motion visitors get the plain archive. */
-.fx-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ffc400,#ffe27a 70%,#fff3bf);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;z-index:2;box-shadow:0 0 8px #ffc40088}
-.site-chrome.is-scrolled>.top{box-shadow:0 10px 26px -10px #000c}
 
 @media (prefers-reduced-motion:no-preference){
   /* ---- entrance: items rise out of the screen with a little depth ---- */
@@ -16,28 +14,14 @@
     to{opacity:1;clip-path:inset(0);transform:none}
   }
   /* First sign-in: the title powers on like a phosphor screen (matches the CRT exit) */
-  .fx-boot .hero-copy>h1{animation:fx-power-on 1s steps(1,end) both;animation-delay:.12s}
+  .fx-boot .hero-copy>h1{animation:fx-power-on var(--kdc-boot-duration,700ms) ease-out both;animation-delay:.12s}
   @keyframes fx-power-on{
-    0%{opacity:0}8%{opacity:1;filter:brightness(2.4)}14%{opacity:.15}22%{opacity:1;filter:brightness(1.6)}
-    30%{opacity:.5}38%{opacity:1;filter:brightness(1.25)}100%{opacity:1;filter:none}
+    0%{opacity:0}25%{opacity:.64}65%{opacity:1}100%{opacity:1}
   }
 
   /* ---- sections below the fold fade up as they arrive ---- */
-  .fx-armed{opacity:0;transform:translate3d(0,30px,0)}
-  .fx-armed.fx-in{opacity:1;transform:none;transition:opacity .7s ease-out var(--fx-d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--fx-d,0ms)}
-
-  /* ---- cards tilt toward the pointer and catch a highlight ---- */
-  .record{transition:border-color .15s,box-shadow .15s,transform .4s cubic-bezier(.2,.7,.2,1)}
-  .record.fx-tilt{
-    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);
-    transition:border-color .15s,box-shadow .15s,transform .09s linear;
-    box-shadow:0 14px 26px -12px #0005,0 3px 0 #1717170a;z-index:3;
-  }
-  .record.fx-tilt::after{
-    content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
-    background:radial-gradient(340px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),rgba(255,214,90,.1) 40%,transparent 62%);
-    mix-blend-mode:soft-light;
-  }
+  .fx-armed{opacity:0;transform:translate3d(0,14px,0)}
+  .fx-armed.fx-in{opacity:1;transform:none;transition:opacity .38s ease-out var(--fx-d,0ms),transform .45s cubic-bezier(.2,.7,.2,1) var(--fx-d,0ms)}
 
   /* Homepage hero remains stationary; its original layout is defined in styles.css. */
 
@@ -53,4 +37,22 @@
   @keyframes fx-dialog-in{from{opacity:0;transform:perspective(1100px) translate3d(0,22px,-60px) rotateX(5deg) scale(.985)}to{opacity:1;transform:none}}
   @keyframes fx-backdrop{from{opacity:0}to{opacity:1}}
 }
-@media print{.fx-armed{opacity:1!important;transform:none!important}.fx-progress{display:none}}
+@media print{.fx-armed{opacity:1!important;transform:none!important}}
+/* Keep the sticky navigation separate from scrolling content, without
+   clipping the audio overlay. Personnel keeps its own accordion motion. */
+#site-chrome{isolation:isolate}
+#site-chrome.kdc-fixed-chrome{position:fixed;top:0;left:0;right:0;width:auto;z-index:20;transform:none;filter:none;backdrop-filter:none;will-change:auto}
+#site-shell>.kdc-chrome-space{flex:0 0 auto;height:0;pointer-events:none}
+#site-chrome>.top{background:var(--ink);transform:none;filter:none;backdrop-filter:none;animation:none;box-shadow:none}
+#site-chrome .brand,#site-chrome #nav,#site-chrome #nav a{filter:none;backdrop-filter:none;animation:none;transform:none;will-change:auto}
+@media print{#site-chrome.kdc-fixed-chrome{position:static}#site-shell>.kdc-chrome-space{display:none!important}}
+#personnel{isolation:isolate}
+/* Personnel reveals: opacity only, matching the other modules' fade timing. */
+#personnel .fx-armed,#personnel .fx-armed.fx-in{transform:none}
+@media(prefers-reduced-motion:no-preference){
+  #personnel .fx-armed{opacity:0;transition:none}
+  #personnel .fx-armed.fx-in{opacity:1;transition:opacity .38s ease-out var(--fx-d,0ms)}
+  #personnel .fx-armed:focus-within{opacity:1;transition:none}
+  #personnel.fx-entering .fx-rise,#personnel.fx-entering .page-heading h1{animation-name:kdc-personnel-fade}
+  @keyframes kdc-personnel-fade{from{opacity:0}to{opacity:1}}
+}

@@ -20,6 +20,7 @@ const read=(k,f)=>{try{const v=localStorage.getItem('kdc.audio.'+k);return v===n
 const save=(k,v)=>{try{localStorage.setItem('kdc.audio.'+k,String(v))}catch{}};
 const time=s=>{const n=Math.max(0,Math.round(Number(s)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 let index=Math.max(0,Math.min(tracks.length-1,Math.trunc(Number(read('track',0)))||0)), loaded=-1, request=0, wantsPlay=false, awaitingGesture=false;
+let resumeAt=Math.max(0,Number(read('position',0))||0),resumeTrack=index,lastSave=0;
 const savedVol=Number(read('volume',20));
 a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):20)/100;
 a.muted=read('muted','false')==='true';
@@ -59,10 +60,11 @@ function updateTime(){const duration=loaded===index&&Number.isFinite(a.duration)
 const playlist=$('ka-playlist');
 for(const [i,t] of tracks.entries()){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.track=String(i);b.innerHTML='<span class="ka-number">'+t.id+'</span><span><span class="ka-song-title">'+t.title+'</span><span class="ka-song-category">'+t.category+'</span></span><span class="ka-song-time">'+time(t.duration)+'</span>';b.addEventListener('click',()=>{bag=[];history=[];select(i,true)});li.append(b);playlist.append(li)}
 function render(){const t=tracks[index];$('ka-index').textContent='TRACK '+t.id+' / 08';$('ka-cover-index').textContent=t.id;$('ka-dock-track').textContent=t.id+' / '+t.title;$('ka-title').textContent=t.title;$('ka-category').textContent=t.category;playlist.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));updateTime();updatePlaying()}
+function rememberPosition(force=false){if(loaded!==index||!Number.isFinite(a.currentTime))return;if(!force&&performance.now()-lastSave<3000)return;lastSave=performance.now();save('position',Math.round(a.currentTime*10)/10);}
 function load(){if(loaded===index)return;loaded=index;a.src=tracks[index].file;a.load()}
 async function start(){const token=++request;awaitingGesture=false;wantsPlay=true;save('enabled',true);setStatus();updatePlaying();load();try{await a.play();if(token!==request)return;wantsPlay=false;updatePlaying()}catch(e){if(token!==request)return;wantsPlay=false;awaitingGesture=e.name==='NotAllowedError';updatePlaying();setStatus(awaitingGesture?'Your browser requires interaction before playing audio. Click anywhere on the site or press play to begin.':'Audio unavailable. Check that the original MP3 files are in assets/music/.')}}
-function stop(){request++;wantsPlay=false;awaitingGesture=false;a.pause();updatePlaying()}
-function select(i,autoplay){stop();index=(i+tracks.length)%tracks.length;save('track',index);if(loaded===index){try{a.currentTime=0}catch{}}else{a.removeAttribute('src');a.load();loaded=-1}setStatus();render();if(autoplay)start()}
+function stop(){rememberPosition(true);request++;wantsPlay=false;awaitingGesture=false;a.pause();updatePlaying()}
+function select(i,autoplay){stop();index=(i+tracks.length)%tracks.length;save('track',index);save('position',0);resumeAt=0;resumeTrack=-1;if(loaded===index){try{a.currentTime=0}catch{}}else{a.removeAttribute('src');a.load();loaded=-1}setStatus();render();if(autoplay)start()}
 function toggleMusic(){if(wantsPlay||!a.paused){save('enabled',false);stop();setStatus()}else start()}
 function retryAutoplay(e){if(document.body.classList.contains('entry-locked'))return;if(!awaitingGesture||read('enabled','true')==='false'||!e.isTrusted)return;if(e.type==='keydown'&&(['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key)||e.repeat))return;const target=e.target;if(target instanceof Element&&target.closest('#kdc-audio')&&!target.closest('#ka-toggle'))return;start();}
 document.addEventListener('click',retryAutoplay);
@@ -80,7 +82,8 @@ updateModes();
 seek.addEventListener('input',()=>{if(!seek.disabled&&Number.isFinite(a.duration)){a.currentTime=Math.min(a.duration,Math.max(0,Number(seek.value)));updateTime()}});
 volume.addEventListener('input',()=>{a.volume=Number(volume.value)/100;a.muted=false;save('volume',volume.value);save('muted',false);updateVolume()});
 mute.addEventListener('click',()=>{a.muted=!a.muted;if(!a.muted&&a.volume===0){a.volume=.2;save('volume',20)}save('muted',a.muted);updateVolume()});
-['loadedmetadata','durationchange','timeupdate','seeked'].forEach(ev=>a.addEventListener(ev,updateTime));
+a.addEventListener('loadedmetadata',()=>{if(resumeTrack===index&&resumeAt>0&&Number.isFinite(a.duration)){try{a.currentTime=Math.min(resumeAt,Math.max(0,a.duration-1));}catch{}}resumeAt=0;resumeTrack=-1;});
+['loadedmetadata','durationchange','timeupdate','seeked'].forEach(ev=>a.addEventListener(ev,updateTime));a.addEventListener('timeupdate',()=>rememberPosition());a.addEventListener('seeked',()=>rememberPosition(true));window.addEventListener('pagehide',()=>rememberPosition(true));
 ['play','playing','pause'].forEach(ev=>a.addEventListener(ev,updatePlaying));a.addEventListener('playing',()=>{setStatus();updatePlaying()});a.addEventListener('ended',()=>select(repeatOne?index:nextIndex(),true));a.addEventListener('error',()=>{if(loaded===index&&a.getAttribute('src')){wantsPlay=false;updatePlaying();setStatus('Audio unavailable. Check that the original MP3 files are in assets/music/.')}});
 updateVolume();render();
 // Start within the fictional terminal's submit gesture, or immediately

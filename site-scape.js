@@ -250,6 +250,8 @@ export function buildSite(T,r,context={}){
    facades(x,z,w,d,hh,type);for(let q=0;q<4;q++){let y=hh+q*Math.min(2.8,rem/5);box('concrete',x+w*.12,y,z+d*.18,w*.58,.22,d*.62,0,(R()-.5)*.14);for(const xx of [-.15,.37])box('steel',x+w*xx,hh+rem*.34,z+d*.40,.24,rem*.68,.24,0,(R()-.5)*.12);}debris(x,z,w*.78,d*.78,10+Math.floor(severity*13));return;}
   counts.ok++;box(base,x,h/2,z,w,h,d);
   facades(x,z,w,d,h,type);
+  // Small, deterministic architectural details use the existing instance batches; no extra random draws.
+  if(r.year>=1960){const side=(Math.abs(Math.floor(x+z))%2?1:-1);box('steel',x+side*w*.45,h*.51,z+d*.505,.095,h*.92,.12);if(type==='house'||type==='apartment'){box('frame',x,h*.76,z+d*.51,w*.62,.11,.14);if(type==='apartment'&&h>9)for(let j=1;j<Math.min(5,Math.floor(h/3.2));j++){const yy=j*3.2;box('frame',x+w*.25,yy+1.25,z+d*.5+.96,w*.30,.075,.10);for(const s of [-1,1])box('frame',x+w*.25+s*w*.14,yy+.77,z+d*.5+.91,.075,.95,.075);}}else if(type==='civic'||type==='shop'){box('concrete',x,.16,z+d*.5+.58,Math.min(w*.55,8),.32,.72);box('steel',x-w*.38,h*.38,z+d*.5+.11,.13,h*.64,.15);}}
   // More specific civic, retail and residential frontage, not just identical window strips.
   if(type==='shop'||type==='civic'){box('glass',x,Math.min(1.7,h*.24),z+d*.5+.14,w*.81,Math.min(2.8,h*.38),.22);box(type==='shop'?'blue':'stone',x,Math.min(h-.3,3.25),z+d*.5+.48,w*.93,.27,.94);for(let j=0;j<4;j++)box('frame',x-w*.36+j*w*.24,1.35,z+d*.5+.27,.12,2.55,.10);}
   if(type==='apartment'&&h>7){for(let j=0;j<Math.floor(h/3.2);j++){box('frame',x-w*.36,1.7+j*3.2,z+d/2+.45,.12,2.1,.16);box('concrete',x+w*.25,1.0+j*3.2,z+d/2+.52,w*.30,.15,1.05);}}
@@ -737,9 +739,11 @@ export function buildSite(T,r,context={}){
   recovery.point=p;
  }
  batchLayer='environment';
+ // Layers that the phase timeline fades (personnel, vehicles, recovery) own their materials, so fading them never touches the static scene.
+ const layerMats={},layerMat=(l,k)=>l==='environment'?mat(k):(layerMats[l+'|'+k]||(layerMats[l+'|'+k]=mat(k).clone()));
  // Instanced meshes limit draw calls; subtle per-instance material tint makes surfaces less uniform.
  const tint=new T.Color();for(const {g,k,items,layer} of batches.values()){
-  const mesh=new T.InstancedMesh(G[g],mat(k),items.length);mesh.name=layer+' / '+g+' / '+k;mesh.castShadow=!['asphalt','street','paint','yellow','foam','water','earth','grass2','gravel','shadow','walk','curb','kdcMarker','kesMarker','burnt'].includes(k);mesh.receiveShadow=!['kdcMarker','kesMarker'].includes(k);
+  const mesh=new T.InstancedMesh(G[g],layerMat(layer,k),items.length);mesh.name=layer+' / '+g+' / '+k;mesh.castShadow=!['asphalt','street','paint','yellow','foam','water','earth','grass2','gravel','shadow','walk','curb','kdcMarker','kesMarker','burnt'].includes(k);mesh.receiveShadow=!['kdcMarker','kesMarker'].includes(k);
   const C=rng(hash(r.id+'|'+layer+'|'+g+'|'+k));
   items.forEach((a,i)=>{dummy.position.set(a[0],a[1],a[2]);dummy.scale.set(a[3],a[4],a[5]);dummy.rotation.set(a[8],a[6],a[7]);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
    if(layer==='environment'&&!['paint','yellow','foam','water'].includes(k)){const v=.86+C()*.14;tint.setRGB(v,v,v);mesh.setColorAt(i,tint);}
@@ -752,19 +756,22 @@ export function buildSite(T,r,context={}){
   for(let i=0;i<a.count;i++)a.setY(i,walkHeightAt(x+a.getX(i),z+a.getZ(i))+y);g.computeBoundingSphere();
   const m=new T.Mesh(g,new T.MeshBasicMaterial({color,transparent:true,opacity,side:T.DoubleSide,depthWrite:false}));m.position.set(x,0,z);return m;
  };
+ // Distance along the route (0 at emergence, 1 at the neutralisation point); the phase timeline reveals the route and its damage along it.
+ const cum=[0];for(let i=1;i<route.length;i++)cum[i]=cum[i-1]+Math.hypot(route[i].x-route[i-1].x,route[i].z-route[i-1].z);const routeTotal=cum[cum.length-1]||1;
+ const late=m=>{m.userData.frac=1;m.userData.fade=true;return m;};
  if(S.damage){const zone=new T.Group();for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],dx=b.x-a.x,dz=b.z-a.z;
   const L=Math.hypot(dx,dz)||1,n=Math.max(1,Math.ceil(L/2)),p=[],ix=[],factor=S.structuralDamage?1.7:.375,cols=Math.max(4,Math.min(80,Math.ceil(Math.max(a.width,b.width)*factor*2/2)));
   for(let j=0;j<=n;j++){const t=j/n,w=(a.width+(b.width-a.width)*t)*factor;for(let k=0;k<=cols;k++){const v=(2*k/cols-1)*w,x=a.x+dx*t-dz/L*v,z=a.z+dz*t+dx/L*v;p.push(x,surfaceAt(x,z)+.09,z);}}
   for(let j=0;j<n;j++)for(let k=0;k<cols;k++){const q=j*(cols+1)+k;const ids=[q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2];if(natural&&ids.some(i=>waterAt(p[i*3],p[i*3+2])))continue;ix.push(...ids);}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();const area=new T.Mesh(g,new T.MeshBasicMaterial({color:0xed704f,transparent:true,opacity:(S.structuralDamage?.22:.12)*(a.energy+b.energy)/2,side:T.DoubleSide,depthWrite:false}));zone.add(area);}
-  zone.add(ring(fall.x,fall.z,Math.max(1.8,width*1.35),0xff8c5f,.85));if(S.structuralDamage&&width>12)zone.add(ring(fall.x,fall.z,width*2.2,0xff8c5f,.36));damageLayer.add(zone);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();const area=new T.Mesh(g,new T.MeshBasicMaterial({color:0xed704f,transparent:true,opacity:(S.structuralDamage?.22:.12)*(a.energy+b.energy)/2,side:T.DoubleSide,depthWrite:false}));area.userData.frac=(cum[i-1]+cum[i])/2/routeTotal;area.userData.fade=true;zone.add(area);}
+  zone.add(late(ring(fall.x,fall.z,Math.max(1.8,width*1.35),0xff8c5f,.85)));if(S.structuralDamage&&width>12)zone.add(late(ring(fall.x,fall.z,width*2.2,0xff8c5f,.36)));damageLayer.add(zone);
  if(S.structuralDamage&&FT>=.45){const RR=rng(hash(r.id+'|devastation')),dg=new T.Group(),dark=new T.MeshBasicMaterial({color:0x140c0a,transparent:true,opacity:.82,depthWrite:false}),glow=new T.MeshBasicMaterial({color:0xff6a1f,transparent:true,opacity:.92}),hot=new T.MeshBasicMaterial({color:0xffc247}),smoke=new T.MeshBasicMaterial({color:0x2a2a2d,transparent:true,opacity:.38,depthWrite:false});
-  const spot=()=>{const k=1+Math.floor(RR()*(route.length-1)),a=route[k-1],b=route[k],t=RR(),sp=Math.max(width,10)*(RR()-.5)*1.3,dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1;return{x:a.x+dx*t-dz/L*sp,z:a.z+dz*t+dx/L*sp};};
-  for(let i=0;i<Math.round(4+FT*FT*30);i++){const p=spot();if(p.x>coast||waterAt(p.x,p.z,2))continue;const m=new T.Mesh(new T.CircleGeometry(2.5+RR()*(3+FT*FT*14),24),dark);m.rotation.x=-Math.PI/2;m.position.set(p.x,surfaceAt(p.x,p.z)+.14,p.z);dg.add(m);}
-  for(let i=0;i<Math.round(8+FT*FT*FT*90);i++){const p=spot();if(p.x>coast||waterAt(p.x,p.z,2))continue;const h=2+RR()*(3+FT*FT*8),y=surfaceAt(p.x,p.z),fl=new T.Mesh(new T.ConeGeometry(h*.34,h,7),glow);fl.position.set(p.x,y+h/2,p.z);fl.userData.ph=RR()*6.28;dg.add(fl);fireFlames.push(fl);
-   const c=new T.Mesh(new T.ConeGeometry(h*.17,h*.62,6),hot);c.position.set(p.x,y+h*.31,p.z);dg.add(c);
-   if(RR()<.38+FT*.3){const sm=new T.Mesh(new T.CylinderGeometry(h*.5,h*1.1,h*(5+RR()*7),10,1,true),smoke);sm.position.set(p.x,y+h*3.2,p.z);dg.add(sm);}}
-  if(FT>=.6)for(let i=1;i<=3;i++)zone.add(ring(fall.x,fall.z,width*(1.2+i*.9),0xff8c5f,.3/i));
+  const spot=()=>{const k=1+Math.floor(RR()*(route.length-1)),a=route[k-1],b=route[k],t=RR(),sp=Math.max(width,10)*(RR()-.5)*1.3,dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1;return{x:a.x+dx*t-dz/L*sp,z:a.z+dz*t+dx/L*sp,frac:(cum[k-1]+L*t)/routeTotal};};
+  for(let i=0;i<Math.round(4+FT*FT*30);i++){const p=spot();if(p.x>coast||waterAt(p.x,p.z,2))continue;const m=new T.Mesh(new T.CircleGeometry(2.5+RR()*(3+FT*FT*14),24),dark);m.rotation.x=-Math.PI/2;m.position.set(p.x,surfaceAt(p.x,p.z)+.14,p.z);m.userData.frac=p.frac;dg.add(m);}
+  for(let i=0;i<Math.round(8+FT*FT*FT*90);i++){const p=spot();if(p.x>coast||waterAt(p.x,p.z,2))continue;const h=2+RR()*(3+FT*FT*8),y=surfaceAt(p.x,p.z),fl=new T.Mesh(new T.ConeGeometry(h*.34,h,7),glow);fl.position.set(p.x,y+h/2,p.z);fl.userData.ph=RR()*6.28;fl.userData.frac=p.frac;fl.userData.pop=true;dg.add(fl);fireFlames.push(fl);
+   const c=new T.Mesh(new T.ConeGeometry(h*.17,h*.62,6),hot);c.position.set(p.x,y+h*.31,p.z);c.userData.frac=p.frac;c.userData.pop=true;dg.add(c);
+   if(RR()<.38+FT*.3){const sm=new T.Mesh(new T.CylinderGeometry(h*.5,h*1.1,h*(5+RR()*7),10,1,true),smoke);sm.position.set(p.x,y+h*3.2,p.z);sm.userData.frac=p.frac;sm.userData.pop=true;dg.add(sm);}}
+  if(FT>=.6)for(let i=1;i<=3;i++)zone.add(late(ring(fall.x,fall.z,width*(1.2+i*.9),0xff8c5f,.3/i)));
   damageLayer.add(dg);}
  }
  // Separate route overlay: visible in minor incidents even if there is no structural damage.
@@ -774,7 +781,7 @@ export function buildSite(T,r,context={}){
   line.computeLineDistances();line.renderOrder=7;routeLayer.add(line);
   for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz);if(L<.01)continue;
    const angle=Math.atan2(dx,dz),arrowShape=new T.Shape();arrowShape.moveTo(-.8,-.8);arrowShape.lineTo(0,1.15);arrowShape.lineTo(.8,-.8);arrowShape.lineTo(0,-.25);arrowShape.closePath();
-   const ax=a.x+dx*.55,az=a.z+dz*.55,g=new T.ShapeGeometry(arrowShape);g.rotateZ(Math.PI+angle);g.rotateX(-Math.PI/2);const at=g.attributes.position;for(let j=0;j<at.count;j++){const x=ax+at.getX(j),z=az+at.getZ(j);at.setXYZ(j,x,walkHeightAt(x,z)+.36,z);}g.computeVertexNormals();g.computeBoundingSphere();const arrow=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffc075,side:T.DoubleSide,transparent:true,opacity:.92,depthTest:natural,depthWrite:false}));arrow.renderOrder=8;routeLayer.add(arrow);
+   const ax=a.x+dx*.55,az=a.z+dz*.55,g=new T.ShapeGeometry(arrowShape);g.rotateZ(Math.PI+angle);g.rotateX(-Math.PI/2);const at=g.attributes.position;for(let j=0;j<at.count;j++){const x=ax+at.getX(j),z=az+at.getZ(j);at.setXYZ(j,x,walkHeightAt(x,z)+.36,z);}g.computeVertexNormals();g.computeBoundingSphere();const arrow=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffc075,side:T.DoubleSide,transparent:true,opacity:.92,depthTest:natural,depthWrite:false}));arrow.renderOrder=8;arrow.userData.frac=(cum[i-1]+L*.55)/routeTotal;routeLayer.add(arrow);
   }
  }
  // Occasional partly submerged wreck silhouettes, explicitly modelled and not an archived sinking.
@@ -789,8 +796,8 @@ export function buildSite(T,r,context={}){
    const hull=new T.Mesh(G.hull,material);hull.scale.set(5.6,1.5,16);hull.position.y=-.27;group.add(hull);
    const deck=new T.Mesh(G.box,deckMat);deck.scale.set(3.6,.45,7.2);deck.position.set(0,.66,-1.4);group.add(deck);
    const cabin=new T.Mesh(G.box,material);cabin.scale.set(2.6,1.25,3.4);cabin.position.set(.45,1.18,-2.2);group.add(cabin);
-   group.rotation.set(.13,yaw,.42+j*.18);group.position.set(q.x,-.33,q.z);damageLayer.add(group);
-   const outline=ring(q.x,q.z,9,0xe6ad83,.65,.16);damageLayer.add(outline);
+   group.rotation.set(.13,yaw,.42+j*.18);group.position.set(q.x,-.33,q.z);group.userData.frac=.92;group.userData.pop=true;damageLayer.add(group);
+   const outline=ring(q.x,q.z,9,0xe6ad83,.65,.16);outline.userData.frac=.92;outline.userData.fade=true;damageLayer.add(outline);
    wreckMarkers.push({...q,id:'wreck-'+j,kind:'wreck',name:'Modelled submerged vessel',source:'Illustrative maritime damage only; vessel loss / sinking not established by the public record'});
   }
  }

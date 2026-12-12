@@ -299,7 +299,8 @@
     if (terminal.classList.contains('entry-handover')) { stop(false); return; } // freeze the lit frame for the CRT collapse
     if (quality === 0) { skip = !skip; if (skip) return; }
     const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (t >= nextPulse) { emitBeat(t); nextPulse += period; }
+    if (document.hidden) { last=now; nextPulse=t+period; return; }
+    if (t >= nextPulse) { emitBeat(t); nextPulse = t + period; }
     if (t >= nextSpark) { spawnSpark(t); nextSpark = t + .12 + Math.random() * .22; }
     flare = Math.max(0, flare - dt / 1.5);
     // halo envelope follows the most recent heartbeat
@@ -328,7 +329,7 @@
   document.addEventListener('kdc:entry-granted', onGranted);
   measurePanel(); build();
   if (reducedQuery.matches) { drawStatic(); release(); return; }
-  tiltOn = fineQuery.matches && !!panel;
+  tiltOn = false; // keep the terminal panel stationary; only the lattice lights move
   if (tiltOn) panel.style.willChange = 'transform';
   raf = requestAnimationFrame(frame);
 })();

@@ -1,0 +1,58 @@
+/* ---- Idle terminal ambience --------------------------------------------------------
+   A faint phosphor flicker, fine scanlines and a slow refresh band over every section of
+   the archive, so the page feels like a live terminal at rest.  idle-screen.js builds the
+   .kdc-screen layer once the visitor is inside and keeps it above dialogs and the 3D view.
+   Pure decoration: it never takes pointer events, and text is never changed.
+   The flicker comes in two polarities so it reads on both surfaces: a white pulse for the
+   dark panels (header, map, 3D view) and a dark pulse for the ivory pages.  Compositor-only
+   (opacity / transform), no blend modes.  Off for reduced motion, printing and forced
+   colours. */
+.kdc-screen{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .kdc-screen.is-on{display:block;position:fixed;inset:0;z-index:200;width:auto;height:auto;margin:0;padding:0;border:0;background:none;color:inherit;pointer-events:none;overflow:hidden;contain:strict}
+  .kdc-screen>i{position:absolute;inset:0;display:block}
+  .kdc-screen-lines{background:
+    repeating-linear-gradient(to bottom,rgba(0,0,0,.024) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(to bottom,transparent 0 1px,rgba(255,255,255,.011) 1px 2px,transparent 2px 3px)}
+  .kdc-screen-flicker,.kdc-screen-dim{opacity:0;animation:kdc-flicker 13s linear infinite}
+  .kdc-screen-flicker{background:#fff}
+  .kdc-screen-dim{background:#000;animation-name:kdc-dim}
+  .kdc-screen-roll{inset:auto 0 auto 0;top:0;height:28vh;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.03) 32%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.05) 54%,rgba(0,0,0,.02) 72%,transparent);transform:translate3d(0,-32vh,0);animation:kdc-roll 11s linear 2s infinite}
+  @keyframes kdc-flicker{
+    0%,100%{opacity:0}
+    4%{opacity:.02}4.5%{opacity:0}5.2%{opacity:.028}5.8%{opacity:0}
+    31%{opacity:.011}32.5%{opacity:0}
+    58%{opacity:.024}58.6%{opacity:.004}59.4%{opacity:.018}61%{opacity:0}
+    83%{opacity:.014}84.2%{opacity:0}
+  }
+  @keyframes kdc-dim{
+    0%,100%{opacity:0}
+    14%{opacity:.026}14.6%{opacity:0}
+    22%{opacity:.03}22.5%{opacity:.004}23.3%{opacity:.022}24.6%{opacity:0}
+    45%{opacity:.018}46.2%{opacity:0}
+    70%{opacity:.028}70.5%{opacity:0}71.4%{opacity:.02}72.8%{opacity:0}
+    93%{opacity:.016}94.2%{opacity:0}
+  }
+  @keyframes kdc-roll{0%{transform:translate3d(0,-32vh,0)}55%,100%{transform:translate3d(0,108vh,0)}}
+  /* the header strip behaves like a live terminal: the status lamp breathes and the
+     module label carries a slow block cursor */
+  .terminal-network i{animation:kdc-lamp 3.8s ease-in-out infinite}
+  .terminal-module::after{content:"";display:inline-block;width:6px;height:10px;margin-left:7px;vertical-align:-1px;background:#ffc400;opacity:0;animation:kdc-caret 1.3s steps(1,end) infinite}
+  @keyframes kdc-lamp{0%,100%{opacity:1}50%{opacity:.45}}
+  @keyframes kdc-caret{0%,55%{opacity:.75}56%,100%{opacity:0}}
+}
+@media print,(forced-colors:active){.kdc-screen{display:none!important}}
+
+/* Header session clock and footer effects switch */
+.terminal-clock{margin-left:8px;color:#dbd7cc;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.footer-end{display:flex;align-items:center;gap:18px}
+.kdc-effects{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 11px;border:1px solid #4a473f;background:transparent;color:#c7c3ba;font:10px var(--mono,monospace);letter-spacing:.5px}
+.kdc-effects i{font-style:normal;font-weight:700;color:#171717;background:#ffc400;padding:2px 5px}
+.kdc-effects[aria-checked=false] i{background:#4a473f;color:#c7c3ba}
+.kdc-effects:hover,.kdc-effects:focus-visible{border-color:#ffc400;color:#fff}
+@media (max-width:760px){.kdc-effects{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.kdc-effects{display:none}}
+/* switched off by the visitor */
+html.kdc-calm .kdc-screen{display:none!important}
+html.kdc-calm .terminal-network i,html.kdc-calm .terminal-module::after{animation:none}
+html.kdc-calm .terminal-module::after{opacity:0}

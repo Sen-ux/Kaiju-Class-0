@@ -63,6 +63,9 @@ export function buildFacility(T,facility,base){
   if(!old&&!training){
    // Detailed exterior massing, recessed-looking facade bands, entrances, rooftop machinery and parapets.
    const ytop=y+h+.6;
+   // Campus facade accents and entrance canopies use existing instanced materials.
+   for(const side of [-1,1]){box('darkmetal',x+side*w*.475,y+h*.51,z-d*.501,.12,h*.94,.19);box('steel',x,y+3.35,z+side*(d*.5+1.15),Math.min(9,w*.27),.18,2.3);}
+   if(variant!=='hall'){const bandY=y+h*.73;box('gold',x-w*.25,bandY,z+d*.5+.12,w*.18,.10,.17);box('steel',x+w*.31,bandY,z+d*.5+.12,w*.18,.10,.17);}
    for(const side of [-1,1]){box('steel',x,y+1.1,z+side*(d/2+.08),w*.92,.22,.28);box('clad',x,y+h*.55,z+side*(d/2+.10),w*.94,.38,.22);box('darkmetal',x,y+2,z+side*(d/2+.20),Math.min(7,w*.25),3.2,.28);}
    box('glassDark',x,y+1.6,z+d/2+.3,Math.min(w*.23,6),2.9,.34);box('steel',x,y+3.5,z+d/2+1.5,Math.min(w*.34,9),.28,3.1);box('walk',x,y+.13,z+d/2+1.4,Math.min(w*.42,11),.26,3);
    if(variant==='hall'){for(let j=-1;j<=1;j++){box('door',x+j*w*.26,y+2.7,z+d/2+.18,Math.min(7,w*.17),5,.26);for(let k=0;k<5;k++)box('steel',x+j*w*.26,y+1+k*.85,z+d/2+.35,Math.min(7,w*.17),.11,.13);}}

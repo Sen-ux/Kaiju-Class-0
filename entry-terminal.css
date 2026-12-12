@@ -24,6 +24,8 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
 }
 .entry-mast-mark {
   display:grid;place-items:center;width:42px;height:44px;flex-shrink:0;
+  /* optical centring: optical-centre.js sets --mx / --my from the digit's real ink in the visitor's font */
+  padding:max(0px,calc(var(--my,0px)*2)) max(0px,calc(var(--mx,0px)*-2)) max(0px,calc(var(--my,0px)*-2)) max(0px,calc(var(--mx,0px)*2));
   background:var(--entry-yellow);color:#171717;
   clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);
   font:900 italic 34px/1 Impact,'Arial Black',Arial,sans-serif;
@@ -49,7 +51,7 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
 .entry-panel-id i {height:7px;width:7px;background:var(--entry-yellow);display:inline-block;flex-shrink:0;}
 .entry-heading {padding:23px 0 20px;}
 .entry-kicker {color:var(--entry-yellow);font-size:10px;letter-spacing:.11em;margin:0 0 12px;}
-.entry-heading h1 {font:900 italic clamp(48px,9vw,81px)/.92 Impact,'Arial Black',Arial,sans-serif;letter-spacing:-.045em;margin:0 0 15px;color:var(--entry-white);}
+.entry-heading h1 {font:900 italic clamp(48px,9vw,81px)/.92 Impact,'Arial Black',Arial,sans-serif;letter-spacing:-.03em;margin:0 0 15px;color:var(--entry-white);}
 .entry-heading h1 em {color:var(--entry-yellow);font-style:inherit;}
 .entry-desc {font:14px/1.55 Arial,sans-serif;color:#d1cdc2;margin:0;}
 .entry-readout {display:grid;gap:0;border:1px solid #46443c;background:#181818;margin-bottom:21px;}
@@ -147,30 +149,24 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
    blackout for 840 ms and fades the archive in over 650 ms. */
 .entry-terminal.entry-handover{
   overflow:hidden;pointer-events:none;transform-origin:50% 50%;
-  animation:kdc-terminal-crt-off 1000ms linear both;
-  will-change:transform,filter,opacity;
+  animation:kdc-terminal-crt-off var(--kdc-crt-duration,1000ms) linear both;
+  will-change:transform,opacity;
 }
 .entry-terminal.entry-handover .entry-lattice{animation:none;}
 .entry-terminal.entry-handover::after{
   content:'';position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse at 50% 50%,#fffdf0 0%,#fff0b8 45%,#ffd866 100%);
-  animation:kdc-terminal-phosphor 1000ms linear both;
+  animation:kdc-terminal-phosphor var(--kdc-crt-duration,1000ms) linear both;
 }
 @keyframes kdc-terminal-crt-off{
-  0%   {transform:translate3d(0,0,0) scale(1,1);filter:brightness(1) contrast(1) saturate(1);border-radius:0;opacity:1;animation-timing-function:ease-out;}
-  3%   {transform:translate3d(-3px,0,0) scale(1,1);filter:brightness(1.35) contrast(1.1) saturate(1.1);}
-  5%   {transform:translate3d(4px,0,0) scale(1.004,1);filter:brightness(1.8) contrast(1.15) saturate(1.3);}
-  7%   {transform:translate3d(-1px,0,0) scale(1.006,1);filter:brightness(1.6) contrast(1.15) saturate(1.2);border-radius:2.4vmin/3.2vmin;animation-timing-function:cubic-bezier(.62,0,.93,.36);}
-  38%  {transform:translate3d(0,0,0) scale(1.03,.016);filter:brightness(3.6) contrast(1.3) saturate(.55);border-radius:2.4vmin/3.2vmin;animation-timing-function:linear;}
-  43%  {transform:translate3d(0,0,0) scale(1.04,.004);filter:brightness(6) contrast(1) saturate(0);opacity:1;}
-  44%  {transform:translate3d(0,0,0) scale(1.04,.004);opacity:0;}
-  100% {transform:translate3d(0,0,0) scale(1.04,.004);opacity:0;}
+  0%{transform:translate3d(0,0,0) scale(1,1);opacity:1;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
+  8%{transform:translate3d(0,0,0) scale(1.004,.99);opacity:1;animation-timing-function:cubic-bezier(.58,.04,.82,.45)}
+  28%{transform:translate3d(0,0,0) scale(1.014,.42);opacity:1;animation-timing-function:cubic-bezier(.25,.7,.4,1)}
+  42%{transform:translate3d(0,0,0) scale(1.025,.005);opacity:1;animation-timing-function:linear}
+  47%,100%{transform:translate3d(0,0,0) scale(1.025,.005);opacity:0}
 }
 @keyframes kdc-terminal-phosphor{
-  0%,4% {opacity:0;}
-  14%   {opacity:.14;}
-  36%   {opacity:.6;}
-  43%,100%{opacity:1;}
+  0%{opacity:0}8%{opacity:.12}28%{opacity:.26}42%{opacity:.78}47%,100%{opacity:1}
 }
 
 /* Overlay layers above the blackout so the line is the only thing lit. */
@@ -198,44 +194,22 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
   left:0;right:0;top:0;height:120px;
   background:linear-gradient(180deg,transparent 0%,rgba(255,196,0,.0) 20%,rgba(255,226,140,.22) 70%,rgba(255,250,230,.75) 98%,rgba(255,196,0,0) 100%);
 }
-.entry-crt.is-off .entry-crt-line{animation:kdc-crt-line 1000ms linear both;}
-.entry-crt.is-off .entry-crt-bloom{animation:kdc-crt-bloom 1000ms linear both;}
-.entry-crt.is-off .entry-crt-dot{animation:kdc-crt-dot 1000ms linear both;}
-.entry-crt.is-off .entry-crt-glow{animation:kdc-crt-glow 1500ms linear both;}
-.entry-crt.is-booting .entry-crt-sweep{animation:kdc-crt-sweep 650ms cubic-bezier(.4,.1,.5,1) both;}
+.entry-crt.is-off .entry-crt-line{animation:kdc-crt-line var(--kdc-crt-duration,1000ms) linear both;}
+.entry-crt.is-off .entry-crt-bloom{animation:kdc-crt-bloom var(--kdc-crt-duration,1000ms) linear both;}
+.entry-crt.is-off .entry-crt-dot{animation:kdc-crt-dot var(--kdc-crt-duration,1000ms) linear both;}
+.entry-crt.is-off .entry-crt-glow{animation:kdc-crt-glow var(--kdc-crt-duration,1000ms) linear both;}
+.entry-crt.is-booting .entry-crt-sweep{animation:kdc-crt-sweep var(--kdc-boot-duration,700ms) cubic-bezier(.4,.1,.5,1) both;}
 @keyframes kdc-crt-line{
-  0%,33%  {opacity:0;transform:scaleX(1.04) scaleY(2.4);}
-  43%     {opacity:1;transform:scaleX(1.04) scaleY(1);}
-  47%     {opacity:.9;transform:scaleX(1.01) scaleY(1.25);}
-  50%     {opacity:1;transform:scaleX(1) scaleY(.9);}
-  54%     {opacity:.84;transform:scaleX(1) scaleY(1.1);}
-  57%     {opacity:1;transform:scaleX(1) scaleY(1);animation-timing-function:cubic-bezier(.72,0,.28,1);}
-  84%     {opacity:1;transform:scaleX(.012) scaleY(2.2);}
-  88%     {opacity:0;transform:scaleX(.006) scaleY(2.2);}
-  100%    {opacity:0;transform:scaleX(.006) scaleY(2.2);}
+  0%,34%{opacity:0;transform:scale(1.025,1.6)}42%{opacity:.98;transform:scale(1.025,1)}50%{opacity:.9;transform:scale(1,1)}56%{opacity:.95;transform:scale(1,1);animation-timing-function:cubic-bezier(.55,.05,.65,1)}82%{opacity:.95;transform:scale(.018,1.6)}88%,100%{opacity:0;transform:scale(.003,1)}
 }
 @keyframes kdc-crt-bloom{
-  0%,32%  {opacity:0;transform:scale(1,.25);}
-  43%     {opacity:.95;transform:scale(1,1);}
-  50%     {opacity:.8;transform:scale(1,.9);}
-  57%     {opacity:.95;transform:scale(1,1);animation-timing-function:cubic-bezier(.72,0,.28,1);}
-  84%     {opacity:.9;transform:scale(.08,.52);}
-  90%     {opacity:0;transform:scale(.05,.4);}
-  100%    {opacity:0;transform:scale(.05,.4);}
+  0%,32%{opacity:0;transform:scale(1,.3)}43%{opacity:.48;transform:scale(1,.75)}56%{opacity:.36;transform:scale(1,.72);animation-timing-function:cubic-bezier(.55,.05,.65,1)}82%{opacity:.44;transform:scale(.06,.42)}94%,100%{opacity:0;transform:scale(.025,.3)}
 }
 @keyframes kdc-crt-dot{
-  0%,79%  {opacity:0;transform:scale(.35);}
-  84%     {opacity:1;transform:scale(1.2);}
-  88%     {opacity:1;transform:scale(1.55);}
-  94%     {opacity:.85;transform:scale(.7);}
-  100%    {opacity:0;transform:scale(.12);}
+  0%,73%{opacity:0;transform:scale(.35)}82%{opacity:.95;transform:scale(1)}88%{opacity:.8;transform:scale(.68)}96%{opacity:.15;transform:scale(.22)}100%{opacity:0;transform:scale(.06)}
 }
 @keyframes kdc-crt-glow{
-  0%,54%  {opacity:0;transform:scale(.2);}
-  57%     {opacity:.95;transform:scale(.32);}
-  62%     {opacity:.7;transform:scale(.55);}
-  78%     {opacity:.26;transform:scale(.92);}
-  100%    {opacity:0;transform:scale(1.15);}
+  0%,69%{opacity:0;transform:scale(.18)}82%{opacity:.45;transform:scale(.32)}91%{opacity:.17;transform:scale(.58)}100%{opacity:0;transform:scale(.8)}
 }
 @keyframes kdc-crt-sweep{
   0%  {opacity:0;transform:translateY(-120px);}
@@ -248,7 +222,7 @@ body.entry-locked:not(.entry-unlocking) { padding:0; background:#141414; }
    After a small pause, the veil fades rather than flashing to ivory. */
 .entry-blackout{position:fixed;inset:0;z-index:90;background:#141414;opacity:1;pointer-events:auto;}
 .entry-blackout[hidden]{display:none!important;}
-.entry-blackout.entry-blackout-fading{animation:kdc-archive-fade-in 650ms ease-in-out both;}
+.entry-blackout.entry-blackout-fading{animation:kdc-archive-fade-in var(--kdc-boot-duration,700ms) cubic-bezier(.2,.65,.35,1) both;}
 @keyframes kdc-archive-fade-in{from{opacity:1;}to{opacity:0;}}
 @media(prefers-reduced-motion:reduce){
   .entry-terminal.entry-handover,.entry-terminal.entry-handover::after{animation-duration:1ms!important;}

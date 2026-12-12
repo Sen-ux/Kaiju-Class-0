@@ -10,16 +10,25 @@
   const submit=document.getElementById('entry-submit');
   const result=document.getElementById('entry-result');
   const session=document.getElementById('entry-session');
-  const sessionKey='kdc.archive.guest-session.visual-r2';
+  const sessionKey='kdc.archive.guest-session.visual-r3';
   const maxLength=256;
   const blackoutHoldMs=840;
   const fadeFallbackMs=900;
-  const crtOffMs=1000; // keep in step with the kdc-terminal-crt-off keyframes
+  const crtOffMs=1000, fadeMs=700; // one CSS timeline for every CRT layer
+  document.documentElement.style.setProperty('--kdc-crt-duration',crtOffMs+'ms');
+  document.documentElement.style.setProperty('--kdc-boot-duration',fadeMs+'ms');
   let granting=false,composing=false;
+  // Only match the public command, never retain arbitrary access-code characters.
+  const visualCommand='VISUAL ARCHIVE';let commandMatch=0;
+  function trackCommand(text,start,end,length){
+    if(typeof text!=='string'||start!==length||end!==length||commandMatch!==length){commandMatch=-1;return;}
+    const candidate=text.toUpperCase();
+    commandMatch=visualCommand.slice(length,length+candidate.length)===candidate?length+candidate.length:-1;
+  }
   const hasSession=()=>{try{return sessionStorage.getItem(sessionKey)==='open';}catch{return false;}};
   const markSession=()=>{try{sessionStorage.setItem(sessionKey,'open');}catch{}};
   function notifyAudio(){document.dispatchEvent(new Event('kdc:entry-granted'));}
-  function clearCode(){code.textContent='';code.dataset.empty='true';code.setAttribute('aria-invalid','false');message.textContent='';}
+  function clearCode(){commandMatch=0;code.textContent='';code.dataset.empty='true';code.setAttribute('aria-invalid','false');message.textContent='';}
   function reveal(focus){
     clearCode();
     shell.hidden=false;
@@ -36,6 +45,7 @@
       main.focus({preventScroll:true});
       window.scrollTo(0,0);
     }
+    document.dispatchEvent(new Event('kdc:archive-ready'));
   }
   // Keep the opaque veil in place for an explicit, independent hold.
   // Do not begin the fade or its fallback timer until the hold ends.
@@ -89,8 +99,9 @@
     function onCancel(e){if(e.target===terminal&&e.animationName==='kdc-terminal-crt-off')finish();}
     terminal.addEventListener('animationend',onEnd);
     terminal.addEventListener('animationcancel',onCancel);
-    if(crt){crt.hidden=false;crt.classList.remove('is-booting');void crt.offsetWidth;crt.classList.add('is-off');}
-    terminal.classList.add('entry-handover');
+    if(crt){crt.hidden=false;crt.classList.remove('is-booting','is-off');}
+    // Freeze the lattice before the compositor starts the screen and phosphor together.
+    requestAnimationFrame(()=>{if(crt)crt.classList.add('is-off');terminal.classList.add('entry-handover');});
     // Ensure the archive still opens if CSS animation is unavailable.
     fallback=window.setTimeout(finish,crtOffMs+500);
   }
@@ -135,18 +146,19 @@
     code.setAttribute('aria-invalid','false');
     message.textContent='';
   }
-  function insertCount(count){
+  function insertCount(count,text){
     const [a,b]=selectionOffsets();
     const length=code.textContent.length;
     const start=Math.min(a,b),end=Math.max(a,b);
     const inserted=Math.min(count,Math.max(0,maxLength-(length-(end-start))));
+    trackCommand(typeof text==='string'?text.slice(0,inserted):null,start,end,length);
     showMask(length-(end-start)+inserted,start+inserted);
   }
   function maskCode(){
     const [a,b]=selectionOffsets();
     showMask(code.textContent.length,a,b);
   }
-  code.addEventListener('compositionstart',()=>{composing=true;code.dataset.empty='false';});
+  code.addEventListener('compositionstart',()=>{commandMatch=-1;composing=true;code.dataset.empty='false';});
   code.addEventListener('compositionend',()=>{composing=false;maskCode();});
   code.addEventListener('beforeinput',e=>{
     if(granting){if(e.cancelable)e.preventDefault();return;}
@@ -154,16 +166,16 @@
     if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak'){if(e.cancelable)e.preventDefault();grant();return;}
     if(e.cancelable&&typeof e.data==='string'&&e.inputType.startsWith('insert')){
       e.preventDefault();
-      insertCount(e.data.length);
+      insertCount(e.data.length,e.data);
     }
   });
   code.addEventListener('paste',e=>{
     if(!e.clipboardData)return;
     e.preventDefault();
-    insertCount(e.clipboardData.getData('text/plain').length);
+    const text=e.clipboardData.getData('text/plain');insertCount(text.length,text);
   });
   code.addEventListener('drop',e=>e.preventDefault());
-  code.addEventListener('input',e=>{if(!composing&&!e.isComposing)maskCode();});
+  code.addEventListener('input',e=>{if(!composing&&!e.isComposing){commandMatch=code.textContent.length===0?0:-1;maskCode();}});
   function grant(){
     if(granting||composing)return;
     if(!code.textContent.length){
@@ -172,6 +184,7 @@
       code.focus();
       return;
     }
+    if(commandMatch===visualCommand.length&&code.textContent.length===visualCommand.length){clearCode();location.assign('visual-archive.html');return;}
     granting=true;
     clearCode();
     code.setAttribute('contenteditable','false');

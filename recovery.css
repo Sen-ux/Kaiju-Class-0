@@ -87,8 +87,8 @@ body[data-module="05"] #site-shell>footer{border-top-color:var(--kes-orange)}
 .kes-detail .dossier-meta .eyebrow,.kes-detail .dossier-section h3>span{background:var(--kes-orange);color:#171717}
 .kes-detail .dossier-rcp{background:#fff2e8;color:var(--kes-text);border-left-color:var(--kes-orange)}
 .kes-detail .detail-body .dossier-rcp>p{color:var(--kes-text)}
-/* Six modules need more room than the old five-module desktop nav. */
-@media(max-width:1180px){
+/* Six modules need more room than the old five-module desktop nav (the labels started wrapping to two lines just above 1180px, so the menu button takes over up to 1230px). */
+@media(max-width:1230px){
   #menu{display:block}
   .top{flex-wrap:wrap;gap:12px}
   .top nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;max-height:min(50vh,360px);overflow-y:auto}
